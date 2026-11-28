@@ -6,7 +6,6 @@ These instructions apply to the entire repository. Follow `.github/CONTRIBUTING.
 
 - Preserve support for both Node.js and browsers. Use the current branch's API and implementation.
 - Edit source code in `src/`. Do not manually edit generated files in `js/` or `build/`.
-- When changing `src/3rd-party/`, account for existing patches and `build:3rdparty`.
 - Keep changes focused. Avoid unrelated refactoring, formatting, and dependency changes.
 - Follow `.editorconfig`, `eslint.config.mjs`, and the surrounding code style.
 - Write code identifiers, comments, and test descriptions in English.
