@@ -45,6 +45,7 @@
 - Fixed list bullet and number markers not following the alignment of centered or right-aligned lists
 - Fixed long text in full-width `colSpan` cells unnecessarily widening `auto` columns in tables with `*` columns
 - Fixed line breaking across inline fragments and preserved explicit line breaks with `noWrap`
+- Fixed PDF hyperlinks containing Unicode characters, including internationalized domain names
 
 ## 0.3.15 - 2026-11-20
 
