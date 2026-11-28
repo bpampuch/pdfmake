@@ -48,6 +48,20 @@ class PDFDocument extends PDFKitDocument {
 		this.localAccessPolicy = localAccessPolicy;
 	}
 
+	link(x, y, width, height, url, options) {
+		if (isString(url)) {
+			try {
+				// encode Unicode in web URLs, including internationalized domains
+				url = new URL(url).href;
+			} catch {
+				// convert Unicode characters to ASCII percent escapes
+				url = url.replace(/[\u0080-\uD7FF\uE000-\u{10FFFF}]+/gu, encodeURIComponent);
+			}
+		}
+
+		return super.link(x, y, width, height, url, options);
+	}
+
 	getFontType(bold, italics) {
 		return typeName(bold, italics);
 	}
