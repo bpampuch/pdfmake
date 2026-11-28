@@ -39,6 +39,7 @@ class LayoutBuilder {
 		this.backgroundLevel = 0;
 		this.contentNodes = [];
 		this.breakableBlocks = new Set();
+		this.splitRowSpanGroups = new Set();
 	}
 
 	registerTableLayouts(tableLayouts) {
@@ -170,13 +171,14 @@ class LayoutBuilder {
 		}
 
 		this.breakableBlocks.clear();
+		this.splitRowSpanGroups.clear();
 		let result;
 		let repeatLayout;
 		do {
-			const breakableBlockCount = this.breakableBlocks.size;
+			const breakableBlockCount = this.breakableBlocks.size + this.splitRowSpanGroups.size;
 			result = this.tryLayoutDocument(docStructure, pdfDocument, styleDictionary, defaultStyle, background, header, footer, watermark);
 			// Reuse the normal layout pass to restore consumed text and table state.
-			repeatLayout = this.breakableBlocks.size !== breakableBlockCount || addPageBreaksIfNecessary(result.pageBreakNodes, result.pages);
+			repeatLayout = this.breakableBlocks.size + this.splitRowSpanGroups.size !== breakableBlockCount || addPageBreaksIfNecessary(result.pageBreakNodes, result.pages);
 			if (repeatLayout) {
 				resetXYs(result);
 			}
@@ -677,8 +679,9 @@ class LayoutBuilder {
 
 		let { pageSize, pageOrientation, pageMargins, header, footer, background, watermark } = sectionNode;
 
-		let page = this.writer.context().getCurrentPage();
-		if (!page || (page && page.items.length)) { // move to new empty page
+		const page = this.writer.context().getCurrentPage();
+		// A failed placement can create an empty page that will disappear on retry.
+		if (!page || page.items.length || page.createdByFailedUnbreakableBlock) {
 			// page definition inherit from current page
 			if (pageSize === 'inherit') {
 				pageSize = page ? { width: page.pageSize.width, height: page.pageSize.height } : undefined;
@@ -994,7 +997,7 @@ class LayoutBuilder {
 		return null;
 	}
 
-	processRow({ marginX = [0, 0], dontBreakRows = false, rowsWithoutPageBreak = 0, cells, widths, gaps, tableNode, tableBody, rowIndex, height, snakingColumns = false }) {
+	processRow({ marginX = [0, 0], dontBreakRows = false, keepRowSpanTogether = false, rowsWithoutPageBreak = 0, cells, widths, gaps, tableNode, tableBody, rowIndex, height, snakingColumns = false }) {
 		const isUnbreakableRow = dontBreakRows || rowIndex <= rowsWithoutPageBreak - 1;
 		const rowContext = this.writer.context();
 		const detachedBlock = rowContext.detachedBlock;
@@ -1121,8 +1124,8 @@ class LayoutBuilder {
 				addAll(positions, cell.positions);
 			} else if (cell._columnEndingContext) {
 				let discountY = 0;
-				if (dontBreakRows) {
-					// Calculate how many points we have to discount to Y when dontBreakRows and rowSpan are combined
+				if (dontBreakRows && !keepRowSpanTogether) {
+					// Only rows laid out in separate blocks need a coordinate adjustment.
 					const ctxBeforeRowSpanLastRow = this.writer.contextStack[this.writer.contextStack.length - 1];
 					// Explicit page breaks can leave the row without an unbreakable context.
 					const startsOnCurrentPage = (
@@ -1180,6 +1183,10 @@ class LayoutBuilder {
 			if (snakingColumns) {
 				this.snakingAwarePageBreak();
 			} else {
+				if (tableNode?.table.dontBreakRows) {
+					// A released row can break by height after its cells have been laid out.
+					this.writer.once('pageChanged', data => this._storePageBreakData({ ...data, rowIndex, byHeight: true }, false, pageBreaks, tableNode));
+				}
 				this.writer.moveToNextPage();
 			}
 		}
@@ -1334,7 +1341,7 @@ class LayoutBuilder {
 		}));
 
 		this.nestedLevel++;
-		let processor = new TableProcessor(tableNode, this.breakableBlocks);
+		let processor = new TableProcessor(tableNode, this.breakableBlocks, this.splitRowSpanGroups);
 		if (this.breakableBlocks.has(tableNode.table.body[0]) || this.breakableBlocks.has(tableNode.table)) {
 			this.moveToNextPageIfNeeded();
 		}
@@ -1410,6 +1417,7 @@ class LayoutBuilder {
 			let result = this.processRow({
 				marginX: tableNode._margin ? [tableNode._margin[0], tableNode._margin[2]] : [0, 0],
 				dontBreakRows: processor.dontBreakRows,
+				keepRowSpanTogether: !!processor.unbreakableRowSpanGroup,
 				rowsWithoutPageBreak: processor.rowsWithoutPageBreak,
 				cells: tableNode.table.body[i],
 				widths: tableNode.table.widths,

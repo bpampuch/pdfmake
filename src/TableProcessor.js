@@ -12,9 +12,10 @@ const hasExplicitPageBreak = cell => {
 };
 
 class TableProcessor {
-	constructor(tableNode, breakableBlocks = new Set()) {
+	constructor(tableNode, breakableBlocks = new Set(), splitRowSpanGroups = new Set()) {
 		this.tableNode = tableNode;
 		this.breakableBlocks = breakableBlocks;
+		this.splitRowSpanGroups = splitRowSpanGroups;
 		this._isCurrentRowUnbreakable = false;
 	}
 
@@ -177,7 +178,15 @@ class TableProcessor {
 	}
 
 	beginRow(rowIndex, writer) {
-		this.dontBreakRows = !!this.tableNode.table.dontBreakRows && !this.breakableBlocks.has(this.tableNode.table.body[rowIndex]);
+		const row = this.tableNode.table.body[rowIndex];
+		this.dontBreakRows = !!this.tableNode.table.dontBreakRows && !this.breakableBlocks.has(row);
+		this.unbreakableRowSpanGroup = null;
+		if (this.dontBreakRows) {
+			const group = this.getRowSpanGroup(rowIndex);
+			if (group.firstRow !== group.lastRow && !group.hasPageBreak && !this.splitRowSpanGroups.has(this.tableNode.table.body[group.firstRow])) {
+				this.unbreakableRowSpanGroup = group;
+			}
+		}
 		this.topLineWidth = this.layout.hLineWidth(rowIndex, this.tableNode);
 		this.rowPaddingTop = this.layout.paddingTop(rowIndex, this.tableNode);
 		this.bottomLineWidth = this.layout.hLineWidth(rowIndex + 1, this.tableNode);
@@ -193,12 +202,12 @@ class TableProcessor {
 
 		this.rowTopPageY = writer.context().y + this.rowPaddingTop;
 
-		const rowCells = this.tableNode.table.body[rowIndex] || [];
-		const rowHasPageBreak = rowCells.some(hasExplicitPageBreak);
+		const rowHasPageBreak = row.some(hasExplicitPageBreak);
 		if (this.dontBreakRows && rowHasPageBreak) {
 			writer.checkUnbreakableOverflow(true);
 		}
-		this._isCurrentRowUnbreakable = this.dontBreakRows && rowIndex > 0 && !rowHasPageBreak;
+		this._isCurrentRowUnbreakable = this.dontBreakRows && rowIndex > 0 && !rowHasPageBreak &&
+			(!this.unbreakableRowSpanGroup || rowIndex === this.unbreakableRowSpanGroup.firstRow);
 
 		if (this._isCurrentRowUnbreakable) {
 			writer.beginUnbreakableBlock();
@@ -403,26 +412,33 @@ class TableProcessor {
 		}
 	}
 
-	releaseRowSpans(rowIndex) {
+	getRowSpanGroup(rowIndex) {
 		const body = this.tableNode.table.body;
 		if (!this.rowSpanGroups) {
 			// Index connected spans once per table layout, including transitive overlaps.
 			this.rowSpanGroups = new Array(body.length);
 			for (let firstRow = 0; firstRow < body.length;) {
 				let lastRow = firstRow;
+				let hasPageBreak = false;
 				for (let i = firstRow; i <= lastRow; i++) {
 					body[i].forEach(cell => {
 						lastRow = Math.max(lastRow, i + (cell.rowSpan || 1) - 1);
+						hasPageBreak = hasPageBreak || hasExplicitPageBreak(cell);
 					});
 				}
-				const group = { firstRow, lastRow };
+				const group = { firstRow, lastRow, hasPageBreak };
 				for (let i = firstRow; i <= lastRow; i++) {
 					this.rowSpanGroups[i] = group;
 				}
 				firstRow = lastRow + 1;
 			}
 		}
-		const { firstRow, lastRow } = this.rowSpanGroups[rowIndex];
+		return this.rowSpanGroups[rowIndex];
+	}
+
+	releaseRowSpans(rowIndex) {
+		const body = this.tableNode.table.body;
+		const { firstRow, lastRow } = this.getRowSpanGroup(rowIndex);
 		if (firstRow === lastRow) {
 			return;
 		}
@@ -433,6 +449,15 @@ class TableProcessor {
 		}
 		delete this.tableNode._breaksBySpan;
 		delete this.tableNode._bottomByPage;
+	}
+
+	retryRowSpanGroup(group) {
+		if (group.contentExtendsPastRow) {
+			this.releaseRowSpans(group.firstRow);
+		} else {
+			// Preserve whole rows when spanning content fits within its originating row.
+			this.splitRowSpanGroups.add(this.tableNode.table.body[group.firstRow]);
+		}
 	}
 
 	endRow(rowIndex, writer, pageBreaks) {
@@ -463,6 +488,14 @@ class TableProcessor {
 
 		let endingPage = writer.context().page;
 		let endingY = writer.context().y;
+
+		const group = this.unbreakableRowSpanGroup;
+		if (group && !group.contentExtendsPastRow) {
+			group.contentExtendsPastRow = this.tableNode.table.body[rowIndex].some(cell => {
+				const end = cell._endingCell?._columnEndingContext;
+				return end && (end.page > endingPage || (end.page === endingPage && end.y > endingY));
+			});
+		}
 
 		let xs = getLineXs();
 
@@ -517,11 +550,12 @@ class TableProcessor {
 			}
 
 			// Draw horizontal lines before the vertical lines so they are not overridden
+			// A height break has already accounted for the borders on both pages.
 			if (willBreak && this.layout.hLineWhenBroken !== false) {
-				this.drawHorizontalLine(rowIndex + 1, writer, y2);
+				this.drawHorizontalLine(rowIndex + 1, writer, y2, !pageBreaks[yi].byHeight);
 			}
 			if (rowBreakWithoutHeader && this.layout.hLineWhenBroken !== false) {
-				this.drawHorizontalLine(rowIndex, writer, y1);
+				this.drawHorizontalLine(rowIndex, writer, y1, !pageBreaks[yi - 1].byHeight);
 			}
 
 			let alignmentBottomPosition;
@@ -675,21 +709,27 @@ class TableProcessor {
 			this.headerRepeatable = writer.currentBlockToRepeatable();
 		}
 
-		const shouldCommitCurrentRowUnbreakable = this.dontBreakRows && (rowIndex === 0 || this._isCurrentRowUnbreakable);
+		const shouldCommitCurrentRowUnbreakable = this.dontBreakRows &&
+			(group ? rowIndex === group.lastRow : rowIndex === 0 || this._isCurrentRowUnbreakable);
 
 		if (shouldCommitCurrentRowUnbreakable) {
+			const firstRow = group ? group.firstRow : rowIndex;
 			const pageChangedCallback = () => {
-				if (rowIndex > 0 && !this.headerRows && this.layout.hLineWhenBroken !== false) {
+				if (firstRow > 0 && !this.headerRows && this.layout.hLineWhenBroken !== false) {
 					// Draw the top border of the row after a page break
-					this.drawHorizontalLine(rowIndex, writer);
+					this.drawHorizontalLine(firstRow, writer);
 				}
 			};
 
 			writer.addListener('pageChanged', pageChangedCallback);
 
 			if (writer.commitUnbreakableBlock()) {
-				this.breakableBlocks.add(this.tableNode.table.body[rowIndex]);
-				this.releaseRowSpans(rowIndex);
+				if (group) {
+					this.retryRowSpanGroup(group);
+				} else {
+					this.breakableBlocks.add(body[rowIndex]);
+					this.releaseRowSpans(rowIndex);
+				}
 			}
 
 			writer.removeListener('pageChanged', pageChangedCallback);
@@ -697,14 +737,19 @@ class TableProcessor {
 
 		this._isCurrentRowUnbreakable = false;
 
-		if (this.headerRepeatable && (rowIndex === (this.rowsWithoutPageBreak - 1) || rowIndex === this.tableNode.table.body.length - 1)) {
+		const headerEndRow = Math.min(this.rowsWithoutPageBreak, body.length) - 1;
+		if (this.headerRepeatable && rowIndex >= headerEndRow && (!group || rowIndex === group.lastRow)) {
 			if (writer.commitUnbreakableBlock()) {
-				if (this.rowsWithoutPageBreak === this.headerRows) {
+				if (rowIndex > headerEndRow) {
+					// Retry the span separately from the mandatory header and its kept rows.
+					this.retryRowSpanGroup(group);
+				} else if (this.rowsWithoutPageBreak === this.headerRows) {
 					throw new Error('Table header cannot fit on a page within the available space.');
+				} else {
+					// Release keepWithHeaderRows, but always preserve the repeating header.
+					this.breakableBlocks.add(this.tableNode.table);
+					this.releaseRowSpans(rowIndex);
 				}
-				// Release keepWithHeaderRows, but always preserve the repeating header.
-				this.breakableBlocks.add(this.tableNode.table);
-				this.releaseRowSpans(rowIndex);
 			}
 			// Nested headers are measured with their enclosing block and repeated after it is released.
 			if (!this.headerInUnbreakableBlock) {

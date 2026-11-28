@@ -46,6 +46,8 @@
 - Fixed long text in full-width `colSpan` cells unnecessarily widening `auto` columns in tables with `*` columns
 - Fixed line breaking across inline fragments and preserved explicit line breaks with `noWrap`
 - Fixed PDF hyperlinks containing Unicode characters, including internationalized domain names
+- Fixed pagination with `dontBreakRows` so rows connected by `rowSpan` stay together when they fit, and oversized groups retain their borders when split across pages
+- Fixed subsequent sections using the wrong page size after an oversized unbreakable block failed to fit
 
 ## 0.3.15 - 2026-11-20
 

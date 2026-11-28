@@ -680,6 +680,140 @@ describe('Integration test: tables', function () {
 		});
 	});
 
+	[false, true].forEach(function (dontBreakRows) {
+		it('keeps rowSpan text within the table at a page break, dontBreakRows=' + dontBreakRows + ' (#1597)', function () {
+			var pages = testHelper.renderPages('A6', {
+				content: [
+					{ text: 'Intro', margin: [0, 0, 0, 240] },
+					{ table: {
+						widths: [75, 75], headerRows: 1, keepWithHeaderRows: 1, dontBreakRows,
+						body: [
+							['Name', 'Contact'], ['First', 'First contact'],
+							[{ rowSpan: 2, stack: ['Student', 'DOB', 'Note'] }, 'Contact A'],
+							['', 'Contact B']
+						]
+					} }
+				]
+			});
+			var pageTexts = pages.map(page => page.items.filter(item => item.type === 'line')
+				.map(item => item.item.inlines.map(inline => inline.text).join('')));
+			assert.deepEqual(pageTexts, dontBreakRows ? [
+				['Intro', 'Name', 'Contact', 'First', 'First contact'],
+				['Name', 'Contact', 'Student', 'DOB', 'Note', 'Contact A', 'Contact B']
+			] : [
+				['Intro', 'Name', 'Contact', 'First', 'First contact', 'Student', 'DOB', 'Contact A', 'Contact B'],
+				['Name', 'Contact', 'Note']
+			]);
+			var items = pages[1].items;
+			var note = items.find(item => item.type === 'line' && item.item.inlines[0].text === 'Note').item;
+			var leftBorders = items.filter(item => item.type === 'vector' && item.item.type === 'line' &&
+				item.item.x1 === testHelper.MARGINS.left + 0.5 && item.item.x1 === item.item.x2);
+			assert.ok(leftBorders.some(({ item }) => item.y2 >= note.y + note.getHeight()));
+		});
+	});
+
+	it('moves overlapping row spans together when they start the table (#1597)', function () {
+		var pages = testHelper.renderPages('A6', {
+			content: [
+				{ text: 'Intro', margin: [0, 0, 0, 280] },
+				{ table: {
+					widths: [50, 50, 50], dontBreakRows: true,
+					body: [
+						[{ text: 'Span 1', rowSpan: 2 }, 'Top', 'A'],
+						['', { text: 'Span 2', rowSpan: 2 }, 'B'],
+						['Bottom', '', 'C']
+					]
+				} }
+			]
+		});
+		var pageTexts = pages.map(page => page.items.filter(item => item.type === 'line')
+			.map(item => item.item.inlines.map(inline => inline.text).join('')));
+		assert.deepEqual(pageTexts, [['Intro'], ['Span 1', 'Top', 'A', 'Span 2', 'B', 'Bottom', 'C']]);
+	});
+
+	it('keeps the next section on its own page size after an oversized rowSpan group (#1597)', function () {
+		var pages = testHelper.renderPages('A6', {
+			content: [
+				{
+					pageSize: { width: 240, height: 210 }, pageMargins: 20,
+						section: ['SMALL', { table: {
+							widths: [70, 70], dontBreakRows: true, heights: [100, 110],
+							body: [[{ text: 'Small span', rowSpan: 2 }, 'Small A'], ['', 'Small B']]
+						} }]
+				},
+				{
+					pageSize: { width: 240, height: 330 }, pageMargins: 20,
+					section: ['LARGE', { table: {
+						widths: [70, 70], dontBreakRows: true, heights: [20, 170],
+						body: [[{ stack: ['Line 1', 'Line 2', 'Line 3', 'Line 4', 'Line 5'], rowSpan: 2 }, 'Large A'], ['', 'Large B']]
+					} }]
+				}
+			]
+		});
+		assert.deepEqual(pages.map(page => page.pageSize.height), [210, 210, 330]);
+		var lastPage = pages[2].items.filter(item => item.type === 'line')
+			.map(item => item.item.inlines.map(inline => inline.text).join(''));
+		assert.deepEqual(lastPage, ['LARGE', 'Line 1', 'Line 2', 'Line 3', 'Line 4', 'Line 5', 'Large A', 'Large B']);
+	});
+
+	it('preserves borders and following content after a height break in an oversized rowSpan group (#1597)', function () {
+		var pages = testHelper.renderPages('A6', {
+			content: [{
+				pageSize: { width: 240, height: 300 }, pageMargins: 20,
+				section: [{ table: {
+					widths: [50, 50, 50], headerRows: 1, dontBreakRows: true,
+					heights: [25, 50, 75, 25, 50, 75],
+					body: [
+						['H', { stack: ['J0', 'J1', 'J2'] }, 'K'],
+						[{ rowSpan: 3, stack: ['A0', 'A1', 'A2', 'A3', 'A4'] }, 'B', 'C'],
+						['', { rowSpan: 4, stack: ['D0', 'D1'] }, 'P'],
+						['', '', 'E'],
+						[{ stack: ['G0', 'G1'] }, '', 'Q'],
+						['I', '', 'L']
+					]
+				} }, { text: 'After', margin: [0, 62, 0, 0] }]
+			}]
+		});
+		var page = pages.find(page => page.items.some(item => item.type === 'line' && item.item.inlines[0].text === 'G0'));
+		assert.ok(page, 'the affected cell must be rendered');
+		var lines = page.items.filter(item => item.type === 'line' && /^G[01]$/.test(item.item.inlines[0].text))
+			.map(item => item.item);
+		assert.equal(lines.length, 2);
+		var leftBorders = page.items.filter(item => item.type === 'vector' && item.item.type === 'line' &&
+			item.item.x1 === 20.5 && item.item.x1 === item.item.x2);
+		assert.ok(leftBorders.some(({ item }) => item.y1 <= lines[0].y && item.y2 >= lines[1].y + lines[1].getHeight()),
+			'the vertical border must cover both lines of the affected cell');
+		assert.equal(pages.length, 2);
+		assert.ok(pages[1].items.some(item => item.type === 'line' && item.item.inlines[0].text === 'After'));
+	});
+
+	it('preserves room below a height break in a table without a header (#1597)', function () {
+		function cell(prefix, count, rowSpan = 1) {
+			return { stack: Array.from({ length: count }, (_, i) => prefix + i), rowSpan };
+		}
+		var pages = testHelper.renderPages('A6', {
+			content: [{
+				pageSize: { width: 240, height: 300 }, pageMargins: 20,
+				section: [{ table: {
+					widths: [50, 50, 50], dontBreakRows: true,
+					heights: [10, 75, 75, 0, 10, 75, 75],
+					body: [
+						[cell('A', 8), cell('B', 8), cell('C', 8, 4)],
+						[cell('D', 5, 4), cell('E', 5, 2), ''],
+						['', '', ''],
+						['', cell('F', 8), ''],
+						['', cell('G', 5, 3), 'g'],
+						[cell('H', 2), '', cell('I', 2)],
+						[cell('J', 2), '', cell('K', 8)]
+					]
+				} }]
+			}]
+		});
+		var linesByPage = pages.map(page => page.items.filter(item => item.type === 'line')
+			.map(item => item.item.inlines[0].text).filter(text => /^G[0-4]$/.test(text)));
+		assert.deepEqual(linesByPage, [[], ['G0', 'G1', 'G2', 'G3'], ['G4']]);
+	});
+
 	it('keeps row heights stable when rowSpan crosses pages with dontBreakRows (#2895)', function () {
 		var dd = {
 			content: {
