@@ -73,14 +73,5 @@
   "bugs": {
     "url": "https://github.com/bpampuch/pdfmake/issues"
   },
-  "homepage": "http://pdfmake.org",
-  "config": {
-    "blanket": {
-      "pattern": "src",
-      "data-cover-never": [
-        "node_modules",
-        "tests"
-      ]
-    }
-  }
+  "homepage": "http://pdfmake.org"
 }
