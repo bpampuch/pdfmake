@@ -3,6 +3,13 @@ const pdfmake = require('../../js');
 const validate = (doc, options) => pdfmake.validateDocument(doc, options);
 
 describe('Document validation', function () {
+	it('accepts upstream line-height modes and canvas paths with strict preflight', function () {
+		const definition = { content: [{ text: 'CSS height', lineHeight: 1.4, lineHeightMode: 'css' }, { canvas: [{ type: 'path', d: 'M0 0 L20 20', x: 2, y: 3 }] }] };
+		assert.equal(validate(definition, { strict: true }).valid, true);
+		definition.content[0].lineHeightMode = 'unknown';
+		assert(validate(definition).errors.some(item => item.path === '$.content[0].lineHeightMode'));
+		assert.equal(validate({ content: [{ canvas: [{ type: 'path', d: 42 }] }] }).valid, false);
+	});
 	it('accepts binary image resources and URL cache overrides without inspecting image bytes', function () {
 		for (const image of [Buffer.from([137, 80]), new Uint8Array(50001), new ArrayBuffer(8)]) {
 			assert.equal(validate({ content: [{ image: 'logo' }], images: { logo: image } }, { strict: true }).valid, true);

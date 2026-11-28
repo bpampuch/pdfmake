@@ -24,3 +24,11 @@ pdfmake.setUrlResourceCaching('yes');
 // @ts-expect-error URL cache overrides must be booleans.
 const invalidCache: TDocumentDefinitions = { content: ['x'], images: { logo: { url: 'https://example.com/logo.png', cache: 'yes' } } };
 void invalidCache;
+
+// @ts-expect-error Only the declared overflow modes are accepted.
+const overflow: pdfmake.CreatePdfOptions = { unbreakableOverflow: 'clip' };
+void overflow;
+// @ts-expect-error A protocol handler must return binary data, not a string.
+pdfmake.registerUrlProtocol('asset', async url => ({ buffer: 'invalid', url }));
+// @ts-expect-error Concurrency is numeric.
+pdfmake.setUrlResourceConcurrency('five');

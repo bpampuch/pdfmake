@@ -10,7 +10,7 @@ export default {
 					"optional": false
 				},
 				"background": {
-					"type": 535,
+					"type": 540,
 					"optional": true
 				},
 				"compress": {
@@ -18,43 +18,43 @@ export default {
 					"optional": true
 				},
 				"defaultStyle": {
-					"type": 592,
+					"type": 597,
 					"optional": true
 				},
 				"footer": {
-					"type": 527,
+					"type": 532,
 					"optional": true
 				},
 				"header": {
-					"type": 527,
+					"type": 532,
 					"optional": true
 				},
 				"images": {
-					"type": 593,
-					"optional": true
-				},
-				"info": {
 					"type": 598,
 					"optional": true
 				},
+				"info": {
+					"type": 603,
+					"optional": true
+				},
 				"pageBreakBefore": {
-					"type": 606,
+					"type": 611,
 					"optional": true
 				},
 				"pageMargins": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 296,
+					"type": 299,
 					"optional": true
 				},
 				"pageSize": {
-					"type": 608,
+					"type": 613,
 					"optional": true
 				},
 				"styles": {
-					"type": 609,
+					"type": 614,
 					"optional": true
 				},
 				"userPassword": {
@@ -66,15 +66,15 @@ export default {
 					"optional": true
 				},
 				"permissions": {
-					"type": 613,
-					"optional": true
-				},
-				"version": {
 					"type": 618,
 					"optional": true
 				},
+				"version": {
+					"type": 623,
+					"optional": true
+				},
 				"subset": {
-					"type": 625,
+					"type": 630,
 					"optional": true
 				},
 				"tagged": {
@@ -86,11 +86,11 @@ export default {
 					"optional": true
 				},
 				"watermark": {
-					"type": 636,
+					"type": 641,
 					"optional": true
 				},
 				"patterns": {
-					"type": 637,
+					"type": 642,
 					"optional": true
 				},
 				"language": {
@@ -98,11 +98,11 @@ export default {
 					"optional": true
 				},
 				"attachments": {
-					"type": 640,
+					"type": 645,
 					"optional": true
 				},
 				"files": {
-					"type": 640,
+					"type": 645,
 					"optional": true
 				}
 			}
@@ -118,22 +118,22 @@ export default {
 				7,
 				9,
 				10,
-				299,
-				409,
-				410,
-				411,
+				302,
 				412,
-				401,
 				413,
 				414,
 				415,
+				404,
 				416,
-				423,
-				435,
+				417,
+				418,
+				419,
+				426,
 				438,
-				448,
-				471,
-				528
+				441,
+				451,
+				476,
+				533
 			]
 		},
 		{
@@ -213,19 +213,19 @@ export default {
 					"optional": true
 				},
 				"absolutePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"relativePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"pageBreak": {
-					"type": 289,
+					"type": 292,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 296,
+					"type": 299,
 					"optional": true
 				},
 				"headlineLevel": {
@@ -252,6 +252,10 @@ export default {
 					"type": 14,
 					"optional": true
 				},
+				"lineHeightMode": {
+					"type": 261,
+					"optional": true
+				},
 				"bold": {
 					"type": 11,
 					"optional": true
@@ -261,7 +265,7 @@ export default {
 					"optional": true
 				},
 				"alignment": {
-					"type": 261,
+					"type": 264,
 					"optional": true
 				},
 				"color": {
@@ -269,7 +273,7 @@ export default {
 					"optional": true
 				},
 				"background": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"markerColor": {
@@ -277,11 +281,11 @@ export default {
 					"optional": true
 				},
 				"decoration": {
-					"type": 267,
+					"type": 270,
 					"optional": true
 				},
 				"decorationStyle": {
-					"type": 273,
+					"type": 276,
 					"optional": true
 				},
 				"decorationColor": {
@@ -293,7 +297,7 @@ export default {
 					"optional": true
 				},
 				"margin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"marginTop": {
@@ -341,7 +345,7 @@ export default {
 					"optional": true
 				},
 				"fillColor": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -353,7 +357,7 @@ export default {
 					"optional": true
 				},
 				"wordBreak": {
-					"type": 282,
+					"type": 285,
 					"optional": true
 				},
 				"columnGap": {
@@ -463,7 +467,7 @@ export default {
 				12,
 				3,
 				18,
-				285
+				288
 			]
 		},
 		{
@@ -485,6 +489,10 @@ export default {
 					"type": 14,
 					"optional": true
 				},
+				"lineHeightMode": {
+					"type": 261,
+					"optional": true
+				},
 				"bold": {
 					"type": 11,
 					"optional": true
@@ -494,7 +502,7 @@ export default {
 					"optional": true
 				},
 				"alignment": {
-					"type": 261,
+					"type": 264,
 					"optional": true
 				},
 				"color": {
@@ -502,7 +510,7 @@ export default {
 					"optional": true
 				},
 				"background": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"markerColor": {
@@ -510,11 +518,11 @@ export default {
 					"optional": true
 				},
 				"decoration": {
-					"type": 267,
+					"type": 270,
 					"optional": true
 				},
 				"decorationStyle": {
-					"type": 273,
+					"type": 276,
 					"optional": true
 				},
 				"decorationColor": {
@@ -526,7 +534,7 @@ export default {
 					"optional": true
 				},
 				"margin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"marginTop": {
@@ -574,7 +582,7 @@ export default {
 					"optional": true
 				},
 				"fillColor": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -586,7 +594,7 @@ export default {
 					"optional": true
 				},
 				"wordBreak": {
-					"type": 282,
+					"type": 285,
 					"optional": true
 				},
 				"columnGap": {
@@ -1811,9 +1819,25 @@ export default {
 			"items": [
 				12,
 				262,
-				263,
-				264,
-				265
+				263
+			]
+		},
+		{
+			"kind": "literal",
+			"value": "fontHeight"
+		},
+		{
+			"kind": "literal",
+			"value": "css"
+		},
+		{
+			"kind": "union",
+			"items": [
+				12,
+				265,
+				266,
+				267,
+				268
 			]
 		},
 		{
@@ -1844,10 +1868,10 @@ export default {
 			"kind": "union",
 			"items": [
 				12,
-				268,
-				269,
-				270,
-				271
+				271,
+				272,
+				273,
+				274
 			]
 		},
 		{
@@ -1864,25 +1888,25 @@ export default {
 		},
 		{
 			"kind": "array",
-			"item": 272
+			"item": 275
 		},
 		{
 			"kind": "union",
 			"items": [
-				268,
-				269,
-				270
+				271,
+				272,
+				273
 			]
 		},
 		{
 			"kind": "union",
 			"items": [
 				12,
-				274,
-				275,
-				276,
 				277,
-				278
+				278,
+				279,
+				280,
+				281
 			]
 		},
 		{
@@ -1910,8 +1934,8 @@ export default {
 			"items": [
 				12,
 				4,
-				280,
-				281
+				283,
+				284
 			]
 		},
 		{
@@ -1934,8 +1958,8 @@ export default {
 			"kind": "union",
 			"items": [
 				12,
-				283,
-				284
+				286,
+				287
 			]
 		},
 		{
@@ -1948,7 +1972,7 @@ export default {
 		},
 		{
 			"kind": "array",
-			"item": 286
+			"item": 289
 		},
 		{
 			"kind": "union",
@@ -1961,7 +1985,7 @@ export default {
 			"kind": "union",
 			"items": [
 				12,
-				288
+				291
 			]
 		},
 		{
@@ -1981,12 +2005,12 @@ export default {
 			"kind": "union",
 			"items": [
 				12,
-				290,
-				291,
-				292,
 				293,
 				294,
-				295
+				295,
+				296,
+				297,
+				298
 			]
 		},
 		{
@@ -2017,8 +2041,8 @@ export default {
 			"kind": "union",
 			"items": [
 				12,
-				297,
-				298
+				300,
+				301
 			]
 		},
 		{
@@ -2033,7 +2057,7 @@ export default {
 			"kind": "object",
 			"properties": {
 				"columns": {
-					"type": 300,
+					"type": 303,
 					"optional": false
 				},
 				"snakingColumns": {
@@ -2053,19 +2077,19 @@ export default {
 					"optional": true
 				},
 				"absolutePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"relativePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"pageBreak": {
-					"type": 289,
+					"type": 292,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 296,
+					"type": 299,
 					"optional": true
 				},
 				"headlineLevel": {
@@ -2092,6 +2116,10 @@ export default {
 					"type": 14,
 					"optional": true
 				},
+				"lineHeightMode": {
+					"type": 261,
+					"optional": true
+				},
 				"bold": {
 					"type": 11,
 					"optional": true
@@ -2101,7 +2129,7 @@ export default {
 					"optional": true
 				},
 				"alignment": {
-					"type": 261,
+					"type": 264,
 					"optional": true
 				},
 				"color": {
@@ -2109,7 +2137,7 @@ export default {
 					"optional": true
 				},
 				"background": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"markerColor": {
@@ -2117,11 +2145,11 @@ export default {
 					"optional": true
 				},
 				"decoration": {
-					"type": 267,
+					"type": 270,
 					"optional": true
 				},
 				"decorationStyle": {
-					"type": 273,
+					"type": 276,
 					"optional": true
 				},
 				"decorationColor": {
@@ -2133,7 +2161,7 @@ export default {
 					"optional": true
 				},
 				"margin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"marginTop": {
@@ -2181,7 +2209,7 @@ export default {
 					"optional": true
 				},
 				"fillColor": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -2193,7 +2221,7 @@ export default {
 					"optional": true
 				},
 				"wordBreak": {
-					"type": 282,
+					"type": 285,
 					"optional": true
 				},
 				"columnGap": {
@@ -2260,26 +2288,21 @@ export default {
 		},
 		{
 			"kind": "array",
-			"item": 301
+			"item": 304
 		},
 		{
 			"kind": "union",
 			"items": [
-				302,
-				303,
-				304,
 				305,
 				306,
+				307,
 				308,
 				309,
-				310,
 				311,
+				312,
 				313,
-				579,
-				580,
-				581,
-				582,
-				583,
+				314,
+				316,
 				584,
 				585,
 				586,
@@ -2287,7 +2310,12 @@ export default {
 				588,
 				589,
 				590,
-				591
+				591,
+				592,
+				593,
+				594,
+				595,
+				596
 			]
 		},
 		{
@@ -2308,7 +2336,7 @@ export default {
 			"kind": "object",
 			"properties": {
 				"width": {
-					"type": 307,
+					"type": 310,
 					"optional": true
 				}
 			},
@@ -2374,19 +2402,19 @@ export default {
 					"optional": true
 				},
 				"absolutePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"relativePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"pageBreak": {
-					"type": 289,
+					"type": 292,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 296,
+					"type": 299,
 					"optional": true
 				},
 				"headlineLevel": {
@@ -2413,6 +2441,10 @@ export default {
 					"type": 14,
 					"optional": true
 				},
+				"lineHeightMode": {
+					"type": 261,
+					"optional": true
+				},
 				"bold": {
 					"type": 11,
 					"optional": true
@@ -2422,7 +2454,7 @@ export default {
 					"optional": true
 				},
 				"alignment": {
-					"type": 261,
+					"type": 264,
 					"optional": true
 				},
 				"color": {
@@ -2430,7 +2462,7 @@ export default {
 					"optional": true
 				},
 				"background": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"markerColor": {
@@ -2438,11 +2470,11 @@ export default {
 					"optional": true
 				},
 				"decoration": {
-					"type": 267,
+					"type": 270,
 					"optional": true
 				},
 				"decorationStyle": {
-					"type": 273,
+					"type": 276,
 					"optional": true
 				},
 				"decorationColor": {
@@ -2454,7 +2486,7 @@ export default {
 					"optional": true
 				},
 				"margin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"marginTop": {
@@ -2502,7 +2534,7 @@ export default {
 					"optional": true
 				},
 				"fillColor": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -2514,7 +2546,7 @@ export default {
 					"optional": true
 				},
 				"wordBreak": {
-					"type": 282,
+					"type": 285,
 					"optional": true
 				},
 				"columnGap": {
@@ -2578,7 +2610,7 @@ export default {
 					"optional": true
 				},
 				"width": {
-					"type": 307,
+					"type": 310,
 					"optional": true
 				}
 			}
@@ -2587,7 +2619,7 @@ export default {
 			"kind": "object",
 			"properties": {
 				"columns": {
-					"type": 300,
+					"type": 303,
 					"optional": false
 				},
 				"snakingColumns": {
@@ -2607,19 +2639,19 @@ export default {
 					"optional": true
 				},
 				"absolutePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"relativePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"pageBreak": {
-					"type": 289,
+					"type": 292,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 296,
+					"type": 299,
 					"optional": true
 				},
 				"headlineLevel": {
@@ -2646,6 +2678,10 @@ export default {
 					"type": 14,
 					"optional": true
 				},
+				"lineHeightMode": {
+					"type": 261,
+					"optional": true
+				},
 				"bold": {
 					"type": 11,
 					"optional": true
@@ -2655,7 +2691,7 @@ export default {
 					"optional": true
 				},
 				"alignment": {
-					"type": 261,
+					"type": 264,
 					"optional": true
 				},
 				"color": {
@@ -2663,7 +2699,7 @@ export default {
 					"optional": true
 				},
 				"background": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"markerColor": {
@@ -2671,11 +2707,11 @@ export default {
 					"optional": true
 				},
 				"decoration": {
-					"type": 267,
+					"type": 270,
 					"optional": true
 				},
 				"decorationStyle": {
-					"type": 273,
+					"type": 276,
 					"optional": true
 				},
 				"decorationColor": {
@@ -2687,7 +2723,7 @@ export default {
 					"optional": true
 				},
 				"margin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"marginTop": {
@@ -2735,7 +2771,7 @@ export default {
 					"optional": true
 				},
 				"fillColor": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -2747,7 +2783,7 @@ export default {
 					"optional": true
 				},
 				"wordBreak": {
-					"type": 282,
+					"type": 285,
 					"optional": true
 				},
 				"columnGap": {
@@ -2811,7 +2847,7 @@ export default {
 					"optional": true
 				},
 				"width": {
-					"type": 307,
+					"type": 310,
 					"optional": true
 				}
 			}
@@ -2820,7 +2856,7 @@ export default {
 			"kind": "object",
 			"properties": {
 				"stack": {
-					"type": 312,
+					"type": 315,
 					"optional": false
 				},
 				"overlayPattern": {
@@ -2836,19 +2872,19 @@ export default {
 					"optional": true
 				},
 				"absolutePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"relativePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"pageBreak": {
-					"type": 289,
+					"type": 292,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 296,
+					"type": 299,
 					"optional": true
 				},
 				"headlineLevel": {
@@ -2875,6 +2911,10 @@ export default {
 					"type": 14,
 					"optional": true
 				},
+				"lineHeightMode": {
+					"type": 261,
+					"optional": true
+				},
 				"bold": {
 					"type": 11,
 					"optional": true
@@ -2884,7 +2924,7 @@ export default {
 					"optional": true
 				},
 				"alignment": {
-					"type": 261,
+					"type": 264,
 					"optional": true
 				},
 				"color": {
@@ -2892,7 +2932,7 @@ export default {
 					"optional": true
 				},
 				"background": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"markerColor": {
@@ -2900,11 +2940,11 @@ export default {
 					"optional": true
 				},
 				"decoration": {
-					"type": 267,
+					"type": 270,
 					"optional": true
 				},
 				"decorationStyle": {
-					"type": 273,
+					"type": 276,
 					"optional": true
 				},
 				"decorationColor": {
@@ -2916,7 +2956,7 @@ export default {
 					"optional": true
 				},
 				"margin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"marginTop": {
@@ -2964,7 +3004,7 @@ export default {
 					"optional": true
 				},
 				"fillColor": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -2976,7 +3016,7 @@ export default {
 					"optional": true
 				},
 				"wordBreak": {
-					"type": 282,
+					"type": 285,
 					"optional": true
 				},
 				"columnGap": {
@@ -3040,7 +3080,7 @@ export default {
 					"optional": true
 				},
 				"width": {
-					"type": 307,
+					"type": 310,
 					"optional": true
 				}
 			}
@@ -3053,11 +3093,11 @@ export default {
 			"kind": "object",
 			"properties": {
 				"ul": {
-					"type": 314,
+					"type": 317,
 					"optional": false
 				},
 				"type": {
-					"type": 321,
+					"type": 324,
 					"optional": true
 				},
 				"overlayPattern": {
@@ -3073,19 +3113,19 @@ export default {
 					"optional": true
 				},
 				"absolutePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"relativePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"pageBreak": {
-					"type": 289,
+					"type": 292,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 296,
+					"type": 299,
 					"optional": true
 				},
 				"headlineLevel": {
@@ -3112,6 +3152,10 @@ export default {
 					"type": 14,
 					"optional": true
 				},
+				"lineHeightMode": {
+					"type": 261,
+					"optional": true
+				},
 				"bold": {
 					"type": 11,
 					"optional": true
@@ -3121,7 +3165,7 @@ export default {
 					"optional": true
 				},
 				"alignment": {
-					"type": 261,
+					"type": 264,
 					"optional": true
 				},
 				"color": {
@@ -3129,7 +3173,7 @@ export default {
 					"optional": true
 				},
 				"background": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"markerColor": {
@@ -3137,11 +3181,11 @@ export default {
 					"optional": true
 				},
 				"decoration": {
-					"type": 267,
+					"type": 270,
 					"optional": true
 				},
 				"decorationStyle": {
-					"type": 273,
+					"type": 276,
 					"optional": true
 				},
 				"decorationColor": {
@@ -3153,7 +3197,7 @@ export default {
 					"optional": true
 				},
 				"margin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"marginTop": {
@@ -3201,7 +3245,7 @@ export default {
 					"optional": true
 				},
 				"fillColor": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -3213,7 +3257,7 @@ export default {
 					"optional": true
 				},
 				"wordBreak": {
-					"type": 282,
+					"type": 285,
 					"optional": true
 				},
 				"columnGap": {
@@ -3277,41 +3321,41 @@ export default {
 					"optional": true
 				},
 				"width": {
-					"type": 307,
+					"type": 310,
 					"optional": true
 				}
 			}
 		},
 		{
 			"kind": "array",
-			"item": 315
+			"item": 318
 		},
 		{
 			"kind": "union",
 			"items": [
-				316,
-				317,
-				318,
 				319,
 				320,
-				326,
-				327,
-				328,
+				321,
+				322,
+				323,
 				329,
 				330,
 				331,
-				567,
-				568,
-				569,
-				570,
-				571,
+				332,
+				333,
+				334,
 				572,
 				573,
 				574,
 				575,
 				576,
 				577,
-				578
+				578,
+				579,
+				580,
+				581,
+				582,
+				583
 			]
 		},
 		{
@@ -3332,7 +3376,7 @@ export default {
 			"kind": "object",
 			"properties": {
 				"listType": {
-					"type": 321,
+					"type": 324,
 					"optional": true
 				},
 				"markerColor": {
@@ -3346,10 +3390,10 @@ export default {
 			"kind": "union",
 			"items": [
 				12,
-				322,
-				323,
-				324,
-				325
+				325,
+				326,
+				327,
+				328
 			]
 		},
 		{
@@ -3420,19 +3464,19 @@ export default {
 					"optional": true
 				},
 				"absolutePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"relativePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"pageBreak": {
-					"type": 289,
+					"type": 292,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 296,
+					"type": 299,
 					"optional": true
 				},
 				"headlineLevel": {
@@ -3459,6 +3503,10 @@ export default {
 					"type": 14,
 					"optional": true
 				},
+				"lineHeightMode": {
+					"type": 261,
+					"optional": true
+				},
 				"bold": {
 					"type": 11,
 					"optional": true
@@ -3468,7 +3516,7 @@ export default {
 					"optional": true
 				},
 				"alignment": {
-					"type": 261,
+					"type": 264,
 					"optional": true
 				},
 				"color": {
@@ -3476,7 +3524,7 @@ export default {
 					"optional": true
 				},
 				"background": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"markerColor": {
@@ -3484,11 +3532,11 @@ export default {
 					"optional": true
 				},
 				"decoration": {
-					"type": 267,
+					"type": 270,
 					"optional": true
 				},
 				"decorationStyle": {
-					"type": 273,
+					"type": 276,
 					"optional": true
 				},
 				"decorationColor": {
@@ -3500,7 +3548,7 @@ export default {
 					"optional": true
 				},
 				"margin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"marginTop": {
@@ -3548,7 +3596,7 @@ export default {
 					"optional": true
 				},
 				"fillColor": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -3560,7 +3608,7 @@ export default {
 					"optional": true
 				},
 				"wordBreak": {
-					"type": 282,
+					"type": 285,
 					"optional": true
 				},
 				"columnGap": {
@@ -3624,7 +3672,7 @@ export default {
 					"optional": true
 				},
 				"listType": {
-					"type": 321,
+					"type": 324,
 					"optional": true
 				}
 			}
@@ -3633,7 +3681,7 @@ export default {
 			"kind": "object",
 			"properties": {
 				"columns": {
-					"type": 300,
+					"type": 303,
 					"optional": false
 				},
 				"snakingColumns": {
@@ -3653,19 +3701,19 @@ export default {
 					"optional": true
 				},
 				"absolutePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"relativePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"pageBreak": {
-					"type": 289,
+					"type": 292,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 296,
+					"type": 299,
 					"optional": true
 				},
 				"headlineLevel": {
@@ -3692,6 +3740,10 @@ export default {
 					"type": 14,
 					"optional": true
 				},
+				"lineHeightMode": {
+					"type": 261,
+					"optional": true
+				},
 				"bold": {
 					"type": 11,
 					"optional": true
@@ -3701,7 +3753,7 @@ export default {
 					"optional": true
 				},
 				"alignment": {
-					"type": 261,
+					"type": 264,
 					"optional": true
 				},
 				"color": {
@@ -3709,7 +3761,7 @@ export default {
 					"optional": true
 				},
 				"background": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"markerColor": {
@@ -3717,11 +3769,11 @@ export default {
 					"optional": true
 				},
 				"decoration": {
-					"type": 267,
+					"type": 270,
 					"optional": true
 				},
 				"decorationStyle": {
-					"type": 273,
+					"type": 276,
 					"optional": true
 				},
 				"decorationColor": {
@@ -3733,7 +3785,7 @@ export default {
 					"optional": true
 				},
 				"margin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"marginTop": {
@@ -3781,7 +3833,7 @@ export default {
 					"optional": true
 				},
 				"fillColor": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -3793,7 +3845,7 @@ export default {
 					"optional": true
 				},
 				"wordBreak": {
-					"type": 282,
+					"type": 285,
 					"optional": true
 				},
 				"columnGap": {
@@ -3857,7 +3909,7 @@ export default {
 					"optional": true
 				},
 				"listType": {
-					"type": 321,
+					"type": 324,
 					"optional": true
 				}
 			}
@@ -3866,7 +3918,7 @@ export default {
 			"kind": "object",
 			"properties": {
 				"stack": {
-					"type": 312,
+					"type": 315,
 					"optional": false
 				},
 				"overlayPattern": {
@@ -3882,19 +3934,19 @@ export default {
 					"optional": true
 				},
 				"absolutePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"relativePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"pageBreak": {
-					"type": 289,
+					"type": 292,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 296,
+					"type": 299,
 					"optional": true
 				},
 				"headlineLevel": {
@@ -3921,6 +3973,10 @@ export default {
 					"type": 14,
 					"optional": true
 				},
+				"lineHeightMode": {
+					"type": 261,
+					"optional": true
+				},
 				"bold": {
 					"type": 11,
 					"optional": true
@@ -3930,7 +3986,7 @@ export default {
 					"optional": true
 				},
 				"alignment": {
-					"type": 261,
+					"type": 264,
 					"optional": true
 				},
 				"color": {
@@ -3938,7 +3994,7 @@ export default {
 					"optional": true
 				},
 				"background": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"markerColor": {
@@ -3946,11 +4002,11 @@ export default {
 					"optional": true
 				},
 				"decoration": {
-					"type": 267,
+					"type": 270,
 					"optional": true
 				},
 				"decorationStyle": {
-					"type": 273,
+					"type": 276,
 					"optional": true
 				},
 				"decorationColor": {
@@ -3962,7 +4018,7 @@ export default {
 					"optional": true
 				},
 				"margin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"marginTop": {
@@ -4010,7 +4066,7 @@ export default {
 					"optional": true
 				},
 				"fillColor": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -4022,7 +4078,7 @@ export default {
 					"optional": true
 				},
 				"wordBreak": {
-					"type": 282,
+					"type": 285,
 					"optional": true
 				},
 				"columnGap": {
@@ -4086,7 +4142,7 @@ export default {
 					"optional": true
 				},
 				"listType": {
-					"type": 321,
+					"type": 324,
 					"optional": true
 				}
 			}
@@ -4095,11 +4151,11 @@ export default {
 			"kind": "object",
 			"properties": {
 				"ul": {
-					"type": 314,
+					"type": 317,
 					"optional": false
 				},
 				"type": {
-					"type": 321,
+					"type": 324,
 					"optional": true
 				},
 				"overlayPattern": {
@@ -4115,19 +4171,19 @@ export default {
 					"optional": true
 				},
 				"absolutePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"relativePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"pageBreak": {
-					"type": 289,
+					"type": 292,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 296,
+					"type": 299,
 					"optional": true
 				},
 				"headlineLevel": {
@@ -4154,6 +4210,10 @@ export default {
 					"type": 14,
 					"optional": true
 				},
+				"lineHeightMode": {
+					"type": 261,
+					"optional": true
+				},
 				"bold": {
 					"type": 11,
 					"optional": true
@@ -4163,7 +4223,7 @@ export default {
 					"optional": true
 				},
 				"alignment": {
-					"type": 261,
+					"type": 264,
 					"optional": true
 				},
 				"color": {
@@ -4171,7 +4231,7 @@ export default {
 					"optional": true
 				},
 				"background": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"markerColor": {
@@ -4179,11 +4239,11 @@ export default {
 					"optional": true
 				},
 				"decoration": {
-					"type": 267,
+					"type": 270,
 					"optional": true
 				},
 				"decorationStyle": {
-					"type": 273,
+					"type": 276,
 					"optional": true
 				},
 				"decorationColor": {
@@ -4195,7 +4255,7 @@ export default {
 					"optional": true
 				},
 				"margin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"marginTop": {
@@ -4243,7 +4303,7 @@ export default {
 					"optional": true
 				},
 				"fillColor": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -4255,7 +4315,7 @@ export default {
 					"optional": true
 				},
 				"wordBreak": {
-					"type": 282,
+					"type": 285,
 					"optional": true
 				},
 				"columnGap": {
@@ -4319,7 +4379,7 @@ export default {
 					"optional": true
 				},
 				"listType": {
-					"type": 321,
+					"type": 324,
 					"optional": true
 				}
 			}
@@ -4328,15 +4388,15 @@ export default {
 			"kind": "object",
 			"properties": {
 				"ol": {
-					"type": 332,
+					"type": 335,
 					"optional": false
 				},
 				"type": {
-					"type": 339,
+					"type": 342,
 					"optional": true
 				},
 				"separator": {
-					"type": 351,
+					"type": 354,
 					"optional": true
 				},
 				"reversed": {
@@ -4360,19 +4420,19 @@ export default {
 					"optional": true
 				},
 				"absolutePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"relativePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"pageBreak": {
-					"type": 289,
+					"type": 292,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 296,
+					"type": 299,
 					"optional": true
 				},
 				"headlineLevel": {
@@ -4399,6 +4459,10 @@ export default {
 					"type": 14,
 					"optional": true
 				},
+				"lineHeightMode": {
+					"type": 261,
+					"optional": true
+				},
 				"bold": {
 					"type": 11,
 					"optional": true
@@ -4408,7 +4472,7 @@ export default {
 					"optional": true
 				},
 				"alignment": {
-					"type": 261,
+					"type": 264,
 					"optional": true
 				},
 				"color": {
@@ -4416,7 +4480,7 @@ export default {
 					"optional": true
 				},
 				"background": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"markerColor": {
@@ -4424,11 +4488,11 @@ export default {
 					"optional": true
 				},
 				"decoration": {
-					"type": 267,
+					"type": 270,
 					"optional": true
 				},
 				"decorationStyle": {
-					"type": 273,
+					"type": 276,
 					"optional": true
 				},
 				"decorationColor": {
@@ -4440,7 +4504,7 @@ export default {
 					"optional": true
 				},
 				"margin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"marginTop": {
@@ -4488,7 +4552,7 @@ export default {
 					"optional": true
 				},
 				"fillColor": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -4500,7 +4564,7 @@ export default {
 					"optional": true
 				},
 				"wordBreak": {
-					"type": 282,
+					"type": 285,
 					"optional": true
 				},
 				"columnGap": {
@@ -4564,41 +4628,41 @@ export default {
 					"optional": true
 				},
 				"listType": {
-					"type": 321,
+					"type": 324,
 					"optional": true
 				}
 			}
 		},
 		{
 			"kind": "array",
-			"item": 333
+			"item": 336
 		},
 		{
 			"kind": "union",
 			"items": [
-				334,
-				335,
-				336,
 				337,
 				338,
-				345,
-				346,
-				347,
+				339,
+				340,
+				341,
 				348,
 				349,
 				350,
+				351,
+				352,
 				353,
-				556,
-				557,
-				558,
-				559,
-				560,
+				356,
 				561,
 				562,
 				563,
 				564,
 				565,
-				566
+				566,
+				567,
+				568,
+				569,
+				570,
+				571
 			]
 		},
 		{
@@ -4623,7 +4687,7 @@ export default {
 					"optional": true
 				},
 				"listType": {
-					"type": 339,
+					"type": 342,
 					"optional": true
 				},
 				"markerColor": {
@@ -4637,12 +4701,12 @@ export default {
 			"kind": "union",
 			"items": [
 				12,
-				340,
-				322,
-				341,
-				342,
 				343,
-				344
+				325,
+				344,
+				345,
+				346,
+				347
 			]
 		},
 		{
@@ -4717,19 +4781,19 @@ export default {
 					"optional": true
 				},
 				"absolutePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"relativePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"pageBreak": {
-					"type": 289,
+					"type": 292,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 296,
+					"type": 299,
 					"optional": true
 				},
 				"headlineLevel": {
@@ -4756,6 +4820,10 @@ export default {
 					"type": 14,
 					"optional": true
 				},
+				"lineHeightMode": {
+					"type": 261,
+					"optional": true
+				},
 				"bold": {
 					"type": 11,
 					"optional": true
@@ -4765,7 +4833,7 @@ export default {
 					"optional": true
 				},
 				"alignment": {
-					"type": 261,
+					"type": 264,
 					"optional": true
 				},
 				"color": {
@@ -4773,7 +4841,7 @@ export default {
 					"optional": true
 				},
 				"background": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"markerColor": {
@@ -4781,11 +4849,11 @@ export default {
 					"optional": true
 				},
 				"decoration": {
-					"type": 267,
+					"type": 270,
 					"optional": true
 				},
 				"decorationStyle": {
-					"type": 273,
+					"type": 276,
 					"optional": true
 				},
 				"decorationColor": {
@@ -4797,7 +4865,7 @@ export default {
 					"optional": true
 				},
 				"margin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"marginTop": {
@@ -4845,7 +4913,7 @@ export default {
 					"optional": true
 				},
 				"fillColor": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -4857,7 +4925,7 @@ export default {
 					"optional": true
 				},
 				"wordBreak": {
-					"type": 282,
+					"type": 285,
 					"optional": true
 				},
 				"columnGap": {
@@ -4925,7 +4993,7 @@ export default {
 					"optional": true
 				},
 				"listType": {
-					"type": 339,
+					"type": 342,
 					"optional": true
 				}
 			}
@@ -4934,7 +5002,7 @@ export default {
 			"kind": "object",
 			"properties": {
 				"columns": {
-					"type": 300,
+					"type": 303,
 					"optional": false
 				},
 				"snakingColumns": {
@@ -4954,19 +5022,19 @@ export default {
 					"optional": true
 				},
 				"absolutePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"relativePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"pageBreak": {
-					"type": 289,
+					"type": 292,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 296,
+					"type": 299,
 					"optional": true
 				},
 				"headlineLevel": {
@@ -4993,6 +5061,10 @@ export default {
 					"type": 14,
 					"optional": true
 				},
+				"lineHeightMode": {
+					"type": 261,
+					"optional": true
+				},
 				"bold": {
 					"type": 11,
 					"optional": true
@@ -5002,7 +5074,7 @@ export default {
 					"optional": true
 				},
 				"alignment": {
-					"type": 261,
+					"type": 264,
 					"optional": true
 				},
 				"color": {
@@ -5010,7 +5082,7 @@ export default {
 					"optional": true
 				},
 				"background": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"markerColor": {
@@ -5018,11 +5090,11 @@ export default {
 					"optional": true
 				},
 				"decoration": {
-					"type": 267,
+					"type": 270,
 					"optional": true
 				},
 				"decorationStyle": {
-					"type": 273,
+					"type": 276,
 					"optional": true
 				},
 				"decorationColor": {
@@ -5034,7 +5106,7 @@ export default {
 					"optional": true
 				},
 				"margin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"marginTop": {
@@ -5082,7 +5154,7 @@ export default {
 					"optional": true
 				},
 				"fillColor": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -5094,7 +5166,7 @@ export default {
 					"optional": true
 				},
 				"wordBreak": {
-					"type": 282,
+					"type": 285,
 					"optional": true
 				},
 				"columnGap": {
@@ -5162,7 +5234,7 @@ export default {
 					"optional": true
 				},
 				"listType": {
-					"type": 339,
+					"type": 342,
 					"optional": true
 				}
 			}
@@ -5171,7 +5243,7 @@ export default {
 			"kind": "object",
 			"properties": {
 				"stack": {
-					"type": 312,
+					"type": 315,
 					"optional": false
 				},
 				"overlayPattern": {
@@ -5187,19 +5259,19 @@ export default {
 					"optional": true
 				},
 				"absolutePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"relativePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"pageBreak": {
-					"type": 289,
+					"type": 292,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 296,
+					"type": 299,
 					"optional": true
 				},
 				"headlineLevel": {
@@ -5226,6 +5298,10 @@ export default {
 					"type": 14,
 					"optional": true
 				},
+				"lineHeightMode": {
+					"type": 261,
+					"optional": true
+				},
 				"bold": {
 					"type": 11,
 					"optional": true
@@ -5235,7 +5311,7 @@ export default {
 					"optional": true
 				},
 				"alignment": {
-					"type": 261,
+					"type": 264,
 					"optional": true
 				},
 				"color": {
@@ -5243,7 +5319,7 @@ export default {
 					"optional": true
 				},
 				"background": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"markerColor": {
@@ -5251,11 +5327,11 @@ export default {
 					"optional": true
 				},
 				"decoration": {
-					"type": 267,
+					"type": 270,
 					"optional": true
 				},
 				"decorationStyle": {
-					"type": 273,
+					"type": 276,
 					"optional": true
 				},
 				"decorationColor": {
@@ -5267,7 +5343,7 @@ export default {
 					"optional": true
 				},
 				"margin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"marginTop": {
@@ -5315,7 +5391,7 @@ export default {
 					"optional": true
 				},
 				"fillColor": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -5327,7 +5403,7 @@ export default {
 					"optional": true
 				},
 				"wordBreak": {
-					"type": 282,
+					"type": 285,
 					"optional": true
 				},
 				"columnGap": {
@@ -5395,7 +5471,7 @@ export default {
 					"optional": true
 				},
 				"listType": {
-					"type": 339,
+					"type": 342,
 					"optional": true
 				}
 			}
@@ -5404,11 +5480,11 @@ export default {
 			"kind": "object",
 			"properties": {
 				"ul": {
-					"type": 314,
+					"type": 317,
 					"optional": false
 				},
 				"type": {
-					"type": 321,
+					"type": 324,
 					"optional": true
 				},
 				"overlayPattern": {
@@ -5424,19 +5500,19 @@ export default {
 					"optional": true
 				},
 				"absolutePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"relativePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"pageBreak": {
-					"type": 289,
+					"type": 292,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 296,
+					"type": 299,
 					"optional": true
 				},
 				"headlineLevel": {
@@ -5463,6 +5539,10 @@ export default {
 					"type": 14,
 					"optional": true
 				},
+				"lineHeightMode": {
+					"type": 261,
+					"optional": true
+				},
 				"bold": {
 					"type": 11,
 					"optional": true
@@ -5472,7 +5552,7 @@ export default {
 					"optional": true
 				},
 				"alignment": {
-					"type": 261,
+					"type": 264,
 					"optional": true
 				},
 				"color": {
@@ -5480,7 +5560,7 @@ export default {
 					"optional": true
 				},
 				"background": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"markerColor": {
@@ -5488,11 +5568,11 @@ export default {
 					"optional": true
 				},
 				"decoration": {
-					"type": 267,
+					"type": 270,
 					"optional": true
 				},
 				"decorationStyle": {
-					"type": 273,
+					"type": 276,
 					"optional": true
 				},
 				"decorationColor": {
@@ -5504,7 +5584,7 @@ export default {
 					"optional": true
 				},
 				"margin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"marginTop": {
@@ -5552,7 +5632,7 @@ export default {
 					"optional": true
 				},
 				"fillColor": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -5564,7 +5644,7 @@ export default {
 					"optional": true
 				},
 				"wordBreak": {
-					"type": 282,
+					"type": 285,
 					"optional": true
 				},
 				"columnGap": {
@@ -5632,7 +5712,7 @@ export default {
 					"optional": true
 				},
 				"listType": {
-					"type": 339,
+					"type": 342,
 					"optional": true
 				}
 			}
@@ -5641,15 +5721,15 @@ export default {
 			"kind": "object",
 			"properties": {
 				"ol": {
-					"type": 332,
+					"type": 335,
 					"optional": false
 				},
 				"type": {
-					"type": 339,
+					"type": 342,
 					"optional": true
 				},
 				"separator": {
-					"type": 351,
+					"type": 354,
 					"optional": true
 				},
 				"reversed": {
@@ -5673,19 +5753,19 @@ export default {
 					"optional": true
 				},
 				"absolutePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"relativePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"pageBreak": {
-					"type": 289,
+					"type": 292,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 296,
+					"type": 299,
 					"optional": true
 				},
 				"headlineLevel": {
@@ -5712,6 +5792,10 @@ export default {
 					"type": 14,
 					"optional": true
 				},
+				"lineHeightMode": {
+					"type": 261,
+					"optional": true
+				},
 				"bold": {
 					"type": 11,
 					"optional": true
@@ -5721,7 +5805,7 @@ export default {
 					"optional": true
 				},
 				"alignment": {
-					"type": 261,
+					"type": 264,
 					"optional": true
 				},
 				"color": {
@@ -5729,7 +5813,7 @@ export default {
 					"optional": true
 				},
 				"background": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"markerColor": {
@@ -5737,11 +5821,11 @@ export default {
 					"optional": true
 				},
 				"decoration": {
-					"type": 267,
+					"type": 270,
 					"optional": true
 				},
 				"decorationStyle": {
-					"type": 273,
+					"type": 276,
 					"optional": true
 				},
 				"decorationColor": {
@@ -5753,7 +5837,7 @@ export default {
 					"optional": true
 				},
 				"margin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"marginTop": {
@@ -5801,7 +5885,7 @@ export default {
 					"optional": true
 				},
 				"fillColor": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -5813,7 +5897,7 @@ export default {
 					"optional": true
 				},
 				"wordBreak": {
-					"type": 282,
+					"type": 285,
 					"optional": true
 				},
 				"columnGap": {
@@ -5881,7 +5965,7 @@ export default {
 					"optional": true
 				},
 				"listType": {
-					"type": 339,
+					"type": 342,
 					"optional": true
 				}
 			}
@@ -5891,7 +5975,7 @@ export default {
 			"items": [
 				12,
 				3,
-				352
+				355
 			]
 		},
 		{
@@ -5905,15 +5989,15 @@ export default {
 			"kind": "object",
 			"properties": {
 				"tableAlignment": {
-					"type": 354,
+					"type": 357,
 					"optional": true
 				},
 				"table": {
-					"type": 355,
+					"type": 358,
 					"optional": false
 				},
 				"layout": {
-					"type": 381,
+					"type": 384,
 					"optional": true
 				},
 				"overlayPattern": {
@@ -5929,19 +6013,19 @@ export default {
 					"optional": true
 				},
 				"absolutePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"relativePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"pageBreak": {
-					"type": 289,
+					"type": 292,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 296,
+					"type": 299,
 					"optional": true
 				},
 				"headlineLevel": {
@@ -5968,6 +6052,10 @@ export default {
 					"type": 14,
 					"optional": true
 				},
+				"lineHeightMode": {
+					"type": 261,
+					"optional": true
+				},
 				"bold": {
 					"type": 11,
 					"optional": true
@@ -5977,7 +6065,7 @@ export default {
 					"optional": true
 				},
 				"alignment": {
-					"type": 261,
+					"type": 264,
 					"optional": true
 				},
 				"color": {
@@ -5985,7 +6073,7 @@ export default {
 					"optional": true
 				},
 				"background": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"markerColor": {
@@ -5993,11 +6081,11 @@ export default {
 					"optional": true
 				},
 				"decoration": {
-					"type": 267,
+					"type": 270,
 					"optional": true
 				},
 				"decorationStyle": {
-					"type": 273,
+					"type": 276,
 					"optional": true
 				},
 				"decorationColor": {
@@ -6009,7 +6097,7 @@ export default {
 					"optional": true
 				},
 				"margin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"marginTop": {
@@ -6057,7 +6145,7 @@ export default {
 					"optional": true
 				},
 				"fillColor": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -6069,7 +6157,7 @@ export default {
 					"optional": true
 				},
 				"wordBreak": {
-					"type": 282,
+					"type": 285,
 					"optional": true
 				},
 				"columnGap": {
@@ -6137,7 +6225,7 @@ export default {
 					"optional": true
 				},
 				"listType": {
-					"type": 339,
+					"type": 342,
 					"optional": true
 				}
 			}
@@ -6146,24 +6234,24 @@ export default {
 			"kind": "union",
 			"items": [
 				12,
-				262,
-				263,
-				264
+				265,
+				266,
+				267
 			]
 		},
 		{
 			"kind": "object",
 			"properties": {
 				"body": {
-					"type": 356,
+					"type": 359,
 					"optional": false
 				},
 				"widths": {
-					"type": 549,
+					"type": 554,
 					"optional": true
 				},
 				"heights": {
-					"type": 553,
+					"type": 558,
 					"optional": true
 				},
 				"headerRows": {
@@ -6182,40 +6270,40 @@ export default {
 		},
 		{
 			"kind": "array",
-			"item": 357
+			"item": 360
 		},
 		{
 			"kind": "array",
-			"item": 358
+			"item": 361
 		},
 		{
 			"kind": "union",
 			"items": [
 				2,
 				7,
-				359,
-				360,
-				361,
 				362,
 				363,
-				374,
-				375,
-				376,
+				364,
+				365,
+				366,
 				377,
 				378,
 				379,
 				380,
-				399,
-				404,
-				405,
-				406,
-				542,
-				543,
-				544,
-				545,
-				546,
+				381,
+				382,
+				383,
+				402,
+				407,
+				408,
+				409,
 				547,
-				548
+				548,
+				549,
+				550,
+				551,
+				552,
+				553
 			]
 		},
 		{
@@ -6244,11 +6332,11 @@ export default {
 					"optional": true
 				},
 				"border": {
-					"type": 364,
+					"type": 367,
 					"optional": true
 				},
 				"borderColor": {
-					"type": 367,
+					"type": 370,
 					"optional": true
 				},
 				"overlayPattern": {
@@ -6256,11 +6344,11 @@ export default {
 					"optional": true
 				},
 				"overlayOpacity": {
-					"type": 369,
+					"type": 372,
 					"optional": true
 				},
 				"verticalAlignment": {
-					"type": 370,
+					"type": 373,
 					"optional": true
 				}
 			},
@@ -6270,16 +6358,16 @@ export default {
 			"kind": "union",
 			"items": [
 				12,
-				365
+				368
 			]
 		},
 		{
 			"kind": "tuple",
 			"items": [
-				366,
-				366,
-				366,
-				366
+				369,
+				369,
+				369,
+				369
 			]
 		},
 		{
@@ -6293,7 +6381,7 @@ export default {
 			"kind": "union",
 			"items": [
 				12,
-				368
+				371
 			]
 		},
 		{
@@ -6317,9 +6405,9 @@ export default {
 			"kind": "union",
 			"items": [
 				12,
-				371,
-				372,
-				373
+				374,
+				375,
+				376
 			]
 		},
 		{
@@ -6386,19 +6474,19 @@ export default {
 					"optional": true
 				},
 				"absolutePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"relativePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"pageBreak": {
-					"type": 289,
+					"type": 292,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 296,
+					"type": 299,
 					"optional": true
 				},
 				"headlineLevel": {
@@ -6425,6 +6513,10 @@ export default {
 					"type": 14,
 					"optional": true
 				},
+				"lineHeightMode": {
+					"type": 261,
+					"optional": true
+				},
 				"bold": {
 					"type": 11,
 					"optional": true
@@ -6434,7 +6526,7 @@ export default {
 					"optional": true
 				},
 				"alignment": {
-					"type": 261,
+					"type": 264,
 					"optional": true
 				},
 				"color": {
@@ -6442,7 +6534,7 @@ export default {
 					"optional": true
 				},
 				"background": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"markerColor": {
@@ -6450,11 +6542,11 @@ export default {
 					"optional": true
 				},
 				"decoration": {
-					"type": 267,
+					"type": 270,
 					"optional": true
 				},
 				"decorationStyle": {
-					"type": 273,
+					"type": 276,
 					"optional": true
 				},
 				"decorationColor": {
@@ -6466,7 +6558,7 @@ export default {
 					"optional": true
 				},
 				"margin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"marginTop": {
@@ -6514,7 +6606,7 @@ export default {
 					"optional": true
 				},
 				"fillColor": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -6526,7 +6618,7 @@ export default {
 					"optional": true
 				},
 				"wordBreak": {
-					"type": 282,
+					"type": 285,
 					"optional": true
 				},
 				"columnGap": {
@@ -6598,15 +6690,15 @@ export default {
 					"optional": true
 				},
 				"border": {
-					"type": 364,
-					"optional": true
-				},
-				"borderColor": {
 					"type": 367,
 					"optional": true
 				},
-				"verticalAlignment": {
+				"borderColor": {
 					"type": 370,
+					"optional": true
+				},
+				"verticalAlignment": {
+					"type": 373,
 					"optional": true
 				}
 			}
@@ -6615,7 +6707,7 @@ export default {
 			"kind": "object",
 			"properties": {
 				"columns": {
-					"type": 300,
+					"type": 303,
 					"optional": false
 				},
 				"snakingColumns": {
@@ -6635,19 +6727,19 @@ export default {
 					"optional": true
 				},
 				"absolutePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"relativePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"pageBreak": {
-					"type": 289,
+					"type": 292,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 296,
+					"type": 299,
 					"optional": true
 				},
 				"headlineLevel": {
@@ -6674,6 +6766,10 @@ export default {
 					"type": 14,
 					"optional": true
 				},
+				"lineHeightMode": {
+					"type": 261,
+					"optional": true
+				},
 				"bold": {
 					"type": 11,
 					"optional": true
@@ -6683,7 +6779,7 @@ export default {
 					"optional": true
 				},
 				"alignment": {
-					"type": 261,
+					"type": 264,
 					"optional": true
 				},
 				"color": {
@@ -6691,7 +6787,7 @@ export default {
 					"optional": true
 				},
 				"background": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"markerColor": {
@@ -6699,11 +6795,11 @@ export default {
 					"optional": true
 				},
 				"decoration": {
-					"type": 267,
+					"type": 270,
 					"optional": true
 				},
 				"decorationStyle": {
-					"type": 273,
+					"type": 276,
 					"optional": true
 				},
 				"decorationColor": {
@@ -6715,7 +6811,7 @@ export default {
 					"optional": true
 				},
 				"margin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"marginTop": {
@@ -6763,7 +6859,7 @@ export default {
 					"optional": true
 				},
 				"fillColor": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -6775,7 +6871,7 @@ export default {
 					"optional": true
 				},
 				"wordBreak": {
-					"type": 282,
+					"type": 285,
 					"optional": true
 				},
 				"columnGap": {
@@ -6847,15 +6943,15 @@ export default {
 					"optional": true
 				},
 				"border": {
-					"type": 364,
-					"optional": true
-				},
-				"borderColor": {
 					"type": 367,
 					"optional": true
 				},
-				"verticalAlignment": {
+				"borderColor": {
 					"type": 370,
+					"optional": true
+				},
+				"verticalAlignment": {
+					"type": 373,
 					"optional": true
 				}
 			}
@@ -6864,7 +6960,7 @@ export default {
 			"kind": "object",
 			"properties": {
 				"stack": {
-					"type": 312,
+					"type": 315,
 					"optional": false
 				},
 				"overlayPattern": {
@@ -6880,19 +6976,19 @@ export default {
 					"optional": true
 				},
 				"absolutePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"relativePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"pageBreak": {
-					"type": 289,
+					"type": 292,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 296,
+					"type": 299,
 					"optional": true
 				},
 				"headlineLevel": {
@@ -6919,6 +7015,10 @@ export default {
 					"type": 14,
 					"optional": true
 				},
+				"lineHeightMode": {
+					"type": 261,
+					"optional": true
+				},
 				"bold": {
 					"type": 11,
 					"optional": true
@@ -6928,7 +7028,7 @@ export default {
 					"optional": true
 				},
 				"alignment": {
-					"type": 261,
+					"type": 264,
 					"optional": true
 				},
 				"color": {
@@ -6936,7 +7036,7 @@ export default {
 					"optional": true
 				},
 				"background": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"markerColor": {
@@ -6944,11 +7044,11 @@ export default {
 					"optional": true
 				},
 				"decoration": {
-					"type": 267,
+					"type": 270,
 					"optional": true
 				},
 				"decorationStyle": {
-					"type": 273,
+					"type": 276,
 					"optional": true
 				},
 				"decorationColor": {
@@ -6960,7 +7060,7 @@ export default {
 					"optional": true
 				},
 				"margin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"marginTop": {
@@ -7008,7 +7108,7 @@ export default {
 					"optional": true
 				},
 				"fillColor": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -7020,7 +7120,7 @@ export default {
 					"optional": true
 				},
 				"wordBreak": {
-					"type": 282,
+					"type": 285,
 					"optional": true
 				},
 				"columnGap": {
@@ -7092,15 +7192,15 @@ export default {
 					"optional": true
 				},
 				"border": {
-					"type": 364,
-					"optional": true
-				},
-				"borderColor": {
 					"type": 367,
 					"optional": true
 				},
-				"verticalAlignment": {
+				"borderColor": {
 					"type": 370,
+					"optional": true
+				},
+				"verticalAlignment": {
+					"type": 373,
 					"optional": true
 				}
 			}
@@ -7109,11 +7209,11 @@ export default {
 			"kind": "object",
 			"properties": {
 				"ul": {
-					"type": 314,
+					"type": 317,
 					"optional": false
 				},
 				"type": {
-					"type": 321,
+					"type": 324,
 					"optional": true
 				},
 				"overlayPattern": {
@@ -7129,19 +7229,19 @@ export default {
 					"optional": true
 				},
 				"absolutePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"relativePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"pageBreak": {
-					"type": 289,
+					"type": 292,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 296,
+					"type": 299,
 					"optional": true
 				},
 				"headlineLevel": {
@@ -7168,6 +7268,10 @@ export default {
 					"type": 14,
 					"optional": true
 				},
+				"lineHeightMode": {
+					"type": 261,
+					"optional": true
+				},
 				"bold": {
 					"type": 11,
 					"optional": true
@@ -7177,7 +7281,7 @@ export default {
 					"optional": true
 				},
 				"alignment": {
-					"type": 261,
+					"type": 264,
 					"optional": true
 				},
 				"color": {
@@ -7185,7 +7289,7 @@ export default {
 					"optional": true
 				},
 				"background": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"markerColor": {
@@ -7193,11 +7297,11 @@ export default {
 					"optional": true
 				},
 				"decoration": {
-					"type": 267,
+					"type": 270,
 					"optional": true
 				},
 				"decorationStyle": {
-					"type": 273,
+					"type": 276,
 					"optional": true
 				},
 				"decorationColor": {
@@ -7209,7 +7313,7 @@ export default {
 					"optional": true
 				},
 				"margin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"marginTop": {
@@ -7257,7 +7361,7 @@ export default {
 					"optional": true
 				},
 				"fillColor": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -7269,7 +7373,7 @@ export default {
 					"optional": true
 				},
 				"wordBreak": {
-					"type": 282,
+					"type": 285,
 					"optional": true
 				},
 				"columnGap": {
@@ -7341,15 +7445,15 @@ export default {
 					"optional": true
 				},
 				"border": {
-					"type": 364,
-					"optional": true
-				},
-				"borderColor": {
 					"type": 367,
 					"optional": true
 				},
-				"verticalAlignment": {
+				"borderColor": {
 					"type": 370,
+					"optional": true
+				},
+				"verticalAlignment": {
+					"type": 373,
 					"optional": true
 				}
 			}
@@ -7358,15 +7462,15 @@ export default {
 			"kind": "object",
 			"properties": {
 				"ol": {
-					"type": 332,
+					"type": 335,
 					"optional": false
 				},
 				"type": {
-					"type": 339,
+					"type": 342,
 					"optional": true
 				},
 				"separator": {
-					"type": 351,
+					"type": 354,
 					"optional": true
 				},
 				"reversed": {
@@ -7390,19 +7494,19 @@ export default {
 					"optional": true
 				},
 				"absolutePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"relativePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"pageBreak": {
-					"type": 289,
+					"type": 292,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 296,
+					"type": 299,
 					"optional": true
 				},
 				"headlineLevel": {
@@ -7429,6 +7533,10 @@ export default {
 					"type": 14,
 					"optional": true
 				},
+				"lineHeightMode": {
+					"type": 261,
+					"optional": true
+				},
 				"bold": {
 					"type": 11,
 					"optional": true
@@ -7438,7 +7546,7 @@ export default {
 					"optional": true
 				},
 				"alignment": {
-					"type": 261,
+					"type": 264,
 					"optional": true
 				},
 				"color": {
@@ -7446,7 +7554,7 @@ export default {
 					"optional": true
 				},
 				"background": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"markerColor": {
@@ -7454,11 +7562,11 @@ export default {
 					"optional": true
 				},
 				"decoration": {
-					"type": 267,
+					"type": 270,
 					"optional": true
 				},
 				"decorationStyle": {
-					"type": 273,
+					"type": 276,
 					"optional": true
 				},
 				"decorationColor": {
@@ -7470,7 +7578,7 @@ export default {
 					"optional": true
 				},
 				"margin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"marginTop": {
@@ -7518,7 +7626,7 @@ export default {
 					"optional": true
 				},
 				"fillColor": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -7530,7 +7638,7 @@ export default {
 					"optional": true
 				},
 				"wordBreak": {
-					"type": 282,
+					"type": 285,
 					"optional": true
 				},
 				"columnGap": {
@@ -7602,15 +7710,15 @@ export default {
 					"optional": true
 				},
 				"border": {
-					"type": 364,
-					"optional": true
-				},
-				"borderColor": {
 					"type": 367,
 					"optional": true
 				},
-				"verticalAlignment": {
+				"borderColor": {
 					"type": 370,
+					"optional": true
+				},
+				"verticalAlignment": {
+					"type": 373,
 					"optional": true
 				}
 			}
@@ -7619,15 +7727,15 @@ export default {
 			"kind": "object",
 			"properties": {
 				"tableAlignment": {
-					"type": 354,
+					"type": 357,
 					"optional": true
 				},
 				"table": {
-					"type": 355,
+					"type": 358,
 					"optional": false
 				},
 				"layout": {
-					"type": 381,
+					"type": 384,
 					"optional": true
 				},
 				"overlayPattern": {
@@ -7643,19 +7751,19 @@ export default {
 					"optional": true
 				},
 				"absolutePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"relativePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"pageBreak": {
-					"type": 289,
+					"type": 292,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 296,
+					"type": 299,
 					"optional": true
 				},
 				"headlineLevel": {
@@ -7682,6 +7790,10 @@ export default {
 					"type": 14,
 					"optional": true
 				},
+				"lineHeightMode": {
+					"type": 261,
+					"optional": true
+				},
 				"bold": {
 					"type": 11,
 					"optional": true
@@ -7691,7 +7803,7 @@ export default {
 					"optional": true
 				},
 				"alignment": {
-					"type": 261,
+					"type": 264,
 					"optional": true
 				},
 				"color": {
@@ -7699,7 +7811,7 @@ export default {
 					"optional": true
 				},
 				"background": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"markerColor": {
@@ -7707,11 +7819,11 @@ export default {
 					"optional": true
 				},
 				"decoration": {
-					"type": 267,
+					"type": 270,
 					"optional": true
 				},
 				"decorationStyle": {
-					"type": 273,
+					"type": 276,
 					"optional": true
 				},
 				"decorationColor": {
@@ -7723,7 +7835,7 @@ export default {
 					"optional": true
 				},
 				"margin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"marginTop": {
@@ -7771,7 +7883,7 @@ export default {
 					"optional": true
 				},
 				"fillColor": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -7783,7 +7895,7 @@ export default {
 					"optional": true
 				},
 				"wordBreak": {
-					"type": 282,
+					"type": 285,
 					"optional": true
 				},
 				"columnGap": {
@@ -7855,15 +7967,15 @@ export default {
 					"optional": true
 				},
 				"border": {
-					"type": 364,
-					"optional": true
-				},
-				"borderColor": {
 					"type": 367,
 					"optional": true
 				},
-				"verticalAlignment": {
+				"borderColor": {
 					"type": 370,
+					"optional": true
+				},
+				"verticalAlignment": {
+					"type": 373,
 					"optional": true
 				}
 			}
@@ -7873,58 +7985,58 @@ export default {
 			"items": [
 				12,
 				3,
-				382
+				385
 			]
 		},
 		{
 			"kind": "object",
 			"properties": {
 				"hLineWidth": {
-					"type": 383,
+					"type": 386,
 					"optional": true
 				},
 				"vLineWidth": {
-					"type": 385,
+					"type": 388,
 					"optional": true
 				},
 				"hLineColor": {
-					"type": 387,
+					"type": 390,
 					"optional": true
 				},
 				"vLineColor": {
-					"type": 389,
+					"type": 392,
 					"optional": true
 				},
 				"hLineStyle": {
-					"type": 391,
+					"type": 394,
 					"optional": true
 				},
 				"vLineStyle": {
-					"type": 393,
+					"type": 396,
 					"optional": true
 				},
 				"paddingLeft": {
-					"type": 385,
+					"type": 388,
 					"optional": true
 				},
 				"paddingRight": {
-					"type": 385,
+					"type": 388,
 					"optional": true
 				},
 				"paddingTop": {
-					"type": 383,
+					"type": 386,
 					"optional": true
 				},
 				"paddingBottom": {
-					"type": 383,
+					"type": 386,
 					"optional": true
 				},
 				"fillColor": {
-					"type": 395,
+					"type": 398,
 					"optional": true
 				},
 				"fillOpacity": {
-					"type": 397,
+					"type": 400,
 					"optional": true
 				},
 				"defaultBorder": {
@@ -7937,7 +8049,7 @@ export default {
 			"kind": "union",
 			"items": [
 				12,
-				384
+				387
 			]
 		},
 		{
@@ -7947,18 +8059,7 @@ export default {
 			"kind": "union",
 			"items": [
 				12,
-				386
-			]
-		},
-		{
-			"kind": "function"
-		},
-		{
-			"kind": "union",
-			"items": [
-				12,
-				3,
-				388
+				389
 			]
 		},
 		{
@@ -7969,7 +8070,7 @@ export default {
 			"items": [
 				12,
 				3,
-				390
+				391
 			]
 		},
 		{
@@ -7979,7 +8080,8 @@ export default {
 			"kind": "union",
 			"items": [
 				12,
-				392
+				3,
+				393
 			]
 		},
 		{
@@ -7989,7 +8091,17 @@ export default {
 			"kind": "union",
 			"items": [
 				12,
-				394
+				395
+			]
+		},
+		{
+			"kind": "function"
+		},
+		{
+			"kind": "union",
+			"items": [
+				12,
+				397
 			]
 		},
 		{
@@ -8001,7 +8113,7 @@ export default {
 				12,
 				3,
 				16,
-				396
+				399
 			]
 		},
 		{
@@ -8012,7 +8124,7 @@ export default {
 			"items": [
 				12,
 				4,
-				398
+				401
 			]
 		},
 		{
@@ -8022,7 +8134,7 @@ export default {
 			"kind": "object",
 			"properties": {
 				"text": {
-					"type": 400,
+					"type": 403,
 					"optional": false
 				},
 				"id": {
@@ -8042,19 +8154,19 @@ export default {
 					"optional": true
 				},
 				"absolutePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"relativePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"pageBreak": {
-					"type": 289,
+					"type": 292,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 296,
+					"type": 299,
 					"optional": true
 				},
 				"headlineLevel": {
@@ -8081,6 +8193,10 @@ export default {
 					"type": 14,
 					"optional": true
 				},
+				"lineHeightMode": {
+					"type": 261,
+					"optional": true
+				},
 				"bold": {
 					"type": 11,
 					"optional": true
@@ -8090,7 +8206,7 @@ export default {
 					"optional": true
 				},
 				"alignment": {
-					"type": 261,
+					"type": 264,
 					"optional": true
 				},
 				"color": {
@@ -8098,7 +8214,7 @@ export default {
 					"optional": true
 				},
 				"background": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"markerColor": {
@@ -8106,11 +8222,11 @@ export default {
 					"optional": true
 				},
 				"decoration": {
-					"type": 267,
+					"type": 270,
 					"optional": true
 				},
 				"decorationStyle": {
-					"type": 273,
+					"type": 276,
 					"optional": true
 				},
 				"decorationColor": {
@@ -8122,7 +8238,7 @@ export default {
 					"optional": true
 				},
 				"margin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"marginTop": {
@@ -8170,7 +8286,7 @@ export default {
 					"optional": true
 				},
 				"fillColor": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -8182,7 +8298,7 @@ export default {
 					"optional": true
 				},
 				"wordBreak": {
-					"type": 282,
+					"type": 285,
 					"optional": true
 				},
 				"columnGap": {
@@ -8254,15 +8370,15 @@ export default {
 					"optional": true
 				},
 				"border": {
-					"type": 364,
-					"optional": true
-				},
-				"borderColor": {
 					"type": 367,
 					"optional": true
 				},
-				"verticalAlignment": {
+				"borderColor": {
 					"type": 370,
+					"optional": true
+				},
+				"verticalAlignment": {
+					"type": 373,
 					"optional": true
 				}
 			}
@@ -8271,15 +8387,15 @@ export default {
 			"kind": "union",
 			"items": [
 				3,
-				401,
-				402
+				404,
+				405
 			]
 		},
 		{
 			"kind": "object",
 			"properties": {
 				"text": {
-					"type": 400,
+					"type": 403,
 					"optional": false
 				},
 				"id": {
@@ -8299,19 +8415,19 @@ export default {
 					"optional": true
 				},
 				"absolutePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"relativePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"pageBreak": {
-					"type": 289,
+					"type": 292,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 296,
+					"type": 299,
 					"optional": true
 				},
 				"headlineLevel": {
@@ -8338,6 +8454,10 @@ export default {
 					"type": 14,
 					"optional": true
 				},
+				"lineHeightMode": {
+					"type": 261,
+					"optional": true
+				},
 				"bold": {
 					"type": 11,
 					"optional": true
@@ -8347,7 +8467,7 @@ export default {
 					"optional": true
 				},
 				"alignment": {
-					"type": 261,
+					"type": 264,
 					"optional": true
 				},
 				"color": {
@@ -8355,7 +8475,7 @@ export default {
 					"optional": true
 				},
 				"background": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"markerColor": {
@@ -8363,11 +8483,11 @@ export default {
 					"optional": true
 				},
 				"decoration": {
-					"type": 267,
+					"type": 270,
 					"optional": true
 				},
 				"decorationStyle": {
-					"type": 273,
+					"type": 276,
 					"optional": true
 				},
 				"decorationColor": {
@@ -8379,7 +8499,7 @@ export default {
 					"optional": true
 				},
 				"margin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"marginTop": {
@@ -8427,7 +8547,7 @@ export default {
 					"optional": true
 				},
 				"fillColor": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -8439,7 +8559,7 @@ export default {
 					"optional": true
 				},
 				"wordBreak": {
-					"type": 282,
+					"type": 285,
 					"optional": true
 				},
 				"columnGap": {
@@ -8506,13 +8626,13 @@ export default {
 		},
 		{
 			"kind": "array",
-			"item": 403
+			"item": 406
 		},
 		{
 			"kind": "union",
 			"items": [
 				3,
-				401
+				404
 			]
 		},
 		{
@@ -8535,19 +8655,19 @@ export default {
 					"optional": true
 				},
 				"absolutePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"relativePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"pageBreak": {
-					"type": 289,
+					"type": 292,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 296,
+					"type": 299,
 					"optional": true
 				},
 				"headlineLevel": {
@@ -8574,6 +8694,10 @@ export default {
 					"type": 14,
 					"optional": true
 				},
+				"lineHeightMode": {
+					"type": 261,
+					"optional": true
+				},
 				"bold": {
 					"type": 11,
 					"optional": true
@@ -8583,7 +8707,7 @@ export default {
 					"optional": true
 				},
 				"alignment": {
-					"type": 261,
+					"type": 264,
 					"optional": true
 				},
 				"color": {
@@ -8591,7 +8715,7 @@ export default {
 					"optional": true
 				},
 				"background": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"markerColor": {
@@ -8599,11 +8723,11 @@ export default {
 					"optional": true
 				},
 				"decoration": {
-					"type": 267,
+					"type": 270,
 					"optional": true
 				},
 				"decorationStyle": {
-					"type": 273,
+					"type": 276,
 					"optional": true
 				},
 				"decorationColor": {
@@ -8615,7 +8739,7 @@ export default {
 					"optional": true
 				},
 				"margin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"marginTop": {
@@ -8663,7 +8787,7 @@ export default {
 					"optional": true
 				},
 				"fillColor": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -8675,7 +8799,7 @@ export default {
 					"optional": true
 				},
 				"wordBreak": {
-					"type": 282,
+					"type": 285,
 					"optional": true
 				},
 				"columnGap": {
@@ -8747,15 +8871,15 @@ export default {
 					"optional": true
 				},
 				"border": {
-					"type": 364,
-					"optional": true
-				},
-				"borderColor": {
 					"type": 367,
 					"optional": true
 				},
-				"verticalAlignment": {
+				"borderColor": {
 					"type": 370,
+					"optional": true
+				},
+				"verticalAlignment": {
+					"type": 373,
 					"optional": true
 				}
 			}
@@ -8780,19 +8904,19 @@ export default {
 					"optional": true
 				},
 				"absolutePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"relativePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"pageBreak": {
-					"type": 289,
+					"type": 292,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 296,
+					"type": 299,
 					"optional": true
 				},
 				"headlineLevel": {
@@ -8819,6 +8943,10 @@ export default {
 					"type": 14,
 					"optional": true
 				},
+				"lineHeightMode": {
+					"type": 261,
+					"optional": true
+				},
 				"bold": {
 					"type": 11,
 					"optional": true
@@ -8828,7 +8956,7 @@ export default {
 					"optional": true
 				},
 				"alignment": {
-					"type": 261,
+					"type": 264,
 					"optional": true
 				},
 				"color": {
@@ -8836,7 +8964,7 @@ export default {
 					"optional": true
 				},
 				"background": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"markerColor": {
@@ -8844,11 +8972,11 @@ export default {
 					"optional": true
 				},
 				"decoration": {
-					"type": 267,
+					"type": 270,
 					"optional": true
 				},
 				"decorationStyle": {
-					"type": 273,
+					"type": 276,
 					"optional": true
 				},
 				"decorationColor": {
@@ -8860,7 +8988,7 @@ export default {
 					"optional": true
 				},
 				"margin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"marginTop": {
@@ -8908,7 +9036,7 @@ export default {
 					"optional": true
 				},
 				"fillColor": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -8920,7 +9048,7 @@ export default {
 					"optional": true
 				},
 				"wordBreak": {
-					"type": 282,
+					"type": 285,
 					"optional": true
 				},
 				"columnGap": {
@@ -8992,15 +9120,15 @@ export default {
 					"optional": true
 				},
 				"border": {
-					"type": 364,
-					"optional": true
-				},
-				"borderColor": {
 					"type": 367,
 					"optional": true
 				},
-				"verticalAlignment": {
+				"borderColor": {
 					"type": 370,
+					"optional": true
+				},
+				"verticalAlignment": {
+					"type": 373,
 					"optional": true
 				}
 			}
@@ -9009,7 +9137,7 @@ export default {
 			"kind": "object",
 			"properties": {
 				"toc": {
-					"type": 407,
+					"type": 410,
 					"optional": false
 				},
 				"overlayPattern": {
@@ -9025,19 +9153,19 @@ export default {
 					"optional": true
 				},
 				"absolutePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"relativePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"pageBreak": {
-					"type": 289,
+					"type": 292,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 296,
+					"type": 299,
 					"optional": true
 				},
 				"headlineLevel": {
@@ -9064,6 +9192,10 @@ export default {
 					"type": 14,
 					"optional": true
 				},
+				"lineHeightMode": {
+					"type": 261,
+					"optional": true
+				},
 				"bold": {
 					"type": 11,
 					"optional": true
@@ -9073,7 +9205,7 @@ export default {
 					"optional": true
 				},
 				"alignment": {
-					"type": 261,
+					"type": 264,
 					"optional": true
 				},
 				"color": {
@@ -9081,7 +9213,7 @@ export default {
 					"optional": true
 				},
 				"background": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"markerColor": {
@@ -9089,11 +9221,11 @@ export default {
 					"optional": true
 				},
 				"decoration": {
-					"type": 267,
+					"type": 270,
 					"optional": true
 				},
 				"decorationStyle": {
-					"type": 273,
+					"type": 276,
 					"optional": true
 				},
 				"decorationColor": {
@@ -9105,7 +9237,7 @@ export default {
 					"optional": true
 				},
 				"margin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"marginTop": {
@@ -9153,7 +9285,7 @@ export default {
 					"optional": true
 				},
 				"fillColor": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -9165,7 +9297,7 @@ export default {
 					"optional": true
 				},
 				"wordBreak": {
-					"type": 282,
+					"type": 285,
 					"optional": true
 				},
 				"columnGap": {
@@ -9237,15 +9369,15 @@ export default {
 					"optional": true
 				},
 				"border": {
-					"type": 364,
-					"optional": true
-				},
-				"borderColor": {
 					"type": 367,
 					"optional": true
 				},
-				"verticalAlignment": {
+				"borderColor": {
 					"type": 370,
+					"optional": true
+				},
+				"verticalAlignment": {
+					"type": 373,
 					"optional": true
 				}
 			}
@@ -9254,11 +9386,11 @@ export default {
 			"kind": "object",
 			"properties": {
 				"title": {
-					"type": 408,
+					"type": 411,
 					"optional": true
 				},
 				"textMargin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"textStyle": {
@@ -9278,7 +9410,7 @@ export default {
 					"optional": true
 				},
 				"sortBy": {
-					"type": 539,
+					"type": 544,
 					"optional": true
 				},
 				"sortLocale": {
@@ -9303,29 +9435,29 @@ export default {
 				7,
 				9,
 				10,
-				299,
-				409,
-				410,
-				411,
+				302,
 				412,
-				401,
 				413,
 				414,
 				415,
+				404,
 				416,
-				423,
-				435,
+				417,
+				418,
+				419,
+				426,
 				438,
-				448,
-				471,
-				528
+				441,
+				451,
+				476,
+				533
 			]
 		},
 		{
 			"kind": "object",
 			"properties": {
 				"stack": {
-					"type": 312,
+					"type": 315,
 					"optional": false
 				},
 				"overlayPattern": {
@@ -9341,19 +9473,19 @@ export default {
 					"optional": true
 				},
 				"absolutePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"relativePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"pageBreak": {
-					"type": 289,
+					"type": 292,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 296,
+					"type": 299,
 					"optional": true
 				},
 				"headlineLevel": {
@@ -9380,6 +9512,10 @@ export default {
 					"type": 14,
 					"optional": true
 				},
+				"lineHeightMode": {
+					"type": 261,
+					"optional": true
+				},
 				"bold": {
 					"type": 11,
 					"optional": true
@@ -9389,7 +9525,7 @@ export default {
 					"optional": true
 				},
 				"alignment": {
-					"type": 261,
+					"type": 264,
 					"optional": true
 				},
 				"color": {
@@ -9397,7 +9533,7 @@ export default {
 					"optional": true
 				},
 				"background": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"markerColor": {
@@ -9405,11 +9541,11 @@ export default {
 					"optional": true
 				},
 				"decoration": {
-					"type": 267,
+					"type": 270,
 					"optional": true
 				},
 				"decorationStyle": {
-					"type": 273,
+					"type": 276,
 					"optional": true
 				},
 				"decorationColor": {
@@ -9421,7 +9557,7 @@ export default {
 					"optional": true
 				},
 				"margin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"marginTop": {
@@ -9469,7 +9605,7 @@ export default {
 					"optional": true
 				},
 				"fillColor": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -9481,7 +9617,7 @@ export default {
 					"optional": true
 				},
 				"wordBreak": {
-					"type": 282,
+					"type": 285,
 					"optional": true
 				},
 				"columnGap": {
@@ -9550,11 +9686,11 @@ export default {
 			"kind": "object",
 			"properties": {
 				"ul": {
-					"type": 314,
+					"type": 317,
 					"optional": false
 				},
 				"type": {
-					"type": 321,
+					"type": 324,
 					"optional": true
 				},
 				"overlayPattern": {
@@ -9570,19 +9706,19 @@ export default {
 					"optional": true
 				},
 				"absolutePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"relativePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"pageBreak": {
-					"type": 289,
+					"type": 292,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 296,
+					"type": 299,
 					"optional": true
 				},
 				"headlineLevel": {
@@ -9609,6 +9745,10 @@ export default {
 					"type": 14,
 					"optional": true
 				},
+				"lineHeightMode": {
+					"type": 261,
+					"optional": true
+				},
 				"bold": {
 					"type": 11,
 					"optional": true
@@ -9618,7 +9758,7 @@ export default {
 					"optional": true
 				},
 				"alignment": {
-					"type": 261,
+					"type": 264,
 					"optional": true
 				},
 				"color": {
@@ -9626,7 +9766,7 @@ export default {
 					"optional": true
 				},
 				"background": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"markerColor": {
@@ -9634,11 +9774,11 @@ export default {
 					"optional": true
 				},
 				"decoration": {
-					"type": 267,
+					"type": 270,
 					"optional": true
 				},
 				"decorationStyle": {
-					"type": 273,
+					"type": 276,
 					"optional": true
 				},
 				"decorationColor": {
@@ -9650,7 +9790,7 @@ export default {
 					"optional": true
 				},
 				"margin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"marginTop": {
@@ -9698,7 +9838,7 @@ export default {
 					"optional": true
 				},
 				"fillColor": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -9710,7 +9850,7 @@ export default {
 					"optional": true
 				},
 				"wordBreak": {
-					"type": 282,
+					"type": 285,
 					"optional": true
 				},
 				"columnGap": {
@@ -9779,15 +9919,15 @@ export default {
 			"kind": "object",
 			"properties": {
 				"ol": {
-					"type": 332,
+					"type": 335,
 					"optional": false
 				},
 				"type": {
-					"type": 339,
+					"type": 342,
 					"optional": true
 				},
 				"separator": {
-					"type": 351,
+					"type": 354,
 					"optional": true
 				},
 				"reversed": {
@@ -9811,19 +9951,19 @@ export default {
 					"optional": true
 				},
 				"absolutePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"relativePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"pageBreak": {
-					"type": 289,
+					"type": 292,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 296,
+					"type": 299,
 					"optional": true
 				},
 				"headlineLevel": {
@@ -9850,6 +9990,10 @@ export default {
 					"type": 14,
 					"optional": true
 				},
+				"lineHeightMode": {
+					"type": 261,
+					"optional": true
+				},
 				"bold": {
 					"type": 11,
 					"optional": true
@@ -9859,7 +10003,7 @@ export default {
 					"optional": true
 				},
 				"alignment": {
-					"type": 261,
+					"type": 264,
 					"optional": true
 				},
 				"color": {
@@ -9867,7 +10011,7 @@ export default {
 					"optional": true
 				},
 				"background": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"markerColor": {
@@ -9875,11 +10019,11 @@ export default {
 					"optional": true
 				},
 				"decoration": {
-					"type": 267,
+					"type": 270,
 					"optional": true
 				},
 				"decorationStyle": {
-					"type": 273,
+					"type": 276,
 					"optional": true
 				},
 				"decorationColor": {
@@ -9891,7 +10035,7 @@ export default {
 					"optional": true
 				},
 				"margin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"marginTop": {
@@ -9939,7 +10083,7 @@ export default {
 					"optional": true
 				},
 				"fillColor": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -9951,7 +10095,7 @@ export default {
 					"optional": true
 				},
 				"wordBreak": {
-					"type": 282,
+					"type": 285,
 					"optional": true
 				},
 				"columnGap": {
@@ -10020,15 +10164,15 @@ export default {
 			"kind": "object",
 			"properties": {
 				"tableAlignment": {
-					"type": 354,
+					"type": 357,
 					"optional": true
 				},
 				"table": {
-					"type": 355,
+					"type": 358,
 					"optional": false
 				},
 				"layout": {
-					"type": 381,
+					"type": 384,
 					"optional": true
 				},
 				"overlayPattern": {
@@ -10044,19 +10188,19 @@ export default {
 					"optional": true
 				},
 				"absolutePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"relativePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"pageBreak": {
-					"type": 289,
+					"type": 292,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 296,
+					"type": 299,
 					"optional": true
 				},
 				"headlineLevel": {
@@ -10083,6 +10227,10 @@ export default {
 					"type": 14,
 					"optional": true
 				},
+				"lineHeightMode": {
+					"type": 261,
+					"optional": true
+				},
 				"bold": {
 					"type": 11,
 					"optional": true
@@ -10092,7 +10240,7 @@ export default {
 					"optional": true
 				},
 				"alignment": {
-					"type": 261,
+					"type": 264,
 					"optional": true
 				},
 				"color": {
@@ -10100,7 +10248,7 @@ export default {
 					"optional": true
 				},
 				"background": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"markerColor": {
@@ -10108,11 +10256,11 @@ export default {
 					"optional": true
 				},
 				"decoration": {
-					"type": 267,
+					"type": 270,
 					"optional": true
 				},
 				"decorationStyle": {
-					"type": 273,
+					"type": 276,
 					"optional": true
 				},
 				"decorationColor": {
@@ -10124,7 +10272,7 @@ export default {
 					"optional": true
 				},
 				"margin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"marginTop": {
@@ -10172,7 +10320,7 @@ export default {
 					"optional": true
 				},
 				"fillColor": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -10184,7 +10332,7 @@ export default {
 					"optional": true
 				},
 				"wordBreak": {
-					"type": 282,
+					"type": 285,
 					"optional": true
 				},
 				"columnGap": {
@@ -10269,19 +10417,19 @@ export default {
 					"optional": true
 				},
 				"absolutePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"relativePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"pageBreak": {
-					"type": 289,
+					"type": 292,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 296,
+					"type": 299,
 					"optional": true
 				},
 				"headlineLevel": {
@@ -10308,6 +10456,10 @@ export default {
 					"type": 14,
 					"optional": true
 				},
+				"lineHeightMode": {
+					"type": 261,
+					"optional": true
+				},
 				"bold": {
 					"type": 11,
 					"optional": true
@@ -10317,7 +10469,7 @@ export default {
 					"optional": true
 				},
 				"alignment": {
-					"type": 261,
+					"type": 264,
 					"optional": true
 				},
 				"color": {
@@ -10325,7 +10477,7 @@ export default {
 					"optional": true
 				},
 				"background": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"markerColor": {
@@ -10333,11 +10485,11 @@ export default {
 					"optional": true
 				},
 				"decoration": {
-					"type": 267,
+					"type": 270,
 					"optional": true
 				},
 				"decorationStyle": {
-					"type": 273,
+					"type": 276,
 					"optional": true
 				},
 				"decorationColor": {
@@ -10349,7 +10501,7 @@ export default {
 					"optional": true
 				},
 				"margin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"marginTop": {
@@ -10397,7 +10549,7 @@ export default {
 					"optional": true
 				},
 				"fillColor": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -10409,7 +10561,7 @@ export default {
 					"optional": true
 				},
 				"wordBreak": {
-					"type": 282,
+					"type": 285,
 					"optional": true
 				},
 				"columnGap": {
@@ -10494,19 +10646,19 @@ export default {
 					"optional": true
 				},
 				"absolutePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"relativePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"pageBreak": {
-					"type": 289,
+					"type": 292,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 296,
+					"type": 299,
 					"optional": true
 				},
 				"headlineLevel": {
@@ -10533,6 +10685,10 @@ export default {
 					"type": 14,
 					"optional": true
 				},
+				"lineHeightMode": {
+					"type": 261,
+					"optional": true
+				},
 				"bold": {
 					"type": 11,
 					"optional": true
@@ -10542,7 +10698,7 @@ export default {
 					"optional": true
 				},
 				"alignment": {
-					"type": 261,
+					"type": 264,
 					"optional": true
 				},
 				"color": {
@@ -10550,7 +10706,7 @@ export default {
 					"optional": true
 				},
 				"background": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"markerColor": {
@@ -10558,11 +10714,11 @@ export default {
 					"optional": true
 				},
 				"decoration": {
-					"type": 267,
+					"type": 270,
 					"optional": true
 				},
 				"decorationStyle": {
-					"type": 273,
+					"type": 276,
 					"optional": true
 				},
 				"decorationColor": {
@@ -10574,7 +10730,7 @@ export default {
 					"optional": true
 				},
 				"margin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"marginTop": {
@@ -10622,7 +10778,7 @@ export default {
 					"optional": true
 				},
 				"fillColor": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -10634,7 +10790,7 @@ export default {
 					"optional": true
 				},
 				"wordBreak": {
-					"type": 282,
+					"type": 285,
 					"optional": true
 				},
 				"columnGap": {
@@ -10703,7 +10859,7 @@ export default {
 			"kind": "object",
 			"properties": {
 				"toc": {
-					"type": 407,
+					"type": 410,
 					"optional": false
 				},
 				"overlayPattern": {
@@ -10719,19 +10875,19 @@ export default {
 					"optional": true
 				},
 				"absolutePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"relativePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"pageBreak": {
-					"type": 289,
+					"type": 292,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 296,
+					"type": 299,
 					"optional": true
 				},
 				"headlineLevel": {
@@ -10758,6 +10914,10 @@ export default {
 					"type": 14,
 					"optional": true
 				},
+				"lineHeightMode": {
+					"type": 261,
+					"optional": true
+				},
 				"bold": {
 					"type": 11,
 					"optional": true
@@ -10767,7 +10927,7 @@ export default {
 					"optional": true
 				},
 				"alignment": {
-					"type": 261,
+					"type": 264,
 					"optional": true
 				},
 				"color": {
@@ -10775,7 +10935,7 @@ export default {
 					"optional": true
 				},
 				"background": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"markerColor": {
@@ -10783,11 +10943,11 @@ export default {
 					"optional": true
 				},
 				"decoration": {
-					"type": 267,
+					"type": 270,
 					"optional": true
 				},
 				"decorationStyle": {
-					"type": 273,
+					"type": 276,
 					"optional": true
 				},
 				"decorationColor": {
@@ -10799,7 +10959,7 @@ export default {
 					"optional": true
 				},
 				"margin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"marginTop": {
@@ -10847,7 +11007,7 @@ export default {
 					"optional": true
 				},
 				"fillColor": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -10859,7 +11019,7 @@ export default {
 					"optional": true
 				},
 				"wordBreak": {
-					"type": 282,
+					"type": 285,
 					"optional": true
 				},
 				"columnGap": {
@@ -10928,11 +11088,11 @@ export default {
 			"kind": "object",
 			"properties": {
 				"text": {
-					"type": 417,
+					"type": 420,
 					"optional": false
 				},
 				"tocItem": {
-					"type": 420,
+					"type": 423,
 					"optional": false
 				},
 				"tocStyle": {
@@ -10944,7 +11104,7 @@ export default {
 					"optional": true
 				},
 				"tocMargin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"overlayPattern": {
@@ -10960,19 +11120,19 @@ export default {
 					"optional": true
 				},
 				"absolutePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"relativePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"pageBreak": {
-					"type": 289,
+					"type": 292,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 296,
+					"type": 299,
 					"optional": true
 				},
 				"headlineLevel": {
@@ -10999,6 +11159,10 @@ export default {
 					"type": 14,
 					"optional": true
 				},
+				"lineHeightMode": {
+					"type": 261,
+					"optional": true
+				},
 				"bold": {
 					"type": 11,
 					"optional": true
@@ -11008,7 +11172,7 @@ export default {
 					"optional": true
 				},
 				"alignment": {
-					"type": 261,
+					"type": 264,
 					"optional": true
 				},
 				"color": {
@@ -11016,7 +11180,7 @@ export default {
 					"optional": true
 				},
 				"background": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"markerColor": {
@@ -11024,11 +11188,11 @@ export default {
 					"optional": true
 				},
 				"decoration": {
-					"type": 267,
+					"type": 270,
 					"optional": true
 				},
 				"decorationStyle": {
-					"type": 273,
+					"type": 276,
 					"optional": true
 				},
 				"decorationColor": {
@@ -11040,7 +11204,7 @@ export default {
 					"optional": true
 				},
 				"margin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"marginTop": {
@@ -11088,7 +11252,7 @@ export default {
 					"optional": true
 				},
 				"fillColor": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -11100,7 +11264,7 @@ export default {
 					"optional": true
 				},
 				"wordBreak": {
-					"type": 282,
+					"type": 285,
 					"optional": true
 				},
 				"columnGap": {
@@ -11169,19 +11333,19 @@ export default {
 			"kind": "union",
 			"items": [
 				3,
-				416,
-				418
+				419,
+				421
 			]
 		},
 		{
 			"kind": "array",
-			"item": 419
+			"item": 422
 		},
 		{
 			"kind": "union",
 			"items": [
 				3,
-				416
+				419
 			]
 		},
 		{
@@ -11190,12 +11354,12 @@ export default {
 				3,
 				5,
 				6,
-				421
+				424
 			]
 		},
 		{
 			"kind": "array",
-			"item": 422
+			"item": 425
 		},
 		{
 			"kind": "union",
@@ -11221,15 +11385,15 @@ export default {
 					"optional": true
 				},
 				"fit": {
-					"type": 424,
+					"type": 427,
 					"optional": true
 				},
 				"cover": {
-					"type": 425,
+					"type": 428,
 					"optional": true
 				},
 				"linkToFile": {
-					"type": 429,
+					"type": 432,
 					"optional": true
 				},
 				"link": {
@@ -11257,19 +11421,19 @@ export default {
 					"optional": true
 				},
 				"absolutePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"relativePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"pageBreak": {
-					"type": 289,
+					"type": 292,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 296,
+					"type": 299,
 					"optional": true
 				},
 				"headlineLevel": {
@@ -11296,6 +11460,10 @@ export default {
 					"type": 14,
 					"optional": true
 				},
+				"lineHeightMode": {
+					"type": 261,
+					"optional": true
+				},
 				"bold": {
 					"type": 11,
 					"optional": true
@@ -11305,7 +11473,7 @@ export default {
 					"optional": true
 				},
 				"alignment": {
-					"type": 261,
+					"type": 264,
 					"optional": true
 				},
 				"color": {
@@ -11313,7 +11481,7 @@ export default {
 					"optional": true
 				},
 				"background": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"markerColor": {
@@ -11321,11 +11489,11 @@ export default {
 					"optional": true
 				},
 				"decoration": {
-					"type": 267,
+					"type": 270,
 					"optional": true
 				},
 				"decorationStyle": {
-					"type": 273,
+					"type": 276,
 					"optional": true
 				},
 				"decorationColor": {
@@ -11337,7 +11505,7 @@ export default {
 					"optional": true
 				},
 				"margin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"marginTop": {
@@ -11385,7 +11553,7 @@ export default {
 					"optional": true
 				},
 				"fillColor": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -11397,7 +11565,7 @@ export default {
 					"optional": true
 				},
 				"wordBreak": {
-					"type": 282,
+					"type": 285,
 					"optional": true
 				},
 				"columnGap": {
@@ -11466,14 +11634,14 @@ export default {
 			"kind": "union",
 			"items": [
 				12,
-				280
+				283
 			]
 		},
 		{
 			"kind": "union",
 			"items": [
 				12,
-				426
+				429
 			]
 		},
 		{
@@ -11488,11 +11656,11 @@ export default {
 					"optional": true
 				},
 				"align": {
-					"type": 427,
+					"type": 430,
 					"optional": true
 				},
 				"valign": {
-					"type": 428,
+					"type": 431,
 					"optional": true
 				}
 			}
@@ -11501,18 +11669,18 @@ export default {
 			"kind": "union",
 			"items": [
 				12,
-				262,
-				263,
-				264
+				265,
+				266,
+				267
 			]
 		},
 		{
 			"kind": "union",
 			"items": [
 				12,
-				262,
-				371,
-				372
+				265,
+				374,
+				375
 			]
 		},
 		{
@@ -11520,14 +11688,14 @@ export default {
 			"items": [
 				12,
 				3,
-				430
+				433
 			]
 		},
 		{
 			"kind": "object",
 			"properties": {
 				"src": {
-					"type": 431,
+					"type": 434,
 					"optional": false
 				},
 				"name": {
@@ -11544,7 +11712,7 @@ export default {
 			"kind": "union",
 			"items": [
 				3,
-				432
+				435
 			]
 		},
 		{
@@ -11555,7 +11723,7 @@ export default {
 					"optional": false
 				},
 				"headers": {
-					"type": 433,
+					"type": 436,
 					"optional": true
 				},
 				"cache": {
@@ -11568,7 +11736,7 @@ export default {
 			"kind": "union",
 			"items": [
 				12,
-				434
+				437
 			]
 		},
 		{
@@ -11580,7 +11748,7 @@ export default {
 			"kind": "object",
 			"properties": {
 				"svg": {
-					"type": 436,
+					"type": 439,
 					"optional": false
 				},
 				"width": {
@@ -11592,7 +11760,7 @@ export default {
 					"optional": true
 				},
 				"fit": {
-					"type": 424,
+					"type": 427,
 					"optional": true
 				},
 				"overlayPattern": {
@@ -11608,19 +11776,19 @@ export default {
 					"optional": true
 				},
 				"absolutePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"relativePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"pageBreak": {
-					"type": 289,
+					"type": 292,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 296,
+					"type": 299,
 					"optional": true
 				},
 				"headlineLevel": {
@@ -11647,6 +11815,10 @@ export default {
 					"type": 14,
 					"optional": true
 				},
+				"lineHeightMode": {
+					"type": 261,
+					"optional": true
+				},
 				"bold": {
 					"type": 11,
 					"optional": true
@@ -11656,7 +11828,7 @@ export default {
 					"optional": true
 				},
 				"alignment": {
-					"type": 261,
+					"type": 264,
 					"optional": true
 				},
 				"color": {
@@ -11664,7 +11836,7 @@ export default {
 					"optional": true
 				},
 				"background": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"markerColor": {
@@ -11672,11 +11844,11 @@ export default {
 					"optional": true
 				},
 				"decoration": {
-					"type": 267,
+					"type": 270,
 					"optional": true
 				},
 				"decorationStyle": {
-					"type": 273,
+					"type": 276,
 					"optional": true
 				},
 				"decorationColor": {
@@ -11688,7 +11860,7 @@ export default {
 					"optional": true
 				},
 				"margin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"marginTop": {
@@ -11736,7 +11908,7 @@ export default {
 					"optional": true
 				},
 				"fillColor": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -11748,7 +11920,7 @@ export default {
 					"optional": true
 				},
 				"wordBreak": {
-					"type": 282,
+					"type": 285,
 					"optional": true
 				},
 				"columnGap": {
@@ -11829,7 +12001,7 @@ export default {
 			"kind": "union",
 			"items": [
 				3,
-				437
+				440
 			]
 		},
 		{
@@ -11860,11 +12032,11 @@ export default {
 					"optional": true
 				},
 				"eccLevel": {
-					"type": 439,
+					"type": 442,
 					"optional": true
 				},
 				"mode": {
-					"type": 444,
+					"type": 447,
 					"optional": true
 				},
 				"mask": {
@@ -11888,19 +12060,19 @@ export default {
 					"optional": true
 				},
 				"absolutePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"relativePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"pageBreak": {
-					"type": 289,
+					"type": 292,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 296,
+					"type": 299,
 					"optional": true
 				},
 				"headlineLevel": {
@@ -11927,6 +12099,10 @@ export default {
 					"type": 14,
 					"optional": true
 				},
+				"lineHeightMode": {
+					"type": 261,
+					"optional": true
+				},
 				"bold": {
 					"type": 11,
 					"optional": true
@@ -11936,7 +12112,7 @@ export default {
 					"optional": true
 				},
 				"alignment": {
-					"type": 261,
+					"type": 264,
 					"optional": true
 				},
 				"color": {
@@ -11948,11 +12124,11 @@ export default {
 					"optional": true
 				},
 				"decoration": {
-					"type": 267,
+					"type": 270,
 					"optional": true
 				},
 				"decorationStyle": {
-					"type": 273,
+					"type": 276,
 					"optional": true
 				},
 				"decorationColor": {
@@ -11964,7 +12140,7 @@ export default {
 					"optional": true
 				},
 				"margin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"marginTop": {
@@ -12012,7 +12188,7 @@ export default {
 					"optional": true
 				},
 				"fillColor": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -12024,7 +12200,7 @@ export default {
 					"optional": true
 				},
 				"wordBreak": {
-					"type": 282,
+					"type": 285,
 					"optional": true
 				},
 				"columnGap": {
@@ -12093,10 +12269,10 @@ export default {
 			"kind": "union",
 			"items": [
 				12,
-				440,
-				441,
-				442,
-				443
+				443,
+				444,
+				445,
+				446
 			]
 		},
 		{
@@ -12119,9 +12295,9 @@ export default {
 			"kind": "union",
 			"items": [
 				12,
-				445,
-				446,
-				447
+				448,
+				449,
+				450
 			]
 		},
 		{
@@ -12140,7 +12316,7 @@ export default {
 			"kind": "object",
 			"properties": {
 				"canvas": {
-					"type": 449,
+					"type": 452,
 					"optional": false
 				},
 				"overlayPattern": {
@@ -12156,19 +12332,19 @@ export default {
 					"optional": true
 				},
 				"absolutePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"relativePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"pageBreak": {
-					"type": 289,
+					"type": 292,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 296,
+					"type": 299,
 					"optional": true
 				},
 				"headlineLevel": {
@@ -12195,6 +12371,10 @@ export default {
 					"type": 14,
 					"optional": true
 				},
+				"lineHeightMode": {
+					"type": 261,
+					"optional": true
+				},
 				"bold": {
 					"type": 11,
 					"optional": true
@@ -12204,7 +12384,7 @@ export default {
 					"optional": true
 				},
 				"alignment": {
-					"type": 261,
+					"type": 264,
 					"optional": true
 				},
 				"color": {
@@ -12212,7 +12392,7 @@ export default {
 					"optional": true
 				},
 				"background": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"markerColor": {
@@ -12220,11 +12400,11 @@ export default {
 					"optional": true
 				},
 				"decoration": {
-					"type": 267,
+					"type": 270,
 					"optional": true
 				},
 				"decorationStyle": {
-					"type": 273,
+					"type": 276,
 					"optional": true
 				},
 				"decorationColor": {
@@ -12236,7 +12416,7 @@ export default {
 					"optional": true
 				},
 				"margin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"marginTop": {
@@ -12284,7 +12464,7 @@ export default {
 					"optional": true
 				},
 				"fillColor": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -12296,7 +12476,7 @@ export default {
 					"optional": true
 				},
 				"wordBreak": {
-					"type": 282,
+					"type": 285,
 					"optional": true
 				},
 				"columnGap": {
@@ -12363,22 +12543,23 @@ export default {
 		},
 		{
 			"kind": "array",
-			"item": 450
+			"item": 453
 		},
 		{
 			"kind": "union",
 			"items": [
-				451,
-				461,
-				467,
-				469
+				454,
+				464,
+				470,
+				472,
+				474
 			]
 		},
 		{
 			"kind": "object",
 			"properties": {
 				"type": {
-					"type": 452,
+					"type": 455,
 					"optional": false
 				},
 				"x": {
@@ -12414,15 +12595,15 @@ export default {
 					"optional": true
 				},
 				"dash": {
-					"type": 453,
+					"type": 456,
 					"optional": true
 				},
 				"lineJoin": {
-					"type": 455,
+					"type": 458,
 					"optional": true
 				},
 				"color": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -12430,7 +12611,7 @@ export default {
 					"optional": true
 				},
 				"linearGradient": {
-					"type": 459,
+					"type": 462,
 					"optional": true
 				}
 			}
@@ -12443,7 +12624,7 @@ export default {
 			"kind": "union",
 			"items": [
 				12,
-				454
+				457
 			]
 		},
 		{
@@ -12463,9 +12644,9 @@ export default {
 			"kind": "union",
 			"items": [
 				12,
-				456,
-				457,
-				458
+				459,
+				460,
+				461
 			]
 		},
 		{
@@ -12484,7 +12665,7 @@ export default {
 			"kind": "union",
 			"items": [
 				12,
-				460
+				463
 			]
 		},
 		{
@@ -12495,11 +12676,11 @@ export default {
 			"kind": "object",
 			"properties": {
 				"type": {
-					"type": 462,
+					"type": 465,
 					"optional": false
 				},
 				"points": {
-					"type": 463,
+					"type": 466,
 					"optional": false
 				},
 				"closePath": {
@@ -12507,7 +12688,7 @@ export default {
 					"optional": true
 				},
 				"lineCap": {
-					"type": 465,
+					"type": 468,
 					"optional": true
 				},
 				"lineWidth": {
@@ -12523,15 +12704,15 @@ export default {
 					"optional": true
 				},
 				"dash": {
-					"type": 453,
+					"type": 456,
 					"optional": true
 				},
 				"lineJoin": {
-					"type": 455,
+					"type": 458,
 					"optional": true
 				},
 				"color": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -12539,7 +12720,7 @@ export default {
 					"optional": true
 				},
 				"linearGradient": {
-					"type": 459,
+					"type": 462,
 					"optional": true
 				}
 			}
@@ -12550,7 +12731,7 @@ export default {
 		},
 		{
 			"kind": "array",
-			"item": 464
+			"item": 467
 		},
 		{
 			"kind": "object",
@@ -12569,9 +12750,9 @@ export default {
 			"kind": "union",
 			"items": [
 				12,
-				323,
-				466,
-				456
+				326,
+				469,
+				459
 			]
 		},
 		{
@@ -12582,7 +12763,7 @@ export default {
 			"kind": "object",
 			"properties": {
 				"type": {
-					"type": 468,
+					"type": 471,
 					"optional": false
 				},
 				"x1": {
@@ -12602,7 +12783,7 @@ export default {
 					"optional": false
 				},
 				"lineCap": {
-					"type": 465,
+					"type": 468,
 					"optional": true
 				},
 				"lineWidth": {
@@ -12618,11 +12799,11 @@ export default {
 					"optional": true
 				},
 				"dash": {
-					"type": 453,
+					"type": 456,
 					"optional": true
 				},
 				"lineJoin": {
-					"type": 455,
+					"type": 458,
 					"optional": true
 				}
 			}
@@ -12635,7 +12816,7 @@ export default {
 			"kind": "object",
 			"properties": {
 				"type": {
-					"type": 470,
+					"type": 473,
 					"optional": false
 				},
 				"x": {
@@ -12667,15 +12848,15 @@ export default {
 					"optional": true
 				},
 				"dash": {
-					"type": 453,
+					"type": 456,
 					"optional": true
 				},
 				"lineJoin": {
-					"type": 455,
+					"type": 458,
 					"optional": true
 				},
 				"color": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -12683,7 +12864,7 @@ export default {
 					"optional": true
 				},
 				"linearGradient": {
-					"type": 459,
+					"type": 462,
 					"optional": true
 				}
 			}
@@ -12695,36 +12876,93 @@ export default {
 		{
 			"kind": "object",
 			"properties": {
+				"type": {
+					"type": 475,
+					"optional": false
+				},
+				"d": {
+					"type": 3,
+					"optional": false
+				},
+				"x": {
+					"type": 14,
+					"optional": true
+				},
+				"y": {
+					"type": 14,
+					"optional": true
+				},
+				"lineWidth": {
+					"type": 14,
+					"optional": true
+				},
+				"lineColor": {
+					"type": 13,
+					"optional": true
+				},
+				"strokeOpacity": {
+					"type": 14,
+					"optional": true
+				},
+				"dash": {
+					"type": 456,
+					"optional": true
+				},
+				"lineJoin": {
+					"type": 458,
+					"optional": true
+				},
+				"color": {
+					"type": 269,
+					"optional": true
+				},
+				"fillOpacity": {
+					"type": 14,
+					"optional": true
+				},
+				"linearGradient": {
+					"type": 462,
+					"optional": true
+				}
+			}
+		},
+		{
+			"kind": "literal",
+			"value": "path"
+		},
+		{
+			"kind": "object",
+			"properties": {
 				"section": {
 					"type": 1,
 					"optional": false
 				},
 				"pageSize": {
-					"type": 472,
+					"type": 477,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 525,
+					"type": 530,
 					"optional": true
 				},
 				"pageMargins": {
-					"type": 526,
+					"type": 531,
 					"optional": true
 				},
 				"header": {
-					"type": 527,
+					"type": 532,
 					"optional": true
 				},
 				"footer": {
-					"type": 527,
+					"type": 532,
 					"optional": true
 				},
 				"background": {
-					"type": 535,
+					"type": 540,
 					"optional": true
 				},
 				"watermark": {
-					"type": 537,
+					"type": 542,
 					"optional": true
 				},
 				"attachment": {
@@ -12790,11 +13028,6 @@ export default {
 			"items": [
 				12,
 				2,
-				473,
-				474,
-				475,
-				476,
-				477,
 				478,
 				479,
 				480,
@@ -12839,7 +13072,12 @@ export default {
 				519,
 				520,
 				521,
-				522
+				522,
+				523,
+				524,
+				525,
+				526,
+				527
 			]
 		},
 		{
@@ -13046,7 +13284,7 @@ export default {
 					"optional": false
 				},
 				"height": {
-					"type": 523,
+					"type": 528,
 					"optional": false
 				}
 			}
@@ -13055,7 +13293,7 @@ export default {
 			"kind": "union",
 			"items": [
 				4,
-				524
+				529
 			]
 		},
 		{
@@ -13067,9 +13305,9 @@ export default {
 			"items": [
 				12,
 				2,
-				473,
-				297,
-				298
+				478,
+				300,
+				301
 			]
 		},
 		{
@@ -13078,9 +13316,9 @@ export default {
 				12,
 				2,
 				4,
-				473,
-				280,
-				281
+				478,
+				283,
+				284
 			]
 		},
 		{
@@ -13095,34 +13333,34 @@ export default {
 				7,
 				9,
 				10,
-				299,
-				409,
-				410,
-				411,
+				302,
 				412,
-				401,
 				413,
 				414,
 				415,
+				404,
 				416,
-				423,
-				435,
+				417,
+				418,
+				419,
+				426,
 				438,
-				448,
-				471,
-				528,
-				534
+				441,
+				451,
+				476,
+				533,
+				539
 			]
 		},
 		{
 			"kind": "object",
 			"properties": {
 				"attachment": {
-					"type": 529,
+					"type": 534,
 					"optional": false
 				},
 				"icon": {
-					"type": 530,
+					"type": 535,
 					"optional": true
 				},
 				"columns": {
@@ -13187,16 +13425,16 @@ export default {
 			"kind": "union",
 			"items": [
 				3,
-				430
+				433
 			]
 		},
 		{
 			"kind": "union",
 			"items": [
 				12,
-				531,
-				532,
-				533
+				536,
+				537,
+				538
 			]
 		},
 		{
@@ -13226,23 +13464,23 @@ export default {
 				7,
 				9,
 				10,
-				299,
-				409,
-				410,
-				411,
+				302,
 				412,
-				401,
 				413,
 				414,
 				415,
+				404,
 				416,
-				423,
-				435,
+				417,
+				418,
+				419,
+				426,
 				438,
-				448,
-				471,
-				528,
-				536
+				441,
+				451,
+				476,
+				533,
+				541
 			]
 		},
 		{
@@ -13254,7 +13492,7 @@ export default {
 				12,
 				2,
 				3,
-				538
+				543
 			]
 		},
 		{
@@ -13298,8 +13536,8 @@ export default {
 			"kind": "union",
 			"items": [
 				12,
-				540,
-				541
+				545,
+				546
 			]
 		},
 		{
@@ -13314,11 +13552,11 @@ export default {
 			"kind": "object",
 			"properties": {
 				"text": {
-					"type": 417,
+					"type": 420,
 					"optional": false
 				},
 				"tocItem": {
-					"type": 420,
+					"type": 423,
 					"optional": false
 				},
 				"tocStyle": {
@@ -13330,7 +13568,7 @@ export default {
 					"optional": true
 				},
 				"tocMargin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"overlayPattern": {
@@ -13346,19 +13584,19 @@ export default {
 					"optional": true
 				},
 				"absolutePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"relativePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"pageBreak": {
-					"type": 289,
+					"type": 292,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 296,
+					"type": 299,
 					"optional": true
 				},
 				"headlineLevel": {
@@ -13385,6 +13623,10 @@ export default {
 					"type": 14,
 					"optional": true
 				},
+				"lineHeightMode": {
+					"type": 261,
+					"optional": true
+				},
 				"bold": {
 					"type": 11,
 					"optional": true
@@ -13394,7 +13636,7 @@ export default {
 					"optional": true
 				},
 				"alignment": {
-					"type": 261,
+					"type": 264,
 					"optional": true
 				},
 				"color": {
@@ -13402,7 +13644,7 @@ export default {
 					"optional": true
 				},
 				"background": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"markerColor": {
@@ -13410,11 +13652,11 @@ export default {
 					"optional": true
 				},
 				"decoration": {
-					"type": 267,
+					"type": 270,
 					"optional": true
 				},
 				"decorationStyle": {
-					"type": 273,
+					"type": 276,
 					"optional": true
 				},
 				"decorationColor": {
@@ -13426,7 +13668,7 @@ export default {
 					"optional": true
 				},
 				"margin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"marginTop": {
@@ -13474,7 +13716,7 @@ export default {
 					"optional": true
 				},
 				"fillColor": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -13486,7 +13728,7 @@ export default {
 					"optional": true
 				},
 				"wordBreak": {
-					"type": 282,
+					"type": 285,
 					"optional": true
 				},
 				"columnGap": {
@@ -13558,15 +13800,15 @@ export default {
 					"optional": true
 				},
 				"border": {
-					"type": 364,
-					"optional": true
-				},
-				"borderColor": {
 					"type": 367,
 					"optional": true
 				},
-				"verticalAlignment": {
+				"borderColor": {
 					"type": 370,
+					"optional": true
+				},
+				"verticalAlignment": {
+					"type": 373,
 					"optional": true
 				}
 			}
@@ -13587,15 +13829,15 @@ export default {
 					"optional": true
 				},
 				"fit": {
-					"type": 424,
+					"type": 427,
 					"optional": true
 				},
 				"cover": {
-					"type": 425,
+					"type": 428,
 					"optional": true
 				},
 				"linkToFile": {
-					"type": 429,
+					"type": 432,
 					"optional": true
 				},
 				"link": {
@@ -13623,19 +13865,19 @@ export default {
 					"optional": true
 				},
 				"absolutePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"relativePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"pageBreak": {
-					"type": 289,
+					"type": 292,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 296,
+					"type": 299,
 					"optional": true
 				},
 				"headlineLevel": {
@@ -13662,6 +13904,10 @@ export default {
 					"type": 14,
 					"optional": true
 				},
+				"lineHeightMode": {
+					"type": 261,
+					"optional": true
+				},
 				"bold": {
 					"type": 11,
 					"optional": true
@@ -13671,7 +13917,7 @@ export default {
 					"optional": true
 				},
 				"alignment": {
-					"type": 261,
+					"type": 264,
 					"optional": true
 				},
 				"color": {
@@ -13679,7 +13925,7 @@ export default {
 					"optional": true
 				},
 				"background": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"markerColor": {
@@ -13687,11 +13933,11 @@ export default {
 					"optional": true
 				},
 				"decoration": {
-					"type": 267,
+					"type": 270,
 					"optional": true
 				},
 				"decorationStyle": {
-					"type": 273,
+					"type": 276,
 					"optional": true
 				},
 				"decorationColor": {
@@ -13703,7 +13949,7 @@ export default {
 					"optional": true
 				},
 				"margin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"marginTop": {
@@ -13751,7 +13997,7 @@ export default {
 					"optional": true
 				},
 				"fillColor": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -13763,7 +14009,7 @@ export default {
 					"optional": true
 				},
 				"wordBreak": {
-					"type": 282,
+					"type": 285,
 					"optional": true
 				},
 				"columnGap": {
@@ -13835,15 +14081,15 @@ export default {
 					"optional": true
 				},
 				"border": {
-					"type": 364,
-					"optional": true
-				},
-				"borderColor": {
 					"type": 367,
 					"optional": true
 				},
-				"verticalAlignment": {
+				"borderColor": {
 					"type": 370,
+					"optional": true
+				},
+				"verticalAlignment": {
+					"type": 373,
 					"optional": true
 				}
 			}
@@ -13852,7 +14098,7 @@ export default {
 			"kind": "object",
 			"properties": {
 				"svg": {
-					"type": 436,
+					"type": 439,
 					"optional": false
 				},
 				"width": {
@@ -13864,7 +14110,7 @@ export default {
 					"optional": true
 				},
 				"fit": {
-					"type": 424,
+					"type": 427,
 					"optional": true
 				},
 				"overlayPattern": {
@@ -13880,19 +14126,19 @@ export default {
 					"optional": true
 				},
 				"absolutePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"relativePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"pageBreak": {
-					"type": 289,
+					"type": 292,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 296,
+					"type": 299,
 					"optional": true
 				},
 				"headlineLevel": {
@@ -13919,6 +14165,10 @@ export default {
 					"type": 14,
 					"optional": true
 				},
+				"lineHeightMode": {
+					"type": 261,
+					"optional": true
+				},
 				"bold": {
 					"type": 11,
 					"optional": true
@@ -13928,7 +14178,7 @@ export default {
 					"optional": true
 				},
 				"alignment": {
-					"type": 261,
+					"type": 264,
 					"optional": true
 				},
 				"color": {
@@ -13936,7 +14186,7 @@ export default {
 					"optional": true
 				},
 				"background": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"markerColor": {
@@ -13944,11 +14194,11 @@ export default {
 					"optional": true
 				},
 				"decoration": {
-					"type": 267,
+					"type": 270,
 					"optional": true
 				},
 				"decorationStyle": {
-					"type": 273,
+					"type": 276,
 					"optional": true
 				},
 				"decorationColor": {
@@ -13960,7 +14210,7 @@ export default {
 					"optional": true
 				},
 				"margin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"marginTop": {
@@ -14008,7 +14258,7 @@ export default {
 					"optional": true
 				},
 				"fillColor": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -14020,7 +14270,7 @@ export default {
 					"optional": true
 				},
 				"wordBreak": {
-					"type": 282,
+					"type": 285,
 					"optional": true
 				},
 				"columnGap": {
@@ -14104,15 +14354,15 @@ export default {
 					"optional": true
 				},
 				"border": {
-					"type": 364,
-					"optional": true
-				},
-				"borderColor": {
 					"type": 367,
 					"optional": true
 				},
-				"verticalAlignment": {
+				"borderColor": {
 					"type": 370,
+					"optional": true
+				},
+				"verticalAlignment": {
+					"type": 373,
 					"optional": true
 				}
 			}
@@ -14141,11 +14391,11 @@ export default {
 					"optional": true
 				},
 				"eccLevel": {
-					"type": 439,
+					"type": 442,
 					"optional": true
 				},
 				"mode": {
-					"type": 444,
+					"type": 447,
 					"optional": true
 				},
 				"mask": {
@@ -14169,19 +14419,19 @@ export default {
 					"optional": true
 				},
 				"absolutePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"relativePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"pageBreak": {
-					"type": 289,
+					"type": 292,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 296,
+					"type": 299,
 					"optional": true
 				},
 				"headlineLevel": {
@@ -14208,6 +14458,10 @@ export default {
 					"type": 14,
 					"optional": true
 				},
+				"lineHeightMode": {
+					"type": 261,
+					"optional": true
+				},
 				"bold": {
 					"type": 11,
 					"optional": true
@@ -14217,7 +14471,7 @@ export default {
 					"optional": true
 				},
 				"alignment": {
-					"type": 261,
+					"type": 264,
 					"optional": true
 				},
 				"color": {
@@ -14229,11 +14483,11 @@ export default {
 					"optional": true
 				},
 				"decoration": {
-					"type": 267,
+					"type": 270,
 					"optional": true
 				},
 				"decorationStyle": {
-					"type": 273,
+					"type": 276,
 					"optional": true
 				},
 				"decorationColor": {
@@ -14245,7 +14499,7 @@ export default {
 					"optional": true
 				},
 				"margin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"marginTop": {
@@ -14293,7 +14547,7 @@ export default {
 					"optional": true
 				},
 				"fillColor": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -14305,7 +14559,7 @@ export default {
 					"optional": true
 				},
 				"wordBreak": {
-					"type": 282,
+					"type": 285,
 					"optional": true
 				},
 				"columnGap": {
@@ -14377,15 +14631,15 @@ export default {
 					"optional": true
 				},
 				"border": {
-					"type": 364,
-					"optional": true
-				},
-				"borderColor": {
 					"type": 367,
 					"optional": true
 				},
-				"verticalAlignment": {
+				"borderColor": {
 					"type": 370,
+					"optional": true
+				},
+				"verticalAlignment": {
+					"type": 373,
 					"optional": true
 				}
 			}
@@ -14394,7 +14648,7 @@ export default {
 			"kind": "object",
 			"properties": {
 				"canvas": {
-					"type": 449,
+					"type": 452,
 					"optional": false
 				},
 				"overlayPattern": {
@@ -14410,19 +14664,19 @@ export default {
 					"optional": true
 				},
 				"absolutePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"relativePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"pageBreak": {
-					"type": 289,
+					"type": 292,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 296,
+					"type": 299,
 					"optional": true
 				},
 				"headlineLevel": {
@@ -14449,6 +14703,10 @@ export default {
 					"type": 14,
 					"optional": true
 				},
+				"lineHeightMode": {
+					"type": 261,
+					"optional": true
+				},
 				"bold": {
 					"type": 11,
 					"optional": true
@@ -14458,7 +14716,7 @@ export default {
 					"optional": true
 				},
 				"alignment": {
-					"type": 261,
+					"type": 264,
 					"optional": true
 				},
 				"color": {
@@ -14466,7 +14724,7 @@ export default {
 					"optional": true
 				},
 				"background": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"markerColor": {
@@ -14474,11 +14732,11 @@ export default {
 					"optional": true
 				},
 				"decoration": {
-					"type": 267,
+					"type": 270,
 					"optional": true
 				},
 				"decorationStyle": {
-					"type": 273,
+					"type": 276,
 					"optional": true
 				},
 				"decorationColor": {
@@ -14490,7 +14748,7 @@ export default {
 					"optional": true
 				},
 				"margin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"marginTop": {
@@ -14538,7 +14796,7 @@ export default {
 					"optional": true
 				},
 				"fillColor": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -14550,7 +14808,7 @@ export default {
 					"optional": true
 				},
 				"wordBreak": {
-					"type": 282,
+					"type": 285,
 					"optional": true
 				},
 				"columnGap": {
@@ -14622,15 +14880,15 @@ export default {
 					"optional": true
 				},
 				"border": {
-					"type": 364,
-					"optional": true
-				},
-				"borderColor": {
 					"type": 367,
 					"optional": true
 				},
-				"verticalAlignment": {
+				"borderColor": {
 					"type": 370,
+					"optional": true
+				},
+				"verticalAlignment": {
+					"type": 373,
 					"optional": true
 				}
 			}
@@ -14643,31 +14901,31 @@ export default {
 					"optional": false
 				},
 				"pageSize": {
-					"type": 472,
+					"type": 477,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 525,
+					"type": 530,
 					"optional": true
 				},
 				"pageMargins": {
-					"type": 526,
+					"type": 531,
 					"optional": true
 				},
 				"header": {
-					"type": 527,
+					"type": 532,
 					"optional": true
 				},
 				"footer": {
-					"type": 527,
+					"type": 532,
 					"optional": true
 				},
 				"background": {
-					"type": 535,
+					"type": 540,
 					"optional": true
 				},
 				"watermark": {
-					"type": 537,
+					"type": 542,
 					"optional": true
 				},
 				"attachment": {
@@ -14735,11 +14993,11 @@ export default {
 					"optional": true
 				},
 				"border": {
-					"type": 364,
+					"type": 367,
 					"optional": true
 				},
 				"borderColor": {
-					"type": 367,
+					"type": 370,
 					"optional": true
 				},
 				"overlayPattern": {
@@ -14747,11 +15005,11 @@ export default {
 					"optional": true
 				},
 				"overlayOpacity": {
-					"type": 369,
+					"type": 372,
 					"optional": true
 				},
 				"verticalAlignment": {
-					"type": 370,
+					"type": 373,
 					"optional": true
 				}
 			}
@@ -14760,11 +15018,11 @@ export default {
 			"kind": "object",
 			"properties": {
 				"attachment": {
-					"type": 529,
+					"type": 534,
 					"optional": false
 				},
 				"icon": {
-					"type": 530,
+					"type": 535,
 					"optional": true
 				},
 				"columns": {
@@ -14832,11 +15090,11 @@ export default {
 					"optional": true
 				},
 				"border": {
-					"type": 364,
+					"type": 367,
 					"optional": true
 				},
 				"borderColor": {
-					"type": 367,
+					"type": 370,
 					"optional": true
 				},
 				"overlayPattern": {
@@ -14844,11 +15102,11 @@ export default {
 					"optional": true
 				},
 				"overlayOpacity": {
-					"type": 369,
+					"type": 372,
 					"optional": true
 				},
 				"verticalAlignment": {
-					"type": 370,
+					"type": 373,
 					"optional": true
 				}
 			}
@@ -14857,9 +15115,9 @@ export default {
 			"kind": "union",
 			"items": [
 				12,
-				524,
-				550,
-				551
+				529,
+				555,
+				556
 			]
 		},
 		{
@@ -14868,7 +15126,7 @@ export default {
 		},
 		{
 			"kind": "array",
-			"item": 552
+			"item": 557
 		},
 		{
 			"kind": "union",
@@ -14882,14 +15140,14 @@ export default {
 			"items": [
 				12,
 				4,
-				524,
-				554,
-				555
+				529,
+				559,
+				560
 			]
 		},
 		{
 			"kind": "array",
-			"item": 523
+			"item": 528
 		},
 		{
 			"kind": "function"
@@ -14898,7 +15156,7 @@ export default {
 			"kind": "object",
 			"properties": {
 				"text": {
-					"type": 400,
+					"type": 403,
 					"optional": false
 				},
 				"id": {
@@ -14918,19 +15176,19 @@ export default {
 					"optional": true
 				},
 				"absolutePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"relativePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"pageBreak": {
-					"type": 289,
+					"type": 292,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 296,
+					"type": 299,
 					"optional": true
 				},
 				"headlineLevel": {
@@ -14957,6 +15215,10 @@ export default {
 					"type": 14,
 					"optional": true
 				},
+				"lineHeightMode": {
+					"type": 261,
+					"optional": true
+				},
 				"bold": {
 					"type": 11,
 					"optional": true
@@ -14966,7 +15228,7 @@ export default {
 					"optional": true
 				},
 				"alignment": {
-					"type": 261,
+					"type": 264,
 					"optional": true
 				},
 				"color": {
@@ -14974,7 +15236,7 @@ export default {
 					"optional": true
 				},
 				"background": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"markerColor": {
@@ -14982,11 +15244,11 @@ export default {
 					"optional": true
 				},
 				"decoration": {
-					"type": 267,
+					"type": 270,
 					"optional": true
 				},
 				"decorationStyle": {
-					"type": 273,
+					"type": 276,
 					"optional": true
 				},
 				"decorationColor": {
@@ -14998,7 +15260,7 @@ export default {
 					"optional": true
 				},
 				"margin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"marginTop": {
@@ -15046,7 +15308,7 @@ export default {
 					"optional": true
 				},
 				"fillColor": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -15058,7 +15320,7 @@ export default {
 					"optional": true
 				},
 				"wordBreak": {
-					"type": 282,
+					"type": 285,
 					"optional": true
 				},
 				"columnGap": {
@@ -15126,7 +15388,7 @@ export default {
 					"optional": true
 				},
 				"listType": {
-					"type": 339,
+					"type": 342,
 					"optional": true
 				}
 			}
@@ -15151,19 +15413,19 @@ export default {
 					"optional": true
 				},
 				"absolutePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"relativePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"pageBreak": {
-					"type": 289,
+					"type": 292,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 296,
+					"type": 299,
 					"optional": true
 				},
 				"headlineLevel": {
@@ -15190,6 +15452,10 @@ export default {
 					"type": 14,
 					"optional": true
 				},
+				"lineHeightMode": {
+					"type": 261,
+					"optional": true
+				},
 				"bold": {
 					"type": 11,
 					"optional": true
@@ -15199,7 +15465,7 @@ export default {
 					"optional": true
 				},
 				"alignment": {
-					"type": 261,
+					"type": 264,
 					"optional": true
 				},
 				"color": {
@@ -15207,7 +15473,7 @@ export default {
 					"optional": true
 				},
 				"background": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"markerColor": {
@@ -15215,11 +15481,11 @@ export default {
 					"optional": true
 				},
 				"decoration": {
-					"type": 267,
+					"type": 270,
 					"optional": true
 				},
 				"decorationStyle": {
-					"type": 273,
+					"type": 276,
 					"optional": true
 				},
 				"decorationColor": {
@@ -15231,7 +15497,7 @@ export default {
 					"optional": true
 				},
 				"margin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"marginTop": {
@@ -15279,7 +15545,7 @@ export default {
 					"optional": true
 				},
 				"fillColor": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -15291,7 +15557,7 @@ export default {
 					"optional": true
 				},
 				"wordBreak": {
-					"type": 282,
+					"type": 285,
 					"optional": true
 				},
 				"columnGap": {
@@ -15359,7 +15625,7 @@ export default {
 					"optional": true
 				},
 				"listType": {
-					"type": 339,
+					"type": 342,
 					"optional": true
 				}
 			}
@@ -15384,19 +15650,19 @@ export default {
 					"optional": true
 				},
 				"absolutePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"relativePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"pageBreak": {
-					"type": 289,
+					"type": 292,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 296,
+					"type": 299,
 					"optional": true
 				},
 				"headlineLevel": {
@@ -15423,6 +15689,10 @@ export default {
 					"type": 14,
 					"optional": true
 				},
+				"lineHeightMode": {
+					"type": 261,
+					"optional": true
+				},
 				"bold": {
 					"type": 11,
 					"optional": true
@@ -15432,7 +15702,7 @@ export default {
 					"optional": true
 				},
 				"alignment": {
-					"type": 261,
+					"type": 264,
 					"optional": true
 				},
 				"color": {
@@ -15440,7 +15710,7 @@ export default {
 					"optional": true
 				},
 				"background": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"markerColor": {
@@ -15448,11 +15718,11 @@ export default {
 					"optional": true
 				},
 				"decoration": {
-					"type": 267,
+					"type": 270,
 					"optional": true
 				},
 				"decorationStyle": {
-					"type": 273,
+					"type": 276,
 					"optional": true
 				},
 				"decorationColor": {
@@ -15464,7 +15734,7 @@ export default {
 					"optional": true
 				},
 				"margin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"marginTop": {
@@ -15512,7 +15782,7 @@ export default {
 					"optional": true
 				},
 				"fillColor": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -15524,7 +15794,7 @@ export default {
 					"optional": true
 				},
 				"wordBreak": {
-					"type": 282,
+					"type": 285,
 					"optional": true
 				},
 				"columnGap": {
@@ -15592,7 +15862,7 @@ export default {
 					"optional": true
 				},
 				"listType": {
-					"type": 339,
+					"type": 342,
 					"optional": true
 				}
 			}
@@ -15601,7 +15871,7 @@ export default {
 			"kind": "object",
 			"properties": {
 				"toc": {
-					"type": 407,
+					"type": 410,
 					"optional": false
 				},
 				"overlayPattern": {
@@ -15617,19 +15887,19 @@ export default {
 					"optional": true
 				},
 				"absolutePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"relativePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"pageBreak": {
-					"type": 289,
+					"type": 292,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 296,
+					"type": 299,
 					"optional": true
 				},
 				"headlineLevel": {
@@ -15656,6 +15926,10 @@ export default {
 					"type": 14,
 					"optional": true
 				},
+				"lineHeightMode": {
+					"type": 261,
+					"optional": true
+				},
 				"bold": {
 					"type": 11,
 					"optional": true
@@ -15665,7 +15939,7 @@ export default {
 					"optional": true
 				},
 				"alignment": {
-					"type": 261,
+					"type": 264,
 					"optional": true
 				},
 				"color": {
@@ -15673,7 +15947,7 @@ export default {
 					"optional": true
 				},
 				"background": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"markerColor": {
@@ -15681,11 +15955,11 @@ export default {
 					"optional": true
 				},
 				"decoration": {
-					"type": 267,
+					"type": 270,
 					"optional": true
 				},
 				"decorationStyle": {
-					"type": 273,
+					"type": 276,
 					"optional": true
 				},
 				"decorationColor": {
@@ -15697,7 +15971,7 @@ export default {
 					"optional": true
 				},
 				"margin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"marginTop": {
@@ -15745,7 +16019,7 @@ export default {
 					"optional": true
 				},
 				"fillColor": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -15757,7 +16031,7 @@ export default {
 					"optional": true
 				},
 				"wordBreak": {
-					"type": 282,
+					"type": 285,
 					"optional": true
 				},
 				"columnGap": {
@@ -15825,7 +16099,7 @@ export default {
 					"optional": true
 				},
 				"listType": {
-					"type": 339,
+					"type": 342,
 					"optional": true
 				}
 			}
@@ -15834,11 +16108,11 @@ export default {
 			"kind": "object",
 			"properties": {
 				"text": {
-					"type": 417,
+					"type": 420,
 					"optional": false
 				},
 				"tocItem": {
-					"type": 420,
+					"type": 423,
 					"optional": false
 				},
 				"tocStyle": {
@@ -15850,7 +16124,7 @@ export default {
 					"optional": true
 				},
 				"tocMargin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"overlayPattern": {
@@ -15866,19 +16140,19 @@ export default {
 					"optional": true
 				},
 				"absolutePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"relativePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"pageBreak": {
-					"type": 289,
+					"type": 292,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 296,
+					"type": 299,
 					"optional": true
 				},
 				"headlineLevel": {
@@ -15905,6 +16179,10 @@ export default {
 					"type": 14,
 					"optional": true
 				},
+				"lineHeightMode": {
+					"type": 261,
+					"optional": true
+				},
 				"bold": {
 					"type": 11,
 					"optional": true
@@ -15914,7 +16192,7 @@ export default {
 					"optional": true
 				},
 				"alignment": {
-					"type": 261,
+					"type": 264,
 					"optional": true
 				},
 				"color": {
@@ -15922,7 +16200,7 @@ export default {
 					"optional": true
 				},
 				"background": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"markerColor": {
@@ -15930,11 +16208,11 @@ export default {
 					"optional": true
 				},
 				"decoration": {
-					"type": 267,
+					"type": 270,
 					"optional": true
 				},
 				"decorationStyle": {
-					"type": 273,
+					"type": 276,
 					"optional": true
 				},
 				"decorationColor": {
@@ -15946,7 +16224,7 @@ export default {
 					"optional": true
 				},
 				"margin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"marginTop": {
@@ -15994,7 +16272,7 @@ export default {
 					"optional": true
 				},
 				"fillColor": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -16006,7 +16284,7 @@ export default {
 					"optional": true
 				},
 				"wordBreak": {
-					"type": 282,
+					"type": 285,
 					"optional": true
 				},
 				"columnGap": {
@@ -16074,7 +16352,7 @@ export default {
 					"optional": true
 				},
 				"listType": {
-					"type": 339,
+					"type": 342,
 					"optional": true
 				}
 			}
@@ -16095,15 +16373,15 @@ export default {
 					"optional": true
 				},
 				"fit": {
-					"type": 424,
+					"type": 427,
 					"optional": true
 				},
 				"cover": {
-					"type": 425,
+					"type": 428,
 					"optional": true
 				},
 				"linkToFile": {
-					"type": 429,
+					"type": 432,
 					"optional": true
 				},
 				"link": {
@@ -16131,19 +16409,19 @@ export default {
 					"optional": true
 				},
 				"absolutePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"relativePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"pageBreak": {
-					"type": 289,
+					"type": 292,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 296,
+					"type": 299,
 					"optional": true
 				},
 				"headlineLevel": {
@@ -16170,6 +16448,10 @@ export default {
 					"type": 14,
 					"optional": true
 				},
+				"lineHeightMode": {
+					"type": 261,
+					"optional": true
+				},
 				"bold": {
 					"type": 11,
 					"optional": true
@@ -16179,7 +16461,7 @@ export default {
 					"optional": true
 				},
 				"alignment": {
-					"type": 261,
+					"type": 264,
 					"optional": true
 				},
 				"color": {
@@ -16187,7 +16469,7 @@ export default {
 					"optional": true
 				},
 				"background": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"markerColor": {
@@ -16195,11 +16477,11 @@ export default {
 					"optional": true
 				},
 				"decoration": {
-					"type": 267,
+					"type": 270,
 					"optional": true
 				},
 				"decorationStyle": {
-					"type": 273,
+					"type": 276,
 					"optional": true
 				},
 				"decorationColor": {
@@ -16211,7 +16493,7 @@ export default {
 					"optional": true
 				},
 				"margin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"marginTop": {
@@ -16259,7 +16541,7 @@ export default {
 					"optional": true
 				},
 				"fillColor": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -16271,7 +16553,7 @@ export default {
 					"optional": true
 				},
 				"wordBreak": {
-					"type": 282,
+					"type": 285,
 					"optional": true
 				},
 				"columnGap": {
@@ -16339,7 +16621,7 @@ export default {
 					"optional": true
 				},
 				"listType": {
-					"type": 339,
+					"type": 342,
 					"optional": true
 				}
 			}
@@ -16348,7 +16630,7 @@ export default {
 			"kind": "object",
 			"properties": {
 				"svg": {
-					"type": 436,
+					"type": 439,
 					"optional": false
 				},
 				"width": {
@@ -16360,7 +16642,7 @@ export default {
 					"optional": true
 				},
 				"fit": {
-					"type": 424,
+					"type": 427,
 					"optional": true
 				},
 				"overlayPattern": {
@@ -16376,19 +16658,19 @@ export default {
 					"optional": true
 				},
 				"absolutePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"relativePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"pageBreak": {
-					"type": 289,
+					"type": 292,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 296,
+					"type": 299,
 					"optional": true
 				},
 				"headlineLevel": {
@@ -16415,6 +16697,10 @@ export default {
 					"type": 14,
 					"optional": true
 				},
+				"lineHeightMode": {
+					"type": 261,
+					"optional": true
+				},
 				"bold": {
 					"type": 11,
 					"optional": true
@@ -16424,7 +16710,7 @@ export default {
 					"optional": true
 				},
 				"alignment": {
-					"type": 261,
+					"type": 264,
 					"optional": true
 				},
 				"color": {
@@ -16432,7 +16718,7 @@ export default {
 					"optional": true
 				},
 				"background": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"markerColor": {
@@ -16440,11 +16726,11 @@ export default {
 					"optional": true
 				},
 				"decoration": {
-					"type": 267,
+					"type": 270,
 					"optional": true
 				},
 				"decorationStyle": {
-					"type": 273,
+					"type": 276,
 					"optional": true
 				},
 				"decorationColor": {
@@ -16456,7 +16742,7 @@ export default {
 					"optional": true
 				},
 				"margin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"marginTop": {
@@ -16504,7 +16790,7 @@ export default {
 					"optional": true
 				},
 				"fillColor": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -16516,7 +16802,7 @@ export default {
 					"optional": true
 				},
 				"wordBreak": {
-					"type": 282,
+					"type": 285,
 					"optional": true
 				},
 				"columnGap": {
@@ -16596,7 +16882,7 @@ export default {
 					"optional": true
 				},
 				"listType": {
-					"type": 339,
+					"type": 342,
 					"optional": true
 				}
 			}
@@ -16625,11 +16911,11 @@ export default {
 					"optional": true
 				},
 				"eccLevel": {
-					"type": 439,
+					"type": 442,
 					"optional": true
 				},
 				"mode": {
-					"type": 444,
+					"type": 447,
 					"optional": true
 				},
 				"mask": {
@@ -16653,19 +16939,19 @@ export default {
 					"optional": true
 				},
 				"absolutePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"relativePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"pageBreak": {
-					"type": 289,
+					"type": 292,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 296,
+					"type": 299,
 					"optional": true
 				},
 				"headlineLevel": {
@@ -16692,6 +16978,10 @@ export default {
 					"type": 14,
 					"optional": true
 				},
+				"lineHeightMode": {
+					"type": 261,
+					"optional": true
+				},
 				"bold": {
 					"type": 11,
 					"optional": true
@@ -16701,7 +16991,7 @@ export default {
 					"optional": true
 				},
 				"alignment": {
-					"type": 261,
+					"type": 264,
 					"optional": true
 				},
 				"color": {
@@ -16713,11 +17003,11 @@ export default {
 					"optional": true
 				},
 				"decoration": {
-					"type": 267,
+					"type": 270,
 					"optional": true
 				},
 				"decorationStyle": {
-					"type": 273,
+					"type": 276,
 					"optional": true
 				},
 				"decorationColor": {
@@ -16729,7 +17019,7 @@ export default {
 					"optional": true
 				},
 				"margin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"marginTop": {
@@ -16777,7 +17067,7 @@ export default {
 					"optional": true
 				},
 				"fillColor": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -16789,7 +17079,7 @@ export default {
 					"optional": true
 				},
 				"wordBreak": {
-					"type": 282,
+					"type": 285,
 					"optional": true
 				},
 				"columnGap": {
@@ -16857,7 +17147,7 @@ export default {
 					"optional": true
 				},
 				"listType": {
-					"type": 339,
+					"type": 342,
 					"optional": true
 				}
 			}
@@ -16866,7 +17156,7 @@ export default {
 			"kind": "object",
 			"properties": {
 				"canvas": {
-					"type": 449,
+					"type": 452,
 					"optional": false
 				},
 				"overlayPattern": {
@@ -16882,19 +17172,19 @@ export default {
 					"optional": true
 				},
 				"absolutePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"relativePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"pageBreak": {
-					"type": 289,
+					"type": 292,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 296,
+					"type": 299,
 					"optional": true
 				},
 				"headlineLevel": {
@@ -16921,6 +17211,10 @@ export default {
 					"type": 14,
 					"optional": true
 				},
+				"lineHeightMode": {
+					"type": 261,
+					"optional": true
+				},
 				"bold": {
 					"type": 11,
 					"optional": true
@@ -16930,7 +17224,7 @@ export default {
 					"optional": true
 				},
 				"alignment": {
-					"type": 261,
+					"type": 264,
 					"optional": true
 				},
 				"color": {
@@ -16938,7 +17232,7 @@ export default {
 					"optional": true
 				},
 				"background": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"markerColor": {
@@ -16946,11 +17240,11 @@ export default {
 					"optional": true
 				},
 				"decoration": {
-					"type": 267,
+					"type": 270,
 					"optional": true
 				},
 				"decorationStyle": {
-					"type": 273,
+					"type": 276,
 					"optional": true
 				},
 				"decorationColor": {
@@ -16962,7 +17256,7 @@ export default {
 					"optional": true
 				},
 				"margin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"marginTop": {
@@ -17010,7 +17304,7 @@ export default {
 					"optional": true
 				},
 				"fillColor": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -17022,7 +17316,7 @@ export default {
 					"optional": true
 				},
 				"wordBreak": {
-					"type": 282,
+					"type": 285,
 					"optional": true
 				},
 				"columnGap": {
@@ -17090,7 +17384,7 @@ export default {
 					"optional": true
 				},
 				"listType": {
-					"type": 339,
+					"type": 342,
 					"optional": true
 				}
 			}
@@ -17103,31 +17397,31 @@ export default {
 					"optional": false
 				},
 				"pageSize": {
-					"type": 472,
+					"type": 477,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 525,
+					"type": 530,
 					"optional": true
 				},
 				"pageMargins": {
-					"type": 526,
+					"type": 531,
 					"optional": true
 				},
 				"header": {
-					"type": 527,
+					"type": 532,
 					"optional": true
 				},
 				"footer": {
-					"type": 527,
+					"type": 532,
 					"optional": true
 				},
 				"background": {
-					"type": 535,
+					"type": 540,
 					"optional": true
 				},
 				"watermark": {
-					"type": 537,
+					"type": 542,
 					"optional": true
 				},
 				"attachment": {
@@ -17191,7 +17485,7 @@ export default {
 					"optional": true
 				},
 				"listType": {
-					"type": 339,
+					"type": 342,
 					"optional": true
 				},
 				"markerColor": {
@@ -17204,11 +17498,11 @@ export default {
 			"kind": "object",
 			"properties": {
 				"attachment": {
-					"type": 529,
+					"type": 534,
 					"optional": false
 				},
 				"icon": {
-					"type": 530,
+					"type": 535,
 					"optional": true
 				},
 				"columns": {
@@ -17272,7 +17566,7 @@ export default {
 					"optional": true
 				},
 				"listType": {
-					"type": 339,
+					"type": 342,
 					"optional": true
 				},
 				"markerColor": {
@@ -17285,15 +17579,15 @@ export default {
 			"kind": "object",
 			"properties": {
 				"tableAlignment": {
-					"type": 354,
+					"type": 357,
 					"optional": true
 				},
 				"table": {
-					"type": 355,
+					"type": 358,
 					"optional": false
 				},
 				"layout": {
-					"type": 381,
+					"type": 384,
 					"optional": true
 				},
 				"overlayPattern": {
@@ -17309,19 +17603,19 @@ export default {
 					"optional": true
 				},
 				"absolutePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"relativePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"pageBreak": {
-					"type": 289,
+					"type": 292,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 296,
+					"type": 299,
 					"optional": true
 				},
 				"headlineLevel": {
@@ -17348,6 +17642,10 @@ export default {
 					"type": 14,
 					"optional": true
 				},
+				"lineHeightMode": {
+					"type": 261,
+					"optional": true
+				},
 				"bold": {
 					"type": 11,
 					"optional": true
@@ -17357,7 +17655,7 @@ export default {
 					"optional": true
 				},
 				"alignment": {
-					"type": 261,
+					"type": 264,
 					"optional": true
 				},
 				"color": {
@@ -17365,7 +17663,7 @@ export default {
 					"optional": true
 				},
 				"background": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"markerColor": {
@@ -17373,11 +17671,11 @@ export default {
 					"optional": true
 				},
 				"decoration": {
-					"type": 267,
+					"type": 270,
 					"optional": true
 				},
 				"decorationStyle": {
-					"type": 273,
+					"type": 276,
 					"optional": true
 				},
 				"decorationColor": {
@@ -17389,7 +17687,7 @@ export default {
 					"optional": true
 				},
 				"margin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"marginTop": {
@@ -17437,7 +17735,7 @@ export default {
 					"optional": true
 				},
 				"fillColor": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -17449,7 +17747,7 @@ export default {
 					"optional": true
 				},
 				"wordBreak": {
-					"type": 282,
+					"type": 285,
 					"optional": true
 				},
 				"columnGap": {
@@ -17513,7 +17811,7 @@ export default {
 					"optional": true
 				},
 				"listType": {
-					"type": 321,
+					"type": 324,
 					"optional": true
 				}
 			}
@@ -17522,7 +17820,7 @@ export default {
 			"kind": "object",
 			"properties": {
 				"text": {
-					"type": 400,
+					"type": 403,
 					"optional": false
 				},
 				"id": {
@@ -17542,19 +17840,19 @@ export default {
 					"optional": true
 				},
 				"absolutePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"relativePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"pageBreak": {
-					"type": 289,
+					"type": 292,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 296,
+					"type": 299,
 					"optional": true
 				},
 				"headlineLevel": {
@@ -17581,6 +17879,10 @@ export default {
 					"type": 14,
 					"optional": true
 				},
+				"lineHeightMode": {
+					"type": 261,
+					"optional": true
+				},
 				"bold": {
 					"type": 11,
 					"optional": true
@@ -17590,7 +17892,7 @@ export default {
 					"optional": true
 				},
 				"alignment": {
-					"type": 261,
+					"type": 264,
 					"optional": true
 				},
 				"color": {
@@ -17598,7 +17900,7 @@ export default {
 					"optional": true
 				},
 				"background": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"markerColor": {
@@ -17606,11 +17908,11 @@ export default {
 					"optional": true
 				},
 				"decoration": {
-					"type": 267,
+					"type": 270,
 					"optional": true
 				},
 				"decorationStyle": {
-					"type": 273,
+					"type": 276,
 					"optional": true
 				},
 				"decorationColor": {
@@ -17622,7 +17924,7 @@ export default {
 					"optional": true
 				},
 				"margin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"marginTop": {
@@ -17670,7 +17972,7 @@ export default {
 					"optional": true
 				},
 				"fillColor": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -17682,7 +17984,7 @@ export default {
 					"optional": true
 				},
 				"wordBreak": {
-					"type": 282,
+					"type": 285,
 					"optional": true
 				},
 				"columnGap": {
@@ -17746,7 +18048,7 @@ export default {
 					"optional": true
 				},
 				"listType": {
-					"type": 321,
+					"type": 324,
 					"optional": true
 				}
 			}
@@ -17771,19 +18073,19 @@ export default {
 					"optional": true
 				},
 				"absolutePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"relativePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"pageBreak": {
-					"type": 289,
+					"type": 292,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 296,
+					"type": 299,
 					"optional": true
 				},
 				"headlineLevel": {
@@ -17810,6 +18112,10 @@ export default {
 					"type": 14,
 					"optional": true
 				},
+				"lineHeightMode": {
+					"type": 261,
+					"optional": true
+				},
 				"bold": {
 					"type": 11,
 					"optional": true
@@ -17819,7 +18125,7 @@ export default {
 					"optional": true
 				},
 				"alignment": {
-					"type": 261,
+					"type": 264,
 					"optional": true
 				},
 				"color": {
@@ -17827,7 +18133,7 @@ export default {
 					"optional": true
 				},
 				"background": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"markerColor": {
@@ -17835,11 +18141,11 @@ export default {
 					"optional": true
 				},
 				"decoration": {
-					"type": 267,
+					"type": 270,
 					"optional": true
 				},
 				"decorationStyle": {
-					"type": 273,
+					"type": 276,
 					"optional": true
 				},
 				"decorationColor": {
@@ -17851,7 +18157,7 @@ export default {
 					"optional": true
 				},
 				"margin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"marginTop": {
@@ -17899,7 +18205,7 @@ export default {
 					"optional": true
 				},
 				"fillColor": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -17911,7 +18217,7 @@ export default {
 					"optional": true
 				},
 				"wordBreak": {
-					"type": 282,
+					"type": 285,
 					"optional": true
 				},
 				"columnGap": {
@@ -17975,7 +18281,7 @@ export default {
 					"optional": true
 				},
 				"listType": {
-					"type": 321,
+					"type": 324,
 					"optional": true
 				}
 			}
@@ -18000,19 +18306,19 @@ export default {
 					"optional": true
 				},
 				"absolutePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"relativePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"pageBreak": {
-					"type": 289,
+					"type": 292,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 296,
+					"type": 299,
 					"optional": true
 				},
 				"headlineLevel": {
@@ -18039,6 +18345,10 @@ export default {
 					"type": 14,
 					"optional": true
 				},
+				"lineHeightMode": {
+					"type": 261,
+					"optional": true
+				},
 				"bold": {
 					"type": 11,
 					"optional": true
@@ -18048,7 +18358,7 @@ export default {
 					"optional": true
 				},
 				"alignment": {
-					"type": 261,
+					"type": 264,
 					"optional": true
 				},
 				"color": {
@@ -18056,7 +18366,7 @@ export default {
 					"optional": true
 				},
 				"background": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"markerColor": {
@@ -18064,11 +18374,11 @@ export default {
 					"optional": true
 				},
 				"decoration": {
-					"type": 267,
+					"type": 270,
 					"optional": true
 				},
 				"decorationStyle": {
-					"type": 273,
+					"type": 276,
 					"optional": true
 				},
 				"decorationColor": {
@@ -18080,7 +18390,7 @@ export default {
 					"optional": true
 				},
 				"margin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"marginTop": {
@@ -18128,7 +18438,7 @@ export default {
 					"optional": true
 				},
 				"fillColor": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -18140,7 +18450,7 @@ export default {
 					"optional": true
 				},
 				"wordBreak": {
-					"type": 282,
+					"type": 285,
 					"optional": true
 				},
 				"columnGap": {
@@ -18204,7 +18514,7 @@ export default {
 					"optional": true
 				},
 				"listType": {
-					"type": 321,
+					"type": 324,
 					"optional": true
 				}
 			}
@@ -18213,7 +18523,7 @@ export default {
 			"kind": "object",
 			"properties": {
 				"toc": {
-					"type": 407,
+					"type": 410,
 					"optional": false
 				},
 				"overlayPattern": {
@@ -18229,19 +18539,19 @@ export default {
 					"optional": true
 				},
 				"absolutePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"relativePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"pageBreak": {
-					"type": 289,
+					"type": 292,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 296,
+					"type": 299,
 					"optional": true
 				},
 				"headlineLevel": {
@@ -18268,6 +18578,10 @@ export default {
 					"type": 14,
 					"optional": true
 				},
+				"lineHeightMode": {
+					"type": 261,
+					"optional": true
+				},
 				"bold": {
 					"type": 11,
 					"optional": true
@@ -18277,7 +18591,7 @@ export default {
 					"optional": true
 				},
 				"alignment": {
-					"type": 261,
+					"type": 264,
 					"optional": true
 				},
 				"color": {
@@ -18285,7 +18599,7 @@ export default {
 					"optional": true
 				},
 				"background": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"markerColor": {
@@ -18293,11 +18607,11 @@ export default {
 					"optional": true
 				},
 				"decoration": {
-					"type": 267,
+					"type": 270,
 					"optional": true
 				},
 				"decorationStyle": {
-					"type": 273,
+					"type": 276,
 					"optional": true
 				},
 				"decorationColor": {
@@ -18309,7 +18623,7 @@ export default {
 					"optional": true
 				},
 				"margin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"marginTop": {
@@ -18357,7 +18671,7 @@ export default {
 					"optional": true
 				},
 				"fillColor": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -18369,7 +18683,7 @@ export default {
 					"optional": true
 				},
 				"wordBreak": {
-					"type": 282,
+					"type": 285,
 					"optional": true
 				},
 				"columnGap": {
@@ -18433,7 +18747,7 @@ export default {
 					"optional": true
 				},
 				"listType": {
-					"type": 321,
+					"type": 324,
 					"optional": true
 				}
 			}
@@ -18442,11 +18756,11 @@ export default {
 			"kind": "object",
 			"properties": {
 				"text": {
-					"type": 417,
+					"type": 420,
 					"optional": false
 				},
 				"tocItem": {
-					"type": 420,
+					"type": 423,
 					"optional": false
 				},
 				"tocStyle": {
@@ -18458,7 +18772,7 @@ export default {
 					"optional": true
 				},
 				"tocMargin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"overlayPattern": {
@@ -18474,19 +18788,19 @@ export default {
 					"optional": true
 				},
 				"absolutePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"relativePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"pageBreak": {
-					"type": 289,
+					"type": 292,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 296,
+					"type": 299,
 					"optional": true
 				},
 				"headlineLevel": {
@@ -18513,6 +18827,10 @@ export default {
 					"type": 14,
 					"optional": true
 				},
+				"lineHeightMode": {
+					"type": 261,
+					"optional": true
+				},
 				"bold": {
 					"type": 11,
 					"optional": true
@@ -18522,7 +18840,7 @@ export default {
 					"optional": true
 				},
 				"alignment": {
-					"type": 261,
+					"type": 264,
 					"optional": true
 				},
 				"color": {
@@ -18530,7 +18848,7 @@ export default {
 					"optional": true
 				},
 				"background": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"markerColor": {
@@ -18538,11 +18856,11 @@ export default {
 					"optional": true
 				},
 				"decoration": {
-					"type": 267,
+					"type": 270,
 					"optional": true
 				},
 				"decorationStyle": {
-					"type": 273,
+					"type": 276,
 					"optional": true
 				},
 				"decorationColor": {
@@ -18554,7 +18872,7 @@ export default {
 					"optional": true
 				},
 				"margin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"marginTop": {
@@ -18602,7 +18920,7 @@ export default {
 					"optional": true
 				},
 				"fillColor": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -18614,7 +18932,7 @@ export default {
 					"optional": true
 				},
 				"wordBreak": {
-					"type": 282,
+					"type": 285,
 					"optional": true
 				},
 				"columnGap": {
@@ -18678,7 +18996,7 @@ export default {
 					"optional": true
 				},
 				"listType": {
-					"type": 321,
+					"type": 324,
 					"optional": true
 				}
 			}
@@ -18699,15 +19017,15 @@ export default {
 					"optional": true
 				},
 				"fit": {
-					"type": 424,
+					"type": 427,
 					"optional": true
 				},
 				"cover": {
-					"type": 425,
+					"type": 428,
 					"optional": true
 				},
 				"linkToFile": {
-					"type": 429,
+					"type": 432,
 					"optional": true
 				},
 				"link": {
@@ -18735,19 +19053,19 @@ export default {
 					"optional": true
 				},
 				"absolutePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"relativePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"pageBreak": {
-					"type": 289,
+					"type": 292,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 296,
+					"type": 299,
 					"optional": true
 				},
 				"headlineLevel": {
@@ -18774,6 +19092,10 @@ export default {
 					"type": 14,
 					"optional": true
 				},
+				"lineHeightMode": {
+					"type": 261,
+					"optional": true
+				},
 				"bold": {
 					"type": 11,
 					"optional": true
@@ -18783,7 +19105,7 @@ export default {
 					"optional": true
 				},
 				"alignment": {
-					"type": 261,
+					"type": 264,
 					"optional": true
 				},
 				"color": {
@@ -18791,7 +19113,7 @@ export default {
 					"optional": true
 				},
 				"background": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"markerColor": {
@@ -18799,11 +19121,11 @@ export default {
 					"optional": true
 				},
 				"decoration": {
-					"type": 267,
+					"type": 270,
 					"optional": true
 				},
 				"decorationStyle": {
-					"type": 273,
+					"type": 276,
 					"optional": true
 				},
 				"decorationColor": {
@@ -18815,7 +19137,7 @@ export default {
 					"optional": true
 				},
 				"margin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"marginTop": {
@@ -18863,7 +19185,7 @@ export default {
 					"optional": true
 				},
 				"fillColor": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -18875,7 +19197,7 @@ export default {
 					"optional": true
 				},
 				"wordBreak": {
-					"type": 282,
+					"type": 285,
 					"optional": true
 				},
 				"columnGap": {
@@ -18939,7 +19261,7 @@ export default {
 					"optional": true
 				},
 				"listType": {
-					"type": 321,
+					"type": 324,
 					"optional": true
 				}
 			}
@@ -18948,7 +19270,7 @@ export default {
 			"kind": "object",
 			"properties": {
 				"svg": {
-					"type": 436,
+					"type": 439,
 					"optional": false
 				},
 				"width": {
@@ -18960,7 +19282,7 @@ export default {
 					"optional": true
 				},
 				"fit": {
-					"type": 424,
+					"type": 427,
 					"optional": true
 				},
 				"overlayPattern": {
@@ -18976,19 +19298,19 @@ export default {
 					"optional": true
 				},
 				"absolutePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"relativePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"pageBreak": {
-					"type": 289,
+					"type": 292,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 296,
+					"type": 299,
 					"optional": true
 				},
 				"headlineLevel": {
@@ -19015,6 +19337,10 @@ export default {
 					"type": 14,
 					"optional": true
 				},
+				"lineHeightMode": {
+					"type": 261,
+					"optional": true
+				},
 				"bold": {
 					"type": 11,
 					"optional": true
@@ -19024,7 +19350,7 @@ export default {
 					"optional": true
 				},
 				"alignment": {
-					"type": 261,
+					"type": 264,
 					"optional": true
 				},
 				"color": {
@@ -19032,7 +19358,7 @@ export default {
 					"optional": true
 				},
 				"background": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"markerColor": {
@@ -19040,11 +19366,11 @@ export default {
 					"optional": true
 				},
 				"decoration": {
-					"type": 267,
+					"type": 270,
 					"optional": true
 				},
 				"decorationStyle": {
-					"type": 273,
+					"type": 276,
 					"optional": true
 				},
 				"decorationColor": {
@@ -19056,7 +19382,7 @@ export default {
 					"optional": true
 				},
 				"margin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"marginTop": {
@@ -19104,7 +19430,7 @@ export default {
 					"optional": true
 				},
 				"fillColor": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -19116,7 +19442,7 @@ export default {
 					"optional": true
 				},
 				"wordBreak": {
-					"type": 282,
+					"type": 285,
 					"optional": true
 				},
 				"columnGap": {
@@ -19192,7 +19518,7 @@ export default {
 					"optional": true
 				},
 				"listType": {
-					"type": 321,
+					"type": 324,
 					"optional": true
 				}
 			}
@@ -19221,11 +19547,11 @@ export default {
 					"optional": true
 				},
 				"eccLevel": {
-					"type": 439,
+					"type": 442,
 					"optional": true
 				},
 				"mode": {
-					"type": 444,
+					"type": 447,
 					"optional": true
 				},
 				"mask": {
@@ -19249,19 +19575,19 @@ export default {
 					"optional": true
 				},
 				"absolutePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"relativePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"pageBreak": {
-					"type": 289,
+					"type": 292,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 296,
+					"type": 299,
 					"optional": true
 				},
 				"headlineLevel": {
@@ -19288,6 +19614,10 @@ export default {
 					"type": 14,
 					"optional": true
 				},
+				"lineHeightMode": {
+					"type": 261,
+					"optional": true
+				},
 				"bold": {
 					"type": 11,
 					"optional": true
@@ -19297,7 +19627,7 @@ export default {
 					"optional": true
 				},
 				"alignment": {
-					"type": 261,
+					"type": 264,
 					"optional": true
 				},
 				"color": {
@@ -19309,11 +19639,11 @@ export default {
 					"optional": true
 				},
 				"decoration": {
-					"type": 267,
+					"type": 270,
 					"optional": true
 				},
 				"decorationStyle": {
-					"type": 273,
+					"type": 276,
 					"optional": true
 				},
 				"decorationColor": {
@@ -19325,7 +19655,7 @@ export default {
 					"optional": true
 				},
 				"margin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"marginTop": {
@@ -19373,7 +19703,7 @@ export default {
 					"optional": true
 				},
 				"fillColor": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -19385,7 +19715,7 @@ export default {
 					"optional": true
 				},
 				"wordBreak": {
-					"type": 282,
+					"type": 285,
 					"optional": true
 				},
 				"columnGap": {
@@ -19449,7 +19779,7 @@ export default {
 					"optional": true
 				},
 				"listType": {
-					"type": 321,
+					"type": 324,
 					"optional": true
 				}
 			}
@@ -19458,7 +19788,7 @@ export default {
 			"kind": "object",
 			"properties": {
 				"canvas": {
-					"type": 449,
+					"type": 452,
 					"optional": false
 				},
 				"overlayPattern": {
@@ -19474,19 +19804,19 @@ export default {
 					"optional": true
 				},
 				"absolutePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"relativePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"pageBreak": {
-					"type": 289,
+					"type": 292,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 296,
+					"type": 299,
 					"optional": true
 				},
 				"headlineLevel": {
@@ -19513,6 +19843,10 @@ export default {
 					"type": 14,
 					"optional": true
 				},
+				"lineHeightMode": {
+					"type": 261,
+					"optional": true
+				},
 				"bold": {
 					"type": 11,
 					"optional": true
@@ -19522,7 +19856,7 @@ export default {
 					"optional": true
 				},
 				"alignment": {
-					"type": 261,
+					"type": 264,
 					"optional": true
 				},
 				"color": {
@@ -19530,7 +19864,7 @@ export default {
 					"optional": true
 				},
 				"background": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"markerColor": {
@@ -19538,11 +19872,11 @@ export default {
 					"optional": true
 				},
 				"decoration": {
-					"type": 267,
+					"type": 270,
 					"optional": true
 				},
 				"decorationStyle": {
-					"type": 273,
+					"type": 276,
 					"optional": true
 				},
 				"decorationColor": {
@@ -19554,7 +19888,7 @@ export default {
 					"optional": true
 				},
 				"margin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"marginTop": {
@@ -19602,7 +19936,7 @@ export default {
 					"optional": true
 				},
 				"fillColor": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -19614,7 +19948,7 @@ export default {
 					"optional": true
 				},
 				"wordBreak": {
-					"type": 282,
+					"type": 285,
 					"optional": true
 				},
 				"columnGap": {
@@ -19678,7 +20012,7 @@ export default {
 					"optional": true
 				},
 				"listType": {
-					"type": 321,
+					"type": 324,
 					"optional": true
 				}
 			}
@@ -19691,31 +20025,31 @@ export default {
 					"optional": false
 				},
 				"pageSize": {
-					"type": 472,
+					"type": 477,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 525,
+					"type": 530,
 					"optional": true
 				},
 				"pageMargins": {
-					"type": 526,
+					"type": 531,
 					"optional": true
 				},
 				"header": {
-					"type": 527,
+					"type": 532,
 					"optional": true
 				},
 				"footer": {
-					"type": 527,
+					"type": 532,
 					"optional": true
 				},
 				"background": {
-					"type": 535,
+					"type": 540,
 					"optional": true
 				},
 				"watermark": {
-					"type": 537,
+					"type": 542,
 					"optional": true
 				},
 				"attachment": {
@@ -19775,7 +20109,7 @@ export default {
 					"optional": true
 				},
 				"listType": {
-					"type": 321,
+					"type": 324,
 					"optional": true
 				},
 				"markerColor": {
@@ -19788,11 +20122,11 @@ export default {
 			"kind": "object",
 			"properties": {
 				"attachment": {
-					"type": 529,
+					"type": 534,
 					"optional": false
 				},
 				"icon": {
-					"type": 530,
+					"type": 535,
 					"optional": true
 				},
 				"columns": {
@@ -19852,7 +20186,7 @@ export default {
 					"optional": true
 				},
 				"listType": {
-					"type": 321,
+					"type": 324,
 					"optional": true
 				},
 				"markerColor": {
@@ -19865,15 +20199,15 @@ export default {
 			"kind": "object",
 			"properties": {
 				"ol": {
-					"type": 332,
+					"type": 335,
 					"optional": false
 				},
 				"type": {
-					"type": 339,
+					"type": 342,
 					"optional": true
 				},
 				"separator": {
-					"type": 351,
+					"type": 354,
 					"optional": true
 				},
 				"reversed": {
@@ -19897,19 +20231,19 @@ export default {
 					"optional": true
 				},
 				"absolutePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"relativePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"pageBreak": {
-					"type": 289,
+					"type": 292,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 296,
+					"type": 299,
 					"optional": true
 				},
 				"headlineLevel": {
@@ -19936,6 +20270,10 @@ export default {
 					"type": 14,
 					"optional": true
 				},
+				"lineHeightMode": {
+					"type": 261,
+					"optional": true
+				},
 				"bold": {
 					"type": 11,
 					"optional": true
@@ -19945,7 +20283,7 @@ export default {
 					"optional": true
 				},
 				"alignment": {
-					"type": 261,
+					"type": 264,
 					"optional": true
 				},
 				"color": {
@@ -19953,7 +20291,7 @@ export default {
 					"optional": true
 				},
 				"background": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"markerColor": {
@@ -19961,11 +20299,11 @@ export default {
 					"optional": true
 				},
 				"decoration": {
-					"type": 267,
+					"type": 270,
 					"optional": true
 				},
 				"decorationStyle": {
-					"type": 273,
+					"type": 276,
 					"optional": true
 				},
 				"decorationColor": {
@@ -19977,7 +20315,7 @@ export default {
 					"optional": true
 				},
 				"margin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"marginTop": {
@@ -20025,7 +20363,7 @@ export default {
 					"optional": true
 				},
 				"fillColor": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -20037,7 +20375,7 @@ export default {
 					"optional": true
 				},
 				"wordBreak": {
-					"type": 282,
+					"type": 285,
 					"optional": true
 				},
 				"columnGap": {
@@ -20101,7 +20439,7 @@ export default {
 					"optional": true
 				},
 				"width": {
-					"type": 307,
+					"type": 310,
 					"optional": true
 				}
 			}
@@ -20110,15 +20448,15 @@ export default {
 			"kind": "object",
 			"properties": {
 				"tableAlignment": {
-					"type": 354,
+					"type": 357,
 					"optional": true
 				},
 				"table": {
-					"type": 355,
+					"type": 358,
 					"optional": false
 				},
 				"layout": {
-					"type": 381,
+					"type": 384,
 					"optional": true
 				},
 				"overlayPattern": {
@@ -20134,19 +20472,19 @@ export default {
 					"optional": true
 				},
 				"absolutePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"relativePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"pageBreak": {
-					"type": 289,
+					"type": 292,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 296,
+					"type": 299,
 					"optional": true
 				},
 				"headlineLevel": {
@@ -20173,6 +20511,10 @@ export default {
 					"type": 14,
 					"optional": true
 				},
+				"lineHeightMode": {
+					"type": 261,
+					"optional": true
+				},
 				"bold": {
 					"type": 11,
 					"optional": true
@@ -20182,7 +20524,7 @@ export default {
 					"optional": true
 				},
 				"alignment": {
-					"type": 261,
+					"type": 264,
 					"optional": true
 				},
 				"color": {
@@ -20190,7 +20532,7 @@ export default {
 					"optional": true
 				},
 				"background": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"markerColor": {
@@ -20198,11 +20540,11 @@ export default {
 					"optional": true
 				},
 				"decoration": {
-					"type": 267,
+					"type": 270,
 					"optional": true
 				},
 				"decorationStyle": {
-					"type": 273,
+					"type": 276,
 					"optional": true
 				},
 				"decorationColor": {
@@ -20214,7 +20556,7 @@ export default {
 					"optional": true
 				},
 				"margin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"marginTop": {
@@ -20262,7 +20604,7 @@ export default {
 					"optional": true
 				},
 				"fillColor": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -20274,7 +20616,7 @@ export default {
 					"optional": true
 				},
 				"wordBreak": {
-					"type": 282,
+					"type": 285,
 					"optional": true
 				},
 				"columnGap": {
@@ -20338,7 +20680,7 @@ export default {
 					"optional": true
 				},
 				"width": {
-					"type": 307,
+					"type": 310,
 					"optional": true
 				}
 			}
@@ -20347,7 +20689,7 @@ export default {
 			"kind": "object",
 			"properties": {
 				"text": {
-					"type": 400,
+					"type": 403,
 					"optional": false
 				},
 				"id": {
@@ -20367,19 +20709,19 @@ export default {
 					"optional": true
 				},
 				"absolutePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"relativePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"pageBreak": {
-					"type": 289,
+					"type": 292,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 296,
+					"type": 299,
 					"optional": true
 				},
 				"headlineLevel": {
@@ -20406,6 +20748,10 @@ export default {
 					"type": 14,
 					"optional": true
 				},
+				"lineHeightMode": {
+					"type": 261,
+					"optional": true
+				},
 				"bold": {
 					"type": 11,
 					"optional": true
@@ -20415,7 +20761,7 @@ export default {
 					"optional": true
 				},
 				"alignment": {
-					"type": 261,
+					"type": 264,
 					"optional": true
 				},
 				"color": {
@@ -20423,7 +20769,7 @@ export default {
 					"optional": true
 				},
 				"background": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"markerColor": {
@@ -20431,11 +20777,11 @@ export default {
 					"optional": true
 				},
 				"decoration": {
-					"type": 267,
+					"type": 270,
 					"optional": true
 				},
 				"decorationStyle": {
-					"type": 273,
+					"type": 276,
 					"optional": true
 				},
 				"decorationColor": {
@@ -20447,7 +20793,7 @@ export default {
 					"optional": true
 				},
 				"margin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"marginTop": {
@@ -20495,7 +20841,7 @@ export default {
 					"optional": true
 				},
 				"fillColor": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -20507,7 +20853,7 @@ export default {
 					"optional": true
 				},
 				"wordBreak": {
-					"type": 282,
+					"type": 285,
 					"optional": true
 				},
 				"columnGap": {
@@ -20571,7 +20917,7 @@ export default {
 					"optional": true
 				},
 				"width": {
-					"type": 307,
+					"type": 310,
 					"optional": true
 				}
 			}
@@ -20596,19 +20942,19 @@ export default {
 					"optional": true
 				},
 				"absolutePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"relativePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"pageBreak": {
-					"type": 289,
+					"type": 292,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 296,
+					"type": 299,
 					"optional": true
 				},
 				"headlineLevel": {
@@ -20635,6 +20981,10 @@ export default {
 					"type": 14,
 					"optional": true
 				},
+				"lineHeightMode": {
+					"type": 261,
+					"optional": true
+				},
 				"bold": {
 					"type": 11,
 					"optional": true
@@ -20644,7 +20994,7 @@ export default {
 					"optional": true
 				},
 				"alignment": {
-					"type": 261,
+					"type": 264,
 					"optional": true
 				},
 				"color": {
@@ -20652,7 +21002,7 @@ export default {
 					"optional": true
 				},
 				"background": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"markerColor": {
@@ -20660,11 +21010,11 @@ export default {
 					"optional": true
 				},
 				"decoration": {
-					"type": 267,
+					"type": 270,
 					"optional": true
 				},
 				"decorationStyle": {
-					"type": 273,
+					"type": 276,
 					"optional": true
 				},
 				"decorationColor": {
@@ -20676,7 +21026,7 @@ export default {
 					"optional": true
 				},
 				"margin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"marginTop": {
@@ -20724,7 +21074,7 @@ export default {
 					"optional": true
 				},
 				"fillColor": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -20736,7 +21086,7 @@ export default {
 					"optional": true
 				},
 				"wordBreak": {
-					"type": 282,
+					"type": 285,
 					"optional": true
 				},
 				"columnGap": {
@@ -20800,7 +21150,7 @@ export default {
 					"optional": true
 				},
 				"width": {
-					"type": 307,
+					"type": 310,
 					"optional": true
 				}
 			}
@@ -20825,19 +21175,19 @@ export default {
 					"optional": true
 				},
 				"absolutePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"relativePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"pageBreak": {
-					"type": 289,
+					"type": 292,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 296,
+					"type": 299,
 					"optional": true
 				},
 				"headlineLevel": {
@@ -20864,6 +21214,10 @@ export default {
 					"type": 14,
 					"optional": true
 				},
+				"lineHeightMode": {
+					"type": 261,
+					"optional": true
+				},
 				"bold": {
 					"type": 11,
 					"optional": true
@@ -20873,7 +21227,7 @@ export default {
 					"optional": true
 				},
 				"alignment": {
-					"type": 261,
+					"type": 264,
 					"optional": true
 				},
 				"color": {
@@ -20881,7 +21235,7 @@ export default {
 					"optional": true
 				},
 				"background": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"markerColor": {
@@ -20889,11 +21243,11 @@ export default {
 					"optional": true
 				},
 				"decoration": {
-					"type": 267,
+					"type": 270,
 					"optional": true
 				},
 				"decorationStyle": {
-					"type": 273,
+					"type": 276,
 					"optional": true
 				},
 				"decorationColor": {
@@ -20905,7 +21259,7 @@ export default {
 					"optional": true
 				},
 				"margin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"marginTop": {
@@ -20953,7 +21307,7 @@ export default {
 					"optional": true
 				},
 				"fillColor": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -20965,7 +21319,7 @@ export default {
 					"optional": true
 				},
 				"wordBreak": {
-					"type": 282,
+					"type": 285,
 					"optional": true
 				},
 				"columnGap": {
@@ -21029,7 +21383,7 @@ export default {
 					"optional": true
 				},
 				"width": {
-					"type": 307,
+					"type": 310,
 					"optional": true
 				}
 			}
@@ -21038,7 +21392,7 @@ export default {
 			"kind": "object",
 			"properties": {
 				"toc": {
-					"type": 407,
+					"type": 410,
 					"optional": false
 				},
 				"overlayPattern": {
@@ -21054,19 +21408,19 @@ export default {
 					"optional": true
 				},
 				"absolutePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"relativePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"pageBreak": {
-					"type": 289,
+					"type": 292,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 296,
+					"type": 299,
 					"optional": true
 				},
 				"headlineLevel": {
@@ -21093,6 +21447,10 @@ export default {
 					"type": 14,
 					"optional": true
 				},
+				"lineHeightMode": {
+					"type": 261,
+					"optional": true
+				},
 				"bold": {
 					"type": 11,
 					"optional": true
@@ -21102,7 +21460,7 @@ export default {
 					"optional": true
 				},
 				"alignment": {
-					"type": 261,
+					"type": 264,
 					"optional": true
 				},
 				"color": {
@@ -21110,7 +21468,7 @@ export default {
 					"optional": true
 				},
 				"background": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"markerColor": {
@@ -21118,11 +21476,11 @@ export default {
 					"optional": true
 				},
 				"decoration": {
-					"type": 267,
+					"type": 270,
 					"optional": true
 				},
 				"decorationStyle": {
-					"type": 273,
+					"type": 276,
 					"optional": true
 				},
 				"decorationColor": {
@@ -21134,7 +21492,7 @@ export default {
 					"optional": true
 				},
 				"margin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"marginTop": {
@@ -21182,7 +21540,7 @@ export default {
 					"optional": true
 				},
 				"fillColor": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -21194,7 +21552,7 @@ export default {
 					"optional": true
 				},
 				"wordBreak": {
-					"type": 282,
+					"type": 285,
 					"optional": true
 				},
 				"columnGap": {
@@ -21258,7 +21616,7 @@ export default {
 					"optional": true
 				},
 				"width": {
-					"type": 307,
+					"type": 310,
 					"optional": true
 				}
 			}
@@ -21267,11 +21625,11 @@ export default {
 			"kind": "object",
 			"properties": {
 				"text": {
-					"type": 417,
+					"type": 420,
 					"optional": false
 				},
 				"tocItem": {
-					"type": 420,
+					"type": 423,
 					"optional": false
 				},
 				"tocStyle": {
@@ -21283,7 +21641,7 @@ export default {
 					"optional": true
 				},
 				"tocMargin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"overlayPattern": {
@@ -21299,19 +21657,19 @@ export default {
 					"optional": true
 				},
 				"absolutePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"relativePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"pageBreak": {
-					"type": 289,
+					"type": 292,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 296,
+					"type": 299,
 					"optional": true
 				},
 				"headlineLevel": {
@@ -21338,6 +21696,10 @@ export default {
 					"type": 14,
 					"optional": true
 				},
+				"lineHeightMode": {
+					"type": 261,
+					"optional": true
+				},
 				"bold": {
 					"type": 11,
 					"optional": true
@@ -21347,7 +21709,7 @@ export default {
 					"optional": true
 				},
 				"alignment": {
-					"type": 261,
+					"type": 264,
 					"optional": true
 				},
 				"color": {
@@ -21355,7 +21717,7 @@ export default {
 					"optional": true
 				},
 				"background": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"markerColor": {
@@ -21363,11 +21725,11 @@ export default {
 					"optional": true
 				},
 				"decoration": {
-					"type": 267,
+					"type": 270,
 					"optional": true
 				},
 				"decorationStyle": {
-					"type": 273,
+					"type": 276,
 					"optional": true
 				},
 				"decorationColor": {
@@ -21379,7 +21741,7 @@ export default {
 					"optional": true
 				},
 				"margin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"marginTop": {
@@ -21427,7 +21789,7 @@ export default {
 					"optional": true
 				},
 				"fillColor": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -21439,7 +21801,7 @@ export default {
 					"optional": true
 				},
 				"wordBreak": {
-					"type": 282,
+					"type": 285,
 					"optional": true
 				},
 				"columnGap": {
@@ -21503,7 +21865,7 @@ export default {
 					"optional": true
 				},
 				"width": {
-					"type": 307,
+					"type": 310,
 					"optional": true
 				}
 			}
@@ -21524,15 +21886,15 @@ export default {
 					"optional": true
 				},
 				"fit": {
-					"type": 424,
+					"type": 427,
 					"optional": true
 				},
 				"cover": {
-					"type": 425,
+					"type": 428,
 					"optional": true
 				},
 				"linkToFile": {
-					"type": 429,
+					"type": 432,
 					"optional": true
 				},
 				"link": {
@@ -21560,19 +21922,19 @@ export default {
 					"optional": true
 				},
 				"absolutePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"relativePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"pageBreak": {
-					"type": 289,
+					"type": 292,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 296,
+					"type": 299,
 					"optional": true
 				},
 				"headlineLevel": {
@@ -21599,6 +21961,10 @@ export default {
 					"type": 14,
 					"optional": true
 				},
+				"lineHeightMode": {
+					"type": 261,
+					"optional": true
+				},
 				"bold": {
 					"type": 11,
 					"optional": true
@@ -21608,7 +21974,7 @@ export default {
 					"optional": true
 				},
 				"alignment": {
-					"type": 261,
+					"type": 264,
 					"optional": true
 				},
 				"color": {
@@ -21616,7 +21982,7 @@ export default {
 					"optional": true
 				},
 				"background": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"markerColor": {
@@ -21624,11 +21990,11 @@ export default {
 					"optional": true
 				},
 				"decoration": {
-					"type": 267,
+					"type": 270,
 					"optional": true
 				},
 				"decorationStyle": {
-					"type": 273,
+					"type": 276,
 					"optional": true
 				},
 				"decorationColor": {
@@ -21640,7 +22006,7 @@ export default {
 					"optional": true
 				},
 				"margin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"marginTop": {
@@ -21688,7 +22054,7 @@ export default {
 					"optional": true
 				},
 				"fillColor": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -21700,7 +22066,7 @@ export default {
 					"optional": true
 				},
 				"wordBreak": {
-					"type": 282,
+					"type": 285,
 					"optional": true
 				},
 				"columnGap": {
@@ -21769,7 +22135,7 @@ export default {
 			"kind": "object",
 			"properties": {
 				"svg": {
-					"type": 436,
+					"type": 439,
 					"optional": false
 				},
 				"width": {
@@ -21781,7 +22147,7 @@ export default {
 					"optional": true
 				},
 				"fit": {
-					"type": 424,
+					"type": 427,
 					"optional": true
 				},
 				"overlayPattern": {
@@ -21797,19 +22163,19 @@ export default {
 					"optional": true
 				},
 				"absolutePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"relativePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"pageBreak": {
-					"type": 289,
+					"type": 292,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 296,
+					"type": 299,
 					"optional": true
 				},
 				"headlineLevel": {
@@ -21836,6 +22202,10 @@ export default {
 					"type": 14,
 					"optional": true
 				},
+				"lineHeightMode": {
+					"type": 261,
+					"optional": true
+				},
 				"bold": {
 					"type": 11,
 					"optional": true
@@ -21845,7 +22215,7 @@ export default {
 					"optional": true
 				},
 				"alignment": {
-					"type": 261,
+					"type": 264,
 					"optional": true
 				},
 				"color": {
@@ -21853,7 +22223,7 @@ export default {
 					"optional": true
 				},
 				"background": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"markerColor": {
@@ -21861,11 +22231,11 @@ export default {
 					"optional": true
 				},
 				"decoration": {
-					"type": 267,
+					"type": 270,
 					"optional": true
 				},
 				"decorationStyle": {
-					"type": 273,
+					"type": 276,
 					"optional": true
 				},
 				"decorationColor": {
@@ -21877,7 +22247,7 @@ export default {
 					"optional": true
 				},
 				"margin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"marginTop": {
@@ -21925,7 +22295,7 @@ export default {
 					"optional": true
 				},
 				"fillColor": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -21937,7 +22307,7 @@ export default {
 					"optional": true
 				},
 				"wordBreak": {
-					"type": 282,
+					"type": 285,
 					"optional": true
 				},
 				"columnGap": {
@@ -22038,11 +22408,11 @@ export default {
 					"optional": true
 				},
 				"eccLevel": {
-					"type": 439,
+					"type": 442,
 					"optional": true
 				},
 				"mode": {
-					"type": 444,
+					"type": 447,
 					"optional": true
 				},
 				"mask": {
@@ -22066,19 +22436,19 @@ export default {
 					"optional": true
 				},
 				"absolutePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"relativePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"pageBreak": {
-					"type": 289,
+					"type": 292,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 296,
+					"type": 299,
 					"optional": true
 				},
 				"headlineLevel": {
@@ -22105,6 +22475,10 @@ export default {
 					"type": 14,
 					"optional": true
 				},
+				"lineHeightMode": {
+					"type": 261,
+					"optional": true
+				},
 				"bold": {
 					"type": 11,
 					"optional": true
@@ -22114,7 +22488,7 @@ export default {
 					"optional": true
 				},
 				"alignment": {
-					"type": 261,
+					"type": 264,
 					"optional": true
 				},
 				"color": {
@@ -22126,11 +22500,11 @@ export default {
 					"optional": true
 				},
 				"decoration": {
-					"type": 267,
+					"type": 270,
 					"optional": true
 				},
 				"decorationStyle": {
-					"type": 273,
+					"type": 276,
 					"optional": true
 				},
 				"decorationColor": {
@@ -22142,7 +22516,7 @@ export default {
 					"optional": true
 				},
 				"margin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"marginTop": {
@@ -22190,7 +22564,7 @@ export default {
 					"optional": true
 				},
 				"fillColor": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -22202,7 +22576,7 @@ export default {
 					"optional": true
 				},
 				"wordBreak": {
-					"type": 282,
+					"type": 285,
 					"optional": true
 				},
 				"columnGap": {
@@ -22266,7 +22640,7 @@ export default {
 					"optional": true
 				},
 				"width": {
-					"type": 307,
+					"type": 310,
 					"optional": true
 				}
 			}
@@ -22275,7 +22649,7 @@ export default {
 			"kind": "object",
 			"properties": {
 				"canvas": {
-					"type": 449,
+					"type": 452,
 					"optional": false
 				},
 				"overlayPattern": {
@@ -22291,19 +22665,19 @@ export default {
 					"optional": true
 				},
 				"absolutePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"relativePosition": {
-					"type": 287,
+					"type": 290,
 					"optional": true
 				},
 				"pageBreak": {
-					"type": 289,
+					"type": 292,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 296,
+					"type": 299,
 					"optional": true
 				},
 				"headlineLevel": {
@@ -22330,6 +22704,10 @@ export default {
 					"type": 14,
 					"optional": true
 				},
+				"lineHeightMode": {
+					"type": 261,
+					"optional": true
+				},
 				"bold": {
 					"type": 11,
 					"optional": true
@@ -22339,7 +22717,7 @@ export default {
 					"optional": true
 				},
 				"alignment": {
-					"type": 261,
+					"type": 264,
 					"optional": true
 				},
 				"color": {
@@ -22347,7 +22725,7 @@ export default {
 					"optional": true
 				},
 				"background": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"markerColor": {
@@ -22355,11 +22733,11 @@ export default {
 					"optional": true
 				},
 				"decoration": {
-					"type": 267,
+					"type": 270,
 					"optional": true
 				},
 				"decorationStyle": {
-					"type": 273,
+					"type": 276,
 					"optional": true
 				},
 				"decorationColor": {
@@ -22371,7 +22749,7 @@ export default {
 					"optional": true
 				},
 				"margin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"marginTop": {
@@ -22419,7 +22797,7 @@ export default {
 					"optional": true
 				},
 				"fillColor": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -22431,7 +22809,7 @@ export default {
 					"optional": true
 				},
 				"wordBreak": {
-					"type": 282,
+					"type": 285,
 					"optional": true
 				},
 				"columnGap": {
@@ -22495,7 +22873,7 @@ export default {
 					"optional": true
 				},
 				"width": {
-					"type": 307,
+					"type": 310,
 					"optional": true
 				}
 			}
@@ -22508,31 +22886,31 @@ export default {
 					"optional": false
 				},
 				"pageSize": {
-					"type": 472,
+					"type": 477,
 					"optional": true
 				},
 				"pageOrientation": {
-					"type": 525,
+					"type": 530,
 					"optional": true
 				},
 				"pageMargins": {
-					"type": 526,
+					"type": 531,
 					"optional": true
 				},
 				"header": {
-					"type": 527,
+					"type": 532,
 					"optional": true
 				},
 				"footer": {
-					"type": 527,
+					"type": 532,
 					"optional": true
 				},
 				"background": {
-					"type": 535,
+					"type": 540,
 					"optional": true
 				},
 				"watermark": {
-					"type": 537,
+					"type": 542,
 					"optional": true
 				},
 				"attachment": {
@@ -22592,7 +22970,7 @@ export default {
 					"optional": true
 				},
 				"width": {
-					"type": 307,
+					"type": 310,
 					"optional": true
 				}
 			}
@@ -22601,11 +22979,11 @@ export default {
 			"kind": "object",
 			"properties": {
 				"attachment": {
-					"type": 529,
+					"type": 534,
 					"optional": false
 				},
 				"icon": {
-					"type": 530,
+					"type": 535,
 					"optional": true
 				},
 				"columns": {
@@ -22665,7 +23043,7 @@ export default {
 					"optional": true
 				},
 				"width": {
-					"type": 307,
+					"type": 310,
 					"optional": true
 				}
 			}
@@ -22681,21 +23059,21 @@ export default {
 			"kind": "union",
 			"items": [
 				12,
-				594
+				599
 			]
 		},
 		{
 			"kind": "object",
 			"properties": {},
-			"index": 595
+			"index": 600
 		},
 		{
 			"kind": "union",
 			"items": [
 				3,
-				596,
-				597,
-				432
+				601,
+				602,
+				435
 			]
 		},
 		{
@@ -22710,7 +23088,7 @@ export default {
 			"kind": "union",
 			"items": [
 				12,
-				599
+				604
 			]
 		},
 		{
@@ -22741,15 +23119,15 @@ export default {
 					"optional": true
 				},
 				"creationDate": {
-					"type": 600,
+					"type": 605,
 					"optional": true
 				},
 				"modDate": {
-					"type": 600,
+					"type": 605,
 					"optional": true
 				},
 				"trapped": {
-					"type": 602,
+					"type": 607,
 					"optional": true
 				}
 			}
@@ -22758,7 +23136,7 @@ export default {
 			"kind": "union",
 			"items": [
 				12,
-				601
+				606
 			]
 		},
 		{
@@ -22769,9 +23147,9 @@ export default {
 			"kind": "union",
 			"items": [
 				12,
-				603,
-				604,
-				605
+				608,
+				609,
+				610
 			]
 		},
 		{
@@ -22790,7 +23168,7 @@ export default {
 			"kind": "union",
 			"items": [
 				12,
-				607
+				612
 			]
 		},
 		{
@@ -22800,11 +23178,6 @@ export default {
 			"kind": "union",
 			"items": [
 				12,
-				474,
-				475,
-				476,
-				477,
-				478,
 				479,
 				480,
 				481,
@@ -22848,26 +23221,31 @@ export default {
 				519,
 				520,
 				521,
-				522
+				522,
+				523,
+				524,
+				525,
+				526,
+				527
 			]
 		},
 		{
 			"kind": "union",
 			"items": [
 				12,
-				610
+				615
 			]
 		},
 		{
 			"kind": "object",
 			"properties": {},
-			"index": 611
+			"index": 616
 		},
 		{
 			"kind": "object",
 			"properties": {
 				"extends": {
-					"type": 612,
+					"type": 617,
 					"optional": true
 				},
 				"font": {
@@ -22886,6 +23264,10 @@ export default {
 					"type": 14,
 					"optional": true
 				},
+				"lineHeightMode": {
+					"type": 261,
+					"optional": true
+				},
 				"bold": {
 					"type": 11,
 					"optional": true
@@ -22895,7 +23277,7 @@ export default {
 					"optional": true
 				},
 				"alignment": {
-					"type": 261,
+					"type": 264,
 					"optional": true
 				},
 				"color": {
@@ -22903,7 +23285,7 @@ export default {
 					"optional": true
 				},
 				"background": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"markerColor": {
@@ -22911,11 +23293,11 @@ export default {
 					"optional": true
 				},
 				"decoration": {
-					"type": 267,
+					"type": 270,
 					"optional": true
 				},
 				"decorationStyle": {
-					"type": 273,
+					"type": 276,
 					"optional": true
 				},
 				"decorationColor": {
@@ -22927,7 +23309,7 @@ export default {
 					"optional": true
 				},
 				"margin": {
-					"type": 279,
+					"type": 282,
 					"optional": true
 				},
 				"marginTop": {
@@ -22975,7 +23357,7 @@ export default {
 					"optional": true
 				},
 				"fillColor": {
-					"type": 266,
+					"type": 269,
 					"optional": true
 				},
 				"fillOpacity": {
@@ -22987,7 +23369,7 @@ export default {
 					"optional": true
 				},
 				"wordBreak": {
-					"type": 282,
+					"type": 285,
 					"optional": true
 				},
 				"columnGap": {
@@ -23001,14 +23383,14 @@ export default {
 			"items": [
 				12,
 				3,
-				460
+				463
 			]
 		},
 		{
 			"kind": "union",
 			"items": [
 				12,
-				614
+				619
 			]
 		},
 		{
@@ -23039,7 +23421,7 @@ export default {
 					"optional": true
 				},
 				"printing": {
-					"type": 615,
+					"type": 620,
 					"optional": true
 				}
 			}
@@ -23048,8 +23430,8 @@ export default {
 			"kind": "union",
 			"items": [
 				12,
-				616,
-				617
+				621,
+				622
 			]
 		},
 		{
@@ -23064,12 +23446,12 @@ export default {
 			"kind": "union",
 			"items": [
 				12,
-				619,
-				620,
-				621,
-				622,
-				623,
-				624
+				624,
+				625,
+				626,
+				627,
+				628,
+				629
 			]
 		},
 		{
@@ -23100,16 +23482,16 @@ export default {
 			"kind": "union",
 			"items": [
 				12,
-				626,
-				627,
-				628,
-				629,
-				630,
 				631,
 				632,
 				633,
 				634,
-				635
+				635,
+				636,
+				637,
+				638,
+				639,
+				640
 			]
 		},
 		{
@@ -23157,26 +23539,26 @@ export default {
 			"items": [
 				12,
 				3,
-				538
+				543
 			]
 		},
 		{
 			"kind": "union",
 			"items": [
 				12,
-				638
+				643
 			]
 		},
 		{
 			"kind": "object",
 			"properties": {},
-			"index": 639
+			"index": 644
 		},
 		{
 			"kind": "object",
 			"properties": {
 				"boundingBox": {
-					"type": 281,
+					"type": 284,
 					"optional": false
 				},
 				"xStep": {
@@ -23197,13 +23579,13 @@ export default {
 			"kind": "union",
 			"items": [
 				12,
-				641
+				646
 			]
 		},
 		{
 			"kind": "object",
 			"properties": {},
-			"index": 430
+			"index": 433
 		}
 	]
 };

@@ -1,6 +1,6 @@
 {
   "name": "pdfmake",
-  "version": "0.3.13",
+  "version": "0.3.15",
   "description": "Client/server side PDF printing in pure JavaScript",
   "main": "js/index.js",
   "esnext": "src/index.js",
@@ -9,10 +9,12 @@
     "test": "tests"
   },
   "dependencies": {
-    "@types/pdfkit": "^0.17.6",
-    "linebreak": "^1.1.0",
-    "pdfkit": "^0.20.2",
-    "xmldoc": "^2.0.3"
+    "@noble/hashes": "^2.4.0",
+    "@pdfmake/svg-to-pdfkit": "~0.2.0",
+    "linebreak": "^2.0.0",
+    "pdfkit": "^0.21.0",
+    "xmldoc": "^2.0.3",
+    "@types/pdfkit": "^0.17.6"
   },
   "devDependencies": {
     "@babel/core": "^7.29.7",
@@ -33,20 +35,18 @@
     "rewire": "^9.0.1",
     "sinon": "^22.0.0",
     "source-map-loader": "^5.0.0",
-    "svg-to-pdfkit": "git+https://github.com/alafr/SVG-to-PDFKit.git#b091ebd4e7b7d2310eb1003511cd5de480f7e0e1",
     "terser-webpack-plugin": "^5.6.1",
     "typescript": "~5.9.3",
     "webpack": "^5.107.2",
     "webpack-cli": "^7.0.3"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=20.19.0"
   },
   "scripts": {
     "test": "run-s schema:check build mocha lint",
     "build": "run-s build:clean build:node build:browser build:standard-fonts build:fonts build:vfs build:types",
     "build:clean": "node scripts/build-tasks.cjs clean",
-    "build:3rdparty": "node scripts/build-tasks.cjs third-party",
     "build:node": "node scripts/build-tasks.cjs node",
     "build:browser": "webpack",
     "build:vfs": "node build-vfs.js \"./fonts/Roboto\"",

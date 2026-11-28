@@ -6,7 +6,7 @@ These instructions apply to the entire repository. Follow `.github/CONTRIBUTING.
 
 - Preserve support for both Node.js and browsers. Use the current branch's API and implementation.
 - Edit source code in `src/`. Do not manually edit generated files in `js/` or `build/`.
-- When changing `src/3rd-party/`, account for existing patches and `build:3rdparty`.
+- SVG rendering uses the maintained `@pdfmake/svg-to-pdfkit` dependency; do not restore the retired vendored copy or patch task.
 - Keep changes focused. Avoid unrelated refactoring, formatting, and dependency changes.
 - Follow `.editorconfig`, `eslint.config.mjs`, and the surrounding code style.
 - Write code identifiers, comments, and test descriptions in English.
@@ -46,7 +46,7 @@ constructor or callback output methods into 0.3 examples.
 
 ## Validation
 
-Library runtime remains Node >=20. Development tools require Node >=20.19 on 20.x or >=22.12 on newer lines (CI covers 20, 22, 24 and 26). Run `npm ci` from the committed lockfile.
+Library runtime requires Node >=20.19.0. Development tools require Node >=20.19 on 20.x or >=22.12 on newer lines (CI covers 20, 22, 24 and 26). Run `npm ci` from the committed lockfile.
 Run `npm test` after source changes: this builds both Node and browser artifacts,
 runs all Mocha tests and ESLint. A focused loop is `npm run build:node` followed by
 `npx mocha tests/unit/<name>.spec.js`. Never edit generated `js/` or `build/`.

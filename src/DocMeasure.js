@@ -6,6 +6,7 @@ import { isString, isNumber, isObject } from './helpers/variableType';
 import { stringifyNode, getNodeId, getNodeMargin } from './helpers/node';
 import { pack } from './helpers/tools';
 import qrEncoder from './qrEnc.js';
+import measurePath from './PathMeasure';
 
 class DocMeasure {
 	constructor(
@@ -20,7 +21,6 @@ class DocMeasure {
 		this.styleStack = new StyleContextStack(styleDictionary, defaultStyle);
 		this.svgMeasure = svgMeasure;
 		this.tableLayouts = tableLayouts;
-		this.autoImageIndex = 1;
 	}
 
 	/**
@@ -126,17 +126,7 @@ class DocMeasure {
 		node._alignment = this.styleStack.getProperty('alignment');
 	}
 
-	convertIfBase64Image(node) {
-		if (/^data:image\/(jpeg|jpg|png);base64,/.test(node.image)) { // base64 image
-			let label = `$$pdfmake$$${this.autoImageIndex++}`;
-			this.pdfDocument.images[label] = node.image;
-			node.image = label;
-		}
-	}
-
 	measureImage(node) {
-		this.convertIfBase64Image(node);
-
 		let image = this.pdfDocument.provideImage(node.image);
 
 		let imageSize = { width: image.width, height: image.height };
@@ -156,7 +146,7 @@ class DocMeasure {
 
 		this.measureImageWithDimensions(node, dimensions);
 
-		node.font = this.styleStack.getProperty('font');
+		node._font = this.styleStack.getProperty('font');
 
 		// SVG requires a defined width and height
 		if (!isNumber(node._width) && !isNumber(node._height)) {
@@ -198,7 +188,7 @@ class DocMeasure {
 			node.toc.title = this.measureNode(node.toc.title);
 		}
 
-		if (node.toc._items.length > 0) {
+		if (!node.toc._table && node.toc._items.length > 0) {
 			let body = [];
 			let textStyle = node.toc.textStyle || {};
 			let numberStyle = node.toc.numberStyle || textStyle;
@@ -234,7 +224,9 @@ class DocMeasure {
 				},
 				layout: 'noBorders'
 			};
+		}
 
+		if (node.toc._table) {
 			node.toc._table = this.measureNode(node.toc._table);
 		}
 
@@ -268,7 +260,7 @@ class DocMeasure {
 			return {
 				canvas: [{
 					x: radius,
-					y: (gapSize.height / gapSize.lineHeight) + gapSize.descender - gapSize.fontSize / 3,
+					y: (gapSize.height / gapSize.lineHeight) + gapSize.descender + (gapSize.baselineOffset || 0) - gapSize.fontSize / 3,
 					r1: radius,
 					r2: radius,
 					type: 'ellipse',
@@ -283,7 +275,7 @@ class DocMeasure {
 			return {
 				canvas: [{
 					x: 0,
-					y: (gapSize.height / gapSize.lineHeight) + gapSize.descender - (gapSize.fontSize / 3) - (size / 2),
+					y: (gapSize.height / gapSize.lineHeight) + gapSize.descender + (gapSize.baselineOffset || 0) - (gapSize.fontSize / 3) - (size / 2),
 					h: size,
 					w: size,
 					type: 'rect',
@@ -298,7 +290,7 @@ class DocMeasure {
 			return {
 				canvas: [{
 					x: radius,
-					y: (gapSize.height / gapSize.lineHeight) + gapSize.descender - gapSize.fontSize / 3,
+					y: (gapSize.height / gapSize.lineHeight) + gapSize.descender + (gapSize.baselineOffset || 0) - gapSize.fontSize / 3,
 					r1: radius,
 					r2: radius,
 					type: 'ellipse',
@@ -436,7 +428,11 @@ class DocMeasure {
 			let item = items[i] = this.measureNode(items[i]);
 
 			if (!item.ol && !item.ul) {
-				item.listMarker = this.buildUnorderedMarker(item, style, node._gapSize, item.listType || node.type);
+				let pushes = this.styleStack.autopush(item);
+				let item_gap_size = this.gapSizeForList();
+				this.styleStack.pop(pushes);
+
+				item.listMarker = this.buildUnorderedMarker(item, style, item_gap_size, item.listType || node.type);
 			}
 
 			node._minWidth = Math.max(node._minWidth, items[i]._minWidth + node._gapSize.width);
@@ -564,20 +560,32 @@ class DocMeasure {
 			}
 		}
 
-		extendWidthsForColSpans();
+		let widths = node.table.widths;
+		let preserveAutoWidths = colSpans.some(span => span.span === widths.length) &&
+			widths.some(ColumnCalculator.isStarColumn) && widths.some(ColumnCalculator.isAutoColumn);
+		let widthsBeforeSpans = preserveAutoWidths
+			? widths.map(({ _minWidth, _maxWidth }) => ({ _minWidth, _maxWidth }))
+			: null;
 
-		let measures = ColumnCalculator.measureMinMax(node.table.widths);
+		extendWidthsForColSpans();
+		let measures = ColumnCalculator.measureMinMax(widths);
 
 		node._minWidth = measures.min + node._offsets.total;
 		node._maxWidth = measures.max + node._offsets.total;
+
+		if (widthsBeforeSpans) {
+			// Keep the width requested from parent containers while adjusting the rendered column widths.
+			widths.forEach((width, index) => Object.assign(width, widthsBeforeSpans[index]));
+			extendWidthsForColSpans(true);
+		}
 
 		return node;
 
 		function measureCb(_this, data) {
 			return () => {
 				if (isObject(data)) {
-					data.fillColor = _this.styleStack.getProperty('fillColor');
-					data.fillOpacity = _this.styleStack.getProperty('fillOpacity');
+					data._fillColor = _this.styleStack.getProperty('fillColor');
+					data._fillOpacity = _this.styleStack.getProperty('fillOpacity');
 				}
 				return _this.measureNode(data);
 			};
@@ -613,30 +621,28 @@ class DocMeasure {
 			};
 		}
 
-		function extendWidthsForColSpans() {
-			let q;
-			let j;
-
-			for (let i = 0, l = colSpans.length; i < l; i++) {
-				let span = colSpans[i];
-
+		function extendWidthsForColSpans(ignoreFullSpanMaxWidth = false) {
+			for (let span of colSpans) {
 				let currentMinMax = getMinMax(span.col, span.span, node._offsets);
 				let minDifference = span.minWidth - currentMinMax.minWidth;
 				let maxDifference = span.maxWidth - currentMinMax.maxWidth;
+				let ignoreMaxWidth = ignoreFullSpanMaxWidth && span.span === widths.length;
 
 				if (minDifference > 0) {
-					q = minDifference / span.span;
-
-					for (j = 0; j < span.span; j++) {
-						node.table.widths[span.col + j]._minWidth += q;
+					let increase = minDifference / span.span;
+					for (let j = 0; j < span.span; j++) {
+						let width = widths[span.col + j];
+						width._minWidth += increase;
+						if (ignoreMaxWidth) {
+							width._maxWidth = Math.max(width._maxWidth, width._minWidth);
+						}
 					}
 				}
 
-				if (maxDifference > 0) {
-					q = maxDifference / span.span;
-
-					for (j = 0; j < span.span; j++) {
-						node.table.widths[span.col + j]._maxWidth += q;
+				if (!ignoreMaxWidth && maxDifference > 0) {
+					let increase = maxDifference / span.span;
+					for (let j = 0; j < span.span; j++) {
+						widths[span.col + j]._maxWidth += increase;
 					}
 				}
 			}
@@ -646,8 +652,9 @@ class DocMeasure {
 			let result = { minWidth: 0, maxWidth: 0 };
 
 			for (let i = 0; i < span; i++) {
-				result.minWidth += node.table.widths[col + i]._minWidth + (i ? offsets.offsets[col + i] : 0);
-				result.maxWidth += node.table.widths[col + i]._maxWidth + (i ? offsets.offsets[col + i] : 0);
+				let offset = i ? offsets.offsets[col + i] : 0;
+				result.minWidth += widths[col + i]._minWidth + offset;
+				result.maxWidth += widths[col + i]._maxWidth + offset;
 			}
 
 			return result;
@@ -670,8 +677,8 @@ class DocMeasure {
 					_span: true,
 					_minWidth: 0,
 					_maxWidth: 0,
-					fillColor: table.body[row][col].fillColor,
-					fillOpacity: table.body[row][col].fillOpacity
+					_fillColor: table.body[row][col]._fillColor,
+					_fillOpacity: table.body[row][col]._fillOpacity
 				};
 			}
 		}
@@ -701,11 +708,18 @@ class DocMeasure {
 	measureCanvas(node) {
 		let w = 0;
 		let h = 0;
+		let bounds;
 
 		for (let i = 0, l = node.canvas.length; i < l; i++) {
 			let vector = node.canvas[i];
 
 			switch (vector.type) {
+				case 'path':
+					bounds = measurePath(vector.d);
+					w = Math.max(w, bounds.width + (vector.x || 0));
+					h = Math.max(h, bounds.height + (vector.y || 0));
+					break;
+
 				case 'ellipse':
 					w = Math.max(w, vector.x + vector.r1);
 					h = Math.max(h, vector.y + vector.r2);
