@@ -49,7 +49,7 @@
 - Fixed pagination with `dontBreakRows` so rows connected by `rowSpan` stay together when they fit, and oversized groups retain their borders when split across pages
 - Fixed subsequent sections using the wrong page size after an oversized unbreakable block failed to fit
 - Fixed misplaced ordered list markers at page breaks
-- 
+
 ## 0.3.15 - 2026-11-20
 
 - Added the `unbreakableOverflow` option (`'allowBreak'` by default or `'error'`) and explicit errors for content that cannot fit below repeating headers
