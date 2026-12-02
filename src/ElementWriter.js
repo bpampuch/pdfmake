@@ -32,7 +32,8 @@ class ElementWriter extends EventEmitter {
 		let page = context.getCurrentPage();
 		let position = this.getCurrentPositionOnPage();
 
-		if (context.availableHeight < height || !page) {
+		// A list marker is drawn on the baseline of a line that already fits.
+		if (!page || (!line._isListMarker && context.availableHeight < height)) {
 			return false;
 		}
 
