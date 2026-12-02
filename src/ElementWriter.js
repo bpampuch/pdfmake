@@ -1,6 +1,6 @@
-import { isNumber } from './helpers/variableType';
-import { pack, offsetVector } from './helpers/tools';
-import DocumentContext from './DocumentContext';
+import { isNumber } from './helpers/variableType.js';
+import { pack, offsetVector } from './helpers/tools.js';
+import DocumentContext from './DocumentContext.js';
 import { EventEmitter } from 'events';
 
 /**

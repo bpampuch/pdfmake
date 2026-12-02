@@ -1,4 +1,4 @@
-import { isString } from './helpers/variableType';
+import { isString } from './helpers/variableType.js';
 import { EventEmitter } from 'events';
 
 /**

@@ -1,11 +1,11 @@
-import PDFDocument from './PDFDocument';
-import LayoutBuilder from './LayoutBuilder';
-import SVGMeasure from './SVGMeasure';
-import { normalizePageSize, normalizePageMargin } from './PageSize';
-import { tableLayouts } from './tableLayouts';
-import Renderer from './Renderer';
-import { isNumber, isValue } from './helpers/variableType';
-import { convertToDynamicContent } from './helpers/tools';
+import PDFDocument from './PDFDocument.js';
+import LayoutBuilder from './LayoutBuilder.js';
+import SVGMeasure from './SVGMeasure.js';
+import { normalizePageSize, normalizePageMargin } from './PageSize.js';
+import { tableLayouts } from './tableLayouts.js';
+import Renderer from './Renderer.js';
+import { isNumber, isValue } from './helpers/variableType.js';
+import { convertToDynamicContent } from './helpers/tools.js';
 
 class PdfPrinter {
 

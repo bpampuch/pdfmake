@@ -1,8 +1,8 @@
-import Printer from './Printer';
-import virtualfs, { VirtualFileSystem } from './virtual-fs';
-import { pack } from './helpers/tools';
-import { isObject } from './helpers/variableType';
-import URLResolver, { defaultUrlProtocols, fetchUrl } from './URLResolver';
+import Printer from './Printer.js';
+import virtualfs, { VirtualFileSystem } from './virtual-fs.js';
+import { pack } from './helpers/tools.js';
+import { isObject } from './helpers/variableType.js';
+import URLResolver, { defaultUrlProtocols, fetchUrl } from './URLResolver.js';
 
 class pdfmake {
 

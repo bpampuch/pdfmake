@@ -1,6 +1,6 @@
-import ElementWriter from './ElementWriter';
-import { normalizePageSize, normalizePageMargin } from './PageSize';
-import DocumentContext from './DocumentContext';
+import ElementWriter from './ElementWriter.js';
+import { normalizePageSize, normalizePageMargin } from './PageSize.js';
+import DocumentContext from './DocumentContext.js';
 
 /**
  * An extended ElementWriter which can handle:

@@ -1,4 +1,4 @@
-import { isNumber } from './helpers/variableType';
+import { isNumber } from './helpers/variableType.js';
 
 const groupDecorations = (line, pdfDocument) => {
 	let groups = [];

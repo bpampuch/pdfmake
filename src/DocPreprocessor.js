@@ -1,5 +1,5 @@
-import { isString, isNumber, isValue, isEmptyObject } from './helpers/variableType';
-import { stringifyNode } from './helpers/node';
+import { isString, isNumber, isValue, isEmptyObject } from './helpers/variableType.js';
+import { stringifyNode } from './helpers/node.js';
 
 const convertValueToString = value => {
 	if (isString(value)) {

@@ -1,5 +1,5 @@
-import ColumnCalculator from './columnCalculator';
-import { isNumber, isPositiveInteger } from './helpers/variableType';
+import ColumnCalculator from './columnCalculator.js';
+import { isNumber, isPositiveInteger } from './helpers/variableType.js';
 
 const PAGE_BREAK_VALUES = new Set(['before', 'beforeOdd', 'beforeEven', 'after', 'afterOdd', 'afterEven']);
 

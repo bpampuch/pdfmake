@@ -1,5 +1,5 @@
-import TextBreaker from './TextBreaker';
-import StyleContextStack from './StyleContextStack';
+import TextBreaker from './TextBreaker.js';
+import StyleContextStack from './StyleContextStack.js';
 
 const LEADING = /^(\s)+/g;
 const TRAILING = /(\s)+$/g;

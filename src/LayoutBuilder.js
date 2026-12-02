@@ -1,15 +1,15 @@
-import DocPreprocessor from './DocPreprocessor';
-import DocMeasure from './DocMeasure';
-import DocumentContext from './DocumentContext';
-import PageElementWriter from './PageElementWriter';
-import ColumnCalculator from './columnCalculator';
-import TableProcessor from './TableProcessor';
-import Line from './Line';
-import { isString, isValue, isNumber } from './helpers/variableType';
-import { stringifyNode, getNodeId } from './helpers/node';
-import { pack, offsetVector, convertToDynamicContent } from './helpers/tools';
-import TextInlines from './TextInlines';
-import StyleContextStack from './StyleContextStack';
+import DocPreprocessor from './DocPreprocessor.js';
+import DocMeasure from './DocMeasure.js';
+import DocumentContext from './DocumentContext.js';
+import PageElementWriter from './PageElementWriter.js';
+import ColumnCalculator from './columnCalculator.js';
+import TableProcessor from './TableProcessor.js';
+import Line from './Line.js';
+import { isString, isValue, isNumber } from './helpers/variableType.js';
+import { stringifyNode, getNodeId } from './helpers/node.js';
+import { pack, offsetVector, convertToDynamicContent } from './helpers/tools.js';
+import TextInlines from './TextInlines.js';
+import StyleContextStack from './StyleContextStack.js';
 
 function addAll(target, otherArray) {
 	otherArray.forEach(item => {
