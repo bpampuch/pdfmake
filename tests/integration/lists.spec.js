@@ -70,6 +70,21 @@ describe('Integration test: lists', function () {
 		assert.equal(item4.content.y, testHelper.MARGINS.top + testHelper.LINE_HEIGHT * 3);
 	});
 
+	it('keeps an ordered marker with its smaller text at the bottom of a page', function () {
+		var pages = testHelper.renderPages('A6', {
+			content: {
+				margin: [0, 326, 0, 0],
+				fontSize: 12,
+				ol: [{ text: 'Last item', fontSize: 11 }]
+			}
+		});
+
+		assert.equal(pages.length, 1);
+		var item = getBulletListLine(pages, { pageNumber: 0 });
+		assert.equal(item.bullet.inlines[0].text, '1. ');
+		assert.equal(item.bullet.y + item.bullet.getAscenderHeight(), item.content.y + item.content.getAscenderHeight());
+	});
+
 	it('renders a ordered list and adapts margin to longest list number', function () {
 		var dd = {
 			content: {
