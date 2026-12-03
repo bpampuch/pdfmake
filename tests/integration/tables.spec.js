@@ -57,6 +57,48 @@ describe('Integration test: tables', function () {
 		});
 	});
 
+	[false, true].forEach(function (dontBreakRows) {
+		it('tiles translucent cell fills across hidden borders, dontBreakRows=' + dontBreakRows, function () {
+			const cell = (text, colSpan = 1) => ({ text, colSpan, border: [false, false, false, false] });
+			const pages = testHelper.renderPages('A5', {
+				content: [{
+					table: {
+						widths: [40, 60, 80],
+						dontBreakRows,
+						body: [
+							[cell('A'), cell('B'), cell('C')],
+							[cell('A and B', 2), {}, cell('C')],
+							[cell('A'), cell('B and C', 2), {}],
+							['A', 'B', 'C']
+						]
+					},
+					layout: {
+						vLineWidth: (index) => 2 * (index + 1),
+						hLineWidth: () => 0,
+						fillColor: (row) => row < 3 ? '#880000' : null,
+						fillOpacity: () => 0.5
+					}
+				}]
+			});
+
+			const vectors = pages[0].items.filter(entry => entry.type === 'vector').map(entry => entry.item);
+			const fills = vectors.filter(item => item.type === 'rect').sort((a, b) => a.y - b.y || a.x - b.x);
+			const borders = vectors.filter(item => item.type === 'line').sort((a, b) => a.x1 - b.x1);
+			const leftEdge = borders[0].x1 - borders[0].lineWidth / 2;
+			const rightEdge = borders[3].x1 + borders[3].lineWidth / 2;
+
+			assert.equal(fills.length, 7);
+			for (const row of [fills.slice(0, 3), fills.slice(3, 5), fills.slice(5)]) {
+				let edge = leftEdge;
+				for (const fill of row) {
+					assert.equal(fill.x, edge, 'each fill must start where the preceding fill ends');
+					edge = fill.x + fill.w;
+				}
+				assert.equal(edge, rightEdge, 'the last fill must reach the outer table edge');
+			}
+		});
+	});
+
 	function getColumnText(lines, options) {
 		return lines[options.cell].item.inlines.map(inline => inline.text).join('');
 	}
