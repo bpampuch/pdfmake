@@ -49,6 +49,7 @@
 - Fixed pagination with `dontBreakRows` so rows connected by `rowSpan` stay together when they fit, and oversized groups retain their borders when split across pages
 - Fixed subsequent sections using the wrong page size after an oversized unbreakable block failed to fit
 - Fixed misplaced ordered list markers at page breaks
+- Fixed ordered list markers being cut off at the first space when the `separator` contains spaces
 
 ## 0.3.15 - 2026-11-20
 

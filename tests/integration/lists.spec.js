@@ -551,6 +551,34 @@ describe('Integration test: lists', function () {
 		assert.equal(item5.bullet.inlines.map(inline => inline.text).join(''), '(5) ');
 	});
 
+	it('renders a ordered list with separator containing spaces', function () {
+		var dd = {
+			content: [
+				{
+					separator: ['Step ', ' -'],
+					ol: [
+						'item 1',
+						'item 2'
+					]
+				}
+			]
+		};
+
+		var pages = testHelper.renderPages('A6', dd);
+
+		assert.equal(pages.length, 1);
+
+		var item1 = getBulletListLine(pages, { pageNumber: 0, itemNumber: 1 });
+		assert.equal(item1.content.inlines.map(inline => inline.text).join(''), 'item 1');
+		assert.equal(item1.bullet.inlines.map(inline => inline.text).join(''), 'Step 1 - ');
+		assert.equal(item1.bullet.x, testHelper.MARGINS.left);
+		assert.equal(item1.content.x, testHelper.MARGINS.left + testHelper.getWidthOfString('Step 1 - '));
+
+		var item2 = getBulletListLine(pages, { pageNumber: 0, itemNumber: 2 });
+		assert.equal(item2.content.inlines.map(inline => inline.text).join(''), 'item 2');
+		assert.equal(item2.bullet.inlines.map(inline => inline.text).join(''), 'Step 2 - ');
+	});
+
 	it('renders a ordered list with upper-roman style type', function () {
 		var dd = {
 			content: [
