@@ -410,7 +410,8 @@ class DocMeasure {
 		let markerColor = StyleContextStack.getStyleProperty(item, styleStack, 'markerColor', undefined) || styleStack.getProperty('color') || 'black';
 		let textArray = {
 			text: counterText,
-			color: markerColor
+			color: markerColor,
+			noWrap: true // the marker is laid out as a single inline
 		};
 
 		return { _inlines: this.textInlines.buildInlines(textArray, styleStack).items };
