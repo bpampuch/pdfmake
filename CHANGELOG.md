@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.16 - 2026-12-04
 
 - Added `pdfmake.setUrlResourceConcurrency(concurrency)` to limit concurrent URL resource downloads per document (default: `5`)
 - Added `pdfmake.registerUrlProtocol(protocol, handler)` to support custom URL protocols and replace existing protocol handlers; omitting the handler uses the default fetch downloader
