@@ -11,7 +11,7 @@
   "dependencies": {
     "@noble/hashes": "^2.4.0",
     "@pdfmake/svg-to-pdfkit": "~0.2.0",
-    "linebreak": "^2.0.0",
+    "linebreak": "^2.1.0",
     "pdfkit": "^0.21.0",
     "xmldoc": "^2.0.3"
   },
