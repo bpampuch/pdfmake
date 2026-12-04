@@ -1,11 +1,7 @@
-'use strict';
-
-var assert = require('assert');
-
-var Printer = require('../../js/Printer').default;
-var virtualfs = require('../../js/virtual-fs').default;
-var URLResolver = require('../../js/URLResolver').default;
-var defaultUrlProtocols = require('../../js/URLResolver').defaultUrlProtocols;
+import assert from 'node:assert';
+import Printer from '../../src/Printer.js';
+import virtualfs from '../../src/virtual-fs.js';
+import URLResolver, { defaultUrlProtocols } from '../../src/URLResolver.js';
 
 async function renderPdf(options) {
 	var printer = new Printer({ Roboto: { normal: 'fonts/Roboto/Roboto-Regular.ttf' } }, virtualfs, new URLResolver(virtualfs, undefined, 5, defaultUrlProtocols));

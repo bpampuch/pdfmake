@@ -1,9 +1,6 @@
-'use strict';
-
-var assert = require('assert');
-var sizes = require('../../js/standardPageSizes').default;
-
-var integrationTestHelper = require('./integrationTestHelper');
+import assert from 'node:assert';
+import sizes from '../../src/standardPageSizes.js';
+import integrationTestHelper from './integrationTestHelper.js';
 
 describe('Integration test: columns', function () {
 

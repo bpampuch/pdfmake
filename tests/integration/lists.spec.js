@@ -1,8 +1,5 @@
-'use strict';
-
-var assert = require('assert');
-
-var integrationTestHelper = require('./integrationTestHelper');
+import assert from 'node:assert';
+import integrationTestHelper from './integrationTestHelper.js';
 
 describe('Integration test: lists', function () {
 

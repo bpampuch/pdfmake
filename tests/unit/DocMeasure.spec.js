@@ -1,9 +1,6 @@
-'use strict';
-
-var assert = require('assert');
-
-var DocPreprocessor = require('../../js/DocPreprocessor').default;
-var DocMeasure = require('../../js/DocMeasure').default;
+import assert from 'node:assert';
+import DocPreprocessor from '../../src/DocPreprocessor.js';
+import DocMeasure from '../../src/DocMeasure.js';
 
 var sampleTestProvider = {
 	provideFont: function (familyName, bold, italics) {

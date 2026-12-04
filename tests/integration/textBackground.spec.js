@@ -1,10 +1,6 @@
-'use strict';
-
-var assert = require('assert');
-var sinon = require('sinon');
-
-var integrationTestHelper = require('./integrationTestHelper');
-var TextDecorator = require('../../js/TextDecorator').default;
+import assert from 'node:assert';
+import integrationTestHelper from './integrationTestHelper.js';
+import TextDecorator from '../../src/TextDecorator.js';
 
 describe('Integration test: text background', function () {
 
@@ -26,16 +22,16 @@ describe('Integration test: text background', function () {
 
 	function backgroundRects(line) {
 		var pdfDocument = testHelper.pdfDocument;
-		var rect = sinon.stub(pdfDocument, 'rect').returnsThis();
-		sinon.stub(pdfDocument, 'fill').returnsThis();
-		sinon.stub(pdfDocument, 'fillColor').returnsThis();
+		var rect = vi.spyOn(pdfDocument, 'rect').mockReturnThis();
+		vi.spyOn(pdfDocument, 'fill').mockReturnThis();
+		vi.spyOn(pdfDocument, 'fillColor').mockReturnThis();
 		try {
 			new TextDecorator(pdfDocument).drawBackground(line, line.x, line.y);
-			return rect.getCalls().map(function (call) {
-				return { x: call.args[0], width: call.args[2] };
+			return rect.mock.calls.map(function (args) {
+				return { x: args[0], width: args[2] };
 			});
 		} finally {
-			sinon.restore();
+			vi.restoreAllMocks();
 		}
 	}
 

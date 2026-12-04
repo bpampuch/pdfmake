@@ -1,8 +1,6 @@
-'use strict';
-
-var assert = require('assert');
-var IntegrationTestHelper = require('./integrationTestHelper');
-var PageElementWriter = require('../../js/PageElementWriter').default;
+import assert from 'node:assert';
+import IntegrationTestHelper from './integrationTestHelper.js';
+import PageElementWriter from '../../src/PageElementWriter.js';
 
 describe('Integration test: snaking text overflow', function () {
 	var contentError = /^Error: Content cannot fit on a page within the available space\.$/;

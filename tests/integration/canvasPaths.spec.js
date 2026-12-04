@@ -1,8 +1,6 @@
-'use strict';
-
-var assert = require('assert');
-var IntegrationTestHelper = require('./integrationTestHelper');
-var Renderer = require('../../js/Renderer').default;
+import assert from 'node:assert';
+import IntegrationTestHelper from './integrationTestHelper.js';
+import Renderer from '../../src/Renderer.js';
 
 describe('Integration test: canvas paths (#1290)', function () {
 	function canvas() {

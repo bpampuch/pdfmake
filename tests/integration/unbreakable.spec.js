@@ -1,8 +1,6 @@
-'use strict';
-
-var assert = require('assert');
-var IntegrationTestHelper = require('./integrationTestHelper');
-var LayoutBuilder = require('../../js/LayoutBuilder').default;
+import assert from 'node:assert';
+import IntegrationTestHelper from './integrationTestHelper.js';
+import LayoutBuilder from '../../src/LayoutBuilder.js';
 
 describe('Integration test: oversized unbreakable blocks', function () {
 	var testHelper = new IntegrationTestHelper();

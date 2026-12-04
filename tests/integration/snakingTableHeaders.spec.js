@@ -1,7 +1,5 @@
-'use strict';
-
-var assert = require('assert');
-var IntegrationTestHelper = require('./integrationTestHelper');
+import assert from 'node:assert';
+import IntegrationTestHelper from './integrationTestHelper.js';
 
 describe('Integration test: repeated table headers in snaking columns', function () {
 	var testHelper = new IntegrationTestHelper();

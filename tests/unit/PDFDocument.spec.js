@@ -1,9 +1,7 @@
-'use strict';
-
-var assert = require('assert');
-var sinon = require('sinon');
-
-var PDFDocument = require('../../js/PDFDocument').default;
+import assert from 'node:assert';
+import { readFileSync } from 'node:fs';
+import PDFDocument from '../../src/PDFDocument.js';
+import { VirtualFileSystem } from '../../src/virtual-fs.js';
 
 describe('PDFDocument', function () {
 	var pdfDocument;
@@ -22,8 +20,7 @@ describe('PDFDocument', function () {
 
 	describe('provideFont', function () {
 		it('should load an ArrayBuffer font with a document virtual file system', function () {
-			var VirtualFileSystem = require('../../js/virtual-fs').VirtualFileSystem;
-			var data = Uint8Array.from(require('fs').readFileSync('fonts/Roboto/Roboto-Regular.ttf')).buffer;
+			var data = Uint8Array.from(readFileSync('fonts/Roboto/Roboto-Regular.ttf')).buffer;
 			var vfs = new VirtualFileSystem(new VirtualFileSystem());
 			var doc = new PDFDocument({ Roboto: { normal: data } }, {}, {}, {}, {}, vfs, () => false);
 
@@ -33,19 +30,19 @@ describe('PDFDocument', function () {
 		it('should load URL font definitions from each document virtual file system without changing them', function () {
 			var source = { url: 'https://example.com/font.ttf', headers: { Authorization: 'Bearer token' } };
 			var fonts = { Remote: { normal: source, bold: source, italics: source, bolditalics: source } };
-			var data = require('fs').readFileSync('fonts/Roboto/Roboto-Regular.ttf');
+			var data = readFileSync('fonts/Roboto/Roboto-Regular.ttf');
 			var original = JSON.parse(JSON.stringify(fonts));
 
 			for (var i = 0; i < 2; i++) {
 				var vfs = {
-					existsSync: sinon.stub().withArgs(source.url).returns(true),
-					readFileSync: sinon.stub().withArgs(source.url).returns(data)
+					existsSync: vi.fn(filename => filename === source.url ? true : undefined),
+					readFileSync: vi.fn(filename => filename === source.url ? data : undefined)
 				};
 				var doc = new PDFDocument(fonts, {}, {}, {}, {}, vfs, () => false);
 				[[false, false], [true, false], [false, true], [true, true]].forEach(function (style) {
 					assert.equal(doc.provideFont('Remote', ...style).font.postscriptName, 'Roboto-Regular');
 				});
-				assert.equal(vfs.readFileSync.callCount, 4);
+				assert.equal(vfs.readFileSync.mock.calls.length, 4);
 				assert.deepStrictEqual(fonts, original);
 			}
 		});
@@ -60,15 +57,15 @@ describe('PDFDocument', function () {
 			for (var i = 0; i < 2; i++) {
 				var vfs = {
 					existsSync: filename => filename === url,
-					readFileSync: sinon.stub().withArgs(url).returns(data)
+					readFileSync: vi.fn(filename => filename === url ? data : undefined)
 				};
 				var doc = new PDFDocument(fonts, {}, {}, {}, {}, vfs, () => false);
 				var font = {};
-				var loadFont = sinon.stub(doc, 'font').returns({ _font: font });
+				var loadFont = vi.spyOn(doc, 'font').mockReturnValue({ _font: font });
 
 				assert.strictEqual(doc.provideFont('Remote', false, false), font);
 				assert.strictEqual(doc.provideFont('Remote', true, false), font);
-				assert.deepStrictEqual(loadFont.getCalls().map(call => call.args), [[data, 'CollectionFont'], [data, 'CollectionFont']]);
+				assert.deepStrictEqual(loadFont.mock.calls, [[data, 'CollectionFont'], [data, 'CollectionFont']]);
 				assert.deepStrictEqual(fonts, original);
 			}
 		});
@@ -118,7 +115,6 @@ describe('PDFDocument', function () {
 
 		['Buffer', 'Uint8Array', 'ArrayBuffer'].forEach(function (type) {
 			it('should load a named ' + type + ' image with a document virtual file system', function () {
-				var VirtualFileSystem = require('../../js/virtual-fs').VirtualFileSystem;
 				var data = Buffer.from(imageData.split(',')[1], 'base64');
 				if (type === 'Uint8Array') {
 					data = Uint8Array.from(data);
@@ -141,11 +137,11 @@ describe('PDFDocument', function () {
 		it('should reuse a cached image without opening or embedding it again', function () {
 			pdfDocument.images = { logo: imageData };
 			var first = pdfDocument.provideImage('logo');
-			var openImage = sinon.spy(pdfDocument, 'openImage');
-			var embed = sinon.spy(first, 'embed');
+			var openImage = vi.spyOn(pdfDocument, 'openImage');
+			var embed = vi.spyOn(first, 'embed');
 			assert.strictEqual(pdfDocument.provideImage('logo'), first);
-			sinon.assert.notCalled(openImage);
-			sinon.assert.notCalled(embed);
+			expect(openImage).not.toHaveBeenCalled();
+			expect(embed).not.toHaveBeenCalled();
 		});
 
 		it('should reuse identical image bytes across names and binary representations', function () {
@@ -159,17 +155,17 @@ describe('PDFDocument', function () {
 				arrayBuffer: Uint8Array.from(data).buffer
 			};
 			var first = pdfDocument.provideImage('logo');
-			var embed = sinon.spy(first, 'embed');
+			var embed = vi.spyOn(first, 'embed');
 			['copy', 'buffer', 'array', 'arrayBuffer'].forEach(function (name) {
 				assert.strictEqual(pdfDocument.provideImage(name), first);
 				assert.strictEqual(pdfDocument._imageRegistry[name], first);
 			});
-			sinon.assert.notCalled(embed);
+			expect(embed).not.toHaveBeenCalled();
 		});
 
 		it('should deduplicate JPEG data URLs and buffers without hashing local files', function () {
 			var path = 'examples/images/sampleImage.jpg';
-			var data = require('fs').readFileSync(path);
+			var data = readFileSync(path);
 			var localImage = pdfDocument.provideImage(path);
 			assert.equal(pdfDocument.imageCache.size, 0);
 			assert.strictEqual(pdfDocument.provideImage(path), localImage);
@@ -180,7 +176,6 @@ describe('PDFDocument', function () {
 		});
 
 		it('should reuse image bytes loaded from the virtual file system', function () {
-			var VirtualFileSystem = require('../../js/virtual-fs').VirtualFileSystem;
 			pdfDocument.virtualfs = new VirtualFileSystem();
 			pdfDocument.virtualfs.writeFileSync('logo.png', Buffer.from(imageData.split(',')[1], 'base64'));
 			pdfDocument.images = { logo: imageData, copy: 'logo.png' };
@@ -198,7 +193,7 @@ describe('PDFDocument', function () {
 
 		it('should check local access before reading an image already cached by content', function () {
 			var path = 'examples/images/sampleImage.jpg';
-			pdfDocument.provideImage(require('fs').readFileSync(path));
+			pdfDocument.provideImage(readFileSync(path));
 			pdfDocument.localAccessPolicy = () => false;
 			assert.throws(() => pdfDocument.provideImage(path), /Access to local file denied/);
 		});
@@ -233,14 +228,14 @@ describe('PDFDocument', function () {
 
 			for (var i = 0; i < 2; i++) {
 				var vfs = {
-					existsSync: sinon.stub().withArgs(source.url).returns(true),
-					readFileSync: sinon.stub().withArgs(source.url).returns(data)
+					existsSync: vi.fn(filename => filename === source.url ? true : undefined),
+					readFileSync: vi.fn(filename => filename === source.url ? data : undefined)
 				};
 				var doc = new PDFDocument({}, images, {}, {}, {}, vfs, () => false);
 				var image = doc.provideImage('logo');
 				assert.equal(image.width, 12);
 				assert.equal(image.height, 6);
-				sinon.assert.calledOnceWithExactly(vfs.readFileSync, source.url);
+				expect(vfs.readFileSync).toHaveBeenCalledExactlyOnceWith(source.url);
 				assert.deepStrictEqual(images, original);
 			}
 		});
@@ -255,29 +250,29 @@ describe('PDFDocument', function () {
 		it('should enforce the local access policy for image definitions with headers', function () {
 			pdfDocument.images = { logo: { url: 'private.png', headers: {} } };
 			pdfDocument.localAccessPolicy = () => false;
-			var openImage = sinon.spy(pdfDocument, 'openImage');
+			var openImage = vi.spyOn(pdfDocument, 'openImage');
 			assert.throws(() => pdfDocument.provideImage('logo'), /Access to local file denied.*private\.png/);
-			sinon.assert.notCalled(openImage);
+			expect(openImage).not.toHaveBeenCalled();
 		});
 
 		it('should resolve named local image paths before opening them', function () {
 			var path = 'examples/images/sampleImage.jpg';
 			pdfDocument.images = { logo: path };
-			var image = { embed: sinon.spy() };
-			var openImage = sinon.stub(pdfDocument, 'openImage').returns(image);
+			var image = { embed: vi.fn() };
+			var openImage = vi.spyOn(pdfDocument, 'openImage').mockReturnValue(image);
 			assert.strictEqual(pdfDocument.provideImage('logo'), image);
-			sinon.assert.calledOnce(openImage);
-			sinon.assert.calledOnceWithExactly(openImage, path);
+			expect(openImage).toHaveBeenCalledTimes(1);
+			expect(openImage).toHaveBeenCalledExactlyOnceWith(path);
 			assert.equal(pdfDocument.imageCache.size, 0);
-			sinon.assert.calledOnceWithExactly(image.embed, pdfDocument);
+			expect(image.embed).toHaveBeenCalledExactlyOnceWith(pdfDocument);
 		});
 
 		it('should reject local image paths denied by the access policy before opening them', function () {
 			pdfDocument.images = { logo: 'private.png' };
 			pdfDocument.localAccessPolicy = () => false;
-			var openImage = sinon.spy(pdfDocument, 'openImage');
+			var openImage = vi.spyOn(pdfDocument, 'openImage');
 			assert.throws(() => pdfDocument.provideImage('logo'), /Access to local file denied.*private\.png/);
-			sinon.assert.notCalled(openImage);
+			expect(openImage).not.toHaveBeenCalled();
 		});
 
 		it('should report invalid image data without caching it', function () {
@@ -287,7 +282,7 @@ describe('PDFDocument', function () {
 		});
 
 		it('should report an image loader returning no image', function () {
-			sinon.stub(pdfDocument, 'openImage').returns(null);
+			vi.spyOn(pdfDocument, 'openImage').mockReturnValue(null);
 			assert.throws(() => pdfDocument.provideImage(imageData), /Invalid image: Error: No image/);
 			assert.equal(pdfDocument._imageRegistry[imageData], undefined);
 		});
@@ -304,13 +299,13 @@ describe('PDFDocument', function () {
 
 			for (var i = 0; i < 2; i++) {
 				var vfs = {
-					existsSync: sinon.stub().withArgs(source.url).returns(true),
-					readFileSync: sinon.stub().withArgs(source.url).returns(content)
+					existsSync: vi.fn(filename => filename === source.url ? true : undefined),
+					readFileSync: vi.fn(filename => filename === source.url ? content : undefined)
 				};
 				var doc = new PDFDocument({}, {}, {}, attachments, {}, vfs, () => false);
 				assert.deepStrictEqual(doc.provideAttachment('report'), { ...attachment, src: content });
 				assert.deepStrictEqual(doc.provideAttachment(attachment), { ...attachment, src: content });
-				assert.equal(vfs.readFileSync.callCount, 2);
+				assert.equal(vfs.readFileSync.mock.calls.length, 2);
 				assert.deepStrictEqual(attachments, original);
 			}
 		});

@@ -1,4 +1,7 @@
-var assert = require('assert');
+import { createRequire } from 'node:module';
+import assert from 'node:assert';
+
+const require = createRequire(import.meta.url);
 var pdfmake = require('../../build/pdfmake.js');
 pdfmake.addVirtualFileSystem(require('../../build/vfs_fonts.js'));
 

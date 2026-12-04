@@ -1,7 +1,7 @@
-'use strict';
+import { readFileSync } from 'node:fs';
 
 var image = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAGAQMAAADNIO3CAAAAA1BMVEUAAN7GEcIJAAAAAWJLR0QAiAUdSAAAAAlwSFlzAAALEwAACxMBAJqcGAAAAAd0SU1FB98DBREbA3IZ3d8AAAALSURBVAjXY2BABwAAEgAB74lUpAAAAABJRU5ErkJggg==';
-var jpeg = 'data:image/jpeg;base64,' + require('fs').readFileSync(require('path').join(__dirname, '../../../examples/images/sampleImage.jpg')).toString('base64');
+var jpeg = 'data:image/jpeg;base64,' + readFileSync(new URL('../../../examples/images/sampleImage.jpg', import.meta.url)).toString('base64');
 
 var elementTypes = ['text', 'ul', 'ol', 'columns', 'table', 'spans', 'image', 'jpeg', 'cover', 'svg', 'canvas', 'pattern', 'qr', 'attachment', 'references', 'toc', 'positioned', 'absolute', 'mixed'];
 // Test elements individually in basic layouts; use mixed content in additional contexts.
@@ -150,4 +150,4 @@ function document(type, mode, reference) {
 	};
 }
 
-module.exports = { elementTypes: elementTypes, modes: modes, element: element, document: document };
+export default { elementTypes, modes, element, document };

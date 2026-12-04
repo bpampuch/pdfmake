@@ -1,10 +1,12 @@
-'use strict';
+import { createRequire } from 'node:module';
+import assert from 'node:assert';
+import pdfmake from '../../src/pdfmake.js';
+import IntegrationTestHelper from './integrationTestHelper.js';
+import PDFDocument from '../../src/PDFDocument.js';
+import Renderer from '../../src/Renderer.js';
 
-var assert = require('assert');
-var IntegrationTestHelper = require('./integrationTestHelper');
-var PDFDocument = require('../../js/PDFDocument').default;
-var Renderer = require('../../js/Renderer').default;
-var pdfmake = require('../../js/index');
+const require = createRequire(import.meta.url);
+const roboto = require('../../fonts/Roboto.js');
 
 describe('Integration test: vertical alignment across pages', function () {
 	function document(count, dontBreakRows, alignment, rowSpan) {
@@ -19,7 +21,7 @@ describe('Integration test: vertical alignment across pages', function () {
 	}
 
 	async function renderedTexts(definition, onVector) {
-		pdfmake.addFonts(require('../../fonts/Roboto'));
+		pdfmake.addFonts(roboto);
 		pdfmake.setLocalAccessPolicy(() => true);
 		pdfmake.setUrlAccessPolicy(() => false);
 		var originalText = PDFDocument.prototype.text;

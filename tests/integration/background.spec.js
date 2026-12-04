@@ -1,10 +1,6 @@
-'use strict';
-
-var assert = require('assert');
-var sinon = require('sinon');
-var LayoutBuilder = require('../../js/LayoutBuilder').default;
-
-var integrationTestHelper = require('./integrationTestHelper');
+import assert from 'node:assert';
+import LayoutBuilder from '../../src/LayoutBuilder.js';
+import integrationTestHelper from './integrationTestHelper.js';
 
 describe('Integration test: background', function () {
 
@@ -154,7 +150,7 @@ describe('Integration test: background', function () {
 				const seen = [];
 				const original = LayoutBuilder.prototype.tryLayoutDocument;
 				let passes = 0;
-				const stub = sinon.stub(LayoutBuilder.prototype, 'tryLayoutDocument').callsFake(function (...args) {
+				const stub = vi.spyOn(LayoutBuilder.prototype, 'tryLayoutDocument').mockImplementation(function (...args) {
 					assert.ok(++passes <= 6, 'Layout must terminate');
 					return original.apply(this, args);
 				});
@@ -173,7 +169,7 @@ describe('Integration test: background', function () {
 					assert.equal(passes, mode === 'observe' ? 1 : 2);
 					assert.deepStrictEqual(items(actual), items(expected));
 				} finally {
-					stub.restore();
+					stub.mockRestore();
 				}
 			});
 		});

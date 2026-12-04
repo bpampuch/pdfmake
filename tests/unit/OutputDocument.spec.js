@@ -1,8 +1,6 @@
-'use strict';
-
-const assert = require('assert');
-const { EventEmitter } = require('events');
-const OutputDocument = require('../../js/OutputDocument').default;
+import assert from 'node:assert';
+import { EventEmitter } from 'node:events';
+import OutputDocument from '../../src/OutputDocument.js';
 
 describe('OutputDocument', function () {
 	let stream;

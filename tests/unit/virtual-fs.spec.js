@@ -1,7 +1,5 @@
-'use strict';
-
-var assert = require('assert');
-var VirtualFileSystem = require('../../js/virtual-fs').VirtualFileSystem;
+import assert from 'node:assert';
+import { VirtualFileSystem } from '../../src/virtual-fs.js';
 
 describe('VirtualFileSystem', function () {
 	describe('existsSync', function () {

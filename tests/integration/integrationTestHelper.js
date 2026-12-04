@@ -1,11 +1,9 @@
-'use strict';
+import PDFDocument from '../../src/PDFDocument.js';
+import sizes from '../../src/standardPageSizes.js';
+import LayoutBuilder from '../../src/LayoutBuilder.js';
+import SVGMeasure from '../../src/SVGMeasure.js';
 
-var PDFDocument = require('../../js/PDFDocument').default;
-var sizes = require('../../js/standardPageSizes').default;
-var LayoutBuilder = require('../../js/LayoutBuilder').default;
-var SVGMeasure = require('../../js/SVGMeasure').default;
-
-class IntegrationTestHelper {
+export default class IntegrationTestHelper {
 	constructor() {
 		this.MARGINS = { top: 40, left: 40, right: 40, bottom: 40 };
 		this.LINE_HEIGHT = 14.0625;
@@ -54,5 +52,3 @@ class IntegrationTestHelper {
 		return this.pdfDocument.fontCache['Roboto'].normal.widthOfString(inlines, 12);
 	}
 }
-
-module.exports = IntegrationTestHelper;

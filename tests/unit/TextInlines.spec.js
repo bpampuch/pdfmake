@@ -1,7 +1,6 @@
-const assert = require('assert');
-
-const TextInlines = require('../../js/TextInlines').default;
-const StyleContextStack = require('../../js/StyleContextStack').default;
+import assert from 'node:assert';
+import TextInlines from '../../src/TextInlines.js';
+import StyleContextStack from '../../src/StyleContextStack.js';
 
 var sampleTestProvider = {
 	provideFont: function (familyName, bold, italics) {

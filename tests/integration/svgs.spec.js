@@ -1,9 +1,6 @@
-'use strict';
-
-var assert = require('assert');
-
-var integrationTestHelper = require('./integrationTestHelper');
-var SVGMeasure = require('../../js/SVGMeasure').default;
+import assert from 'node:assert';
+import integrationTestHelper from './integrationTestHelper.js';
+import SVGMeasure from '../../src/SVGMeasure.js';
 
 // NOTE: more tests for SVGMeasure in ../SVGMeasure.js
 

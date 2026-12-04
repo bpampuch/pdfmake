@@ -1,7 +1,6 @@
-const assert = require('assert');
-
-const TextBreaker = require('../../js/TextBreaker').default;
-const StyleContextStack = require('../../js/StyleContextStack').default;
+import assert from 'node:assert';
+import TextBreaker from '../../src/TextBreaker.js';
+import StyleContextStack from '../../src/StyleContextStack.js';
 
 describe('TextBreaker', function () {
 

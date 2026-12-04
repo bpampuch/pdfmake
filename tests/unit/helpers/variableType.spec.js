@@ -1,7 +1,6 @@
-const assert = require('assert');
-const util = require('util');
-
-const { isString, isNumber, isObject, isEmptyObject, isValue, isPositiveInteger } = require('../../../js/helpers/variableType');
+import assert from 'node:assert';
+import util from 'node:util';
+import { isString, isNumber, isObject, isEmptyObject, isValue, isPositiveInteger } from '../../../src/helpers/variableType.js';
 
 const variableCheckMap = [
 	{

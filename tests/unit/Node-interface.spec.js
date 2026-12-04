@@ -1,11 +1,8 @@
-'use strict';
-
-var assert = require('assert');
-var fs = require('fs/promises');
-var path = require('path');
-var os = require('os');
-
-var pdfmake = require('../../js/index');
+import assert from 'node:assert';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import os from 'node:os';
+import pdfmake from '../../src/pdfmake.js';
 
 pdfmake.addFonts({
 	Roboto: {

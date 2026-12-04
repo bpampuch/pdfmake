@@ -1,7 +1,10 @@
-'use strict';
+import { createRequire } from 'node:module';
+import assert from 'node:assert';
+import pdfmake from '../../src/pdfmake.js';
+import IntegrationTestHelper from './integrationTestHelper.js';
 
-var assert = require('assert');
-var IntegrationTestHelper = require('./integrationTestHelper');
+const require = createRequire(import.meta.url);
+const roboto = require('../../fonts/Roboto.js');
 
 describe('Integration test: repeating header overflow', function () {
 	var contentError = /^Error: Content cannot fit on a page within the available space\.$/;
@@ -79,8 +82,7 @@ describe('Integration test: repeating header overflow', function () {
 		});
 
 		it('rejects impossible content through the public API with a page reference, dontBreakRows=' + dontBreakRows, async function () {
-			var pdfmake = require('../../js/index');
-			pdfmake.addFonts(require('../../fonts/Roboto'));
+			pdfmake.addFonts(roboto);
 			pdfmake.setLocalAccessPolicy(() => true);
 			pdfmake.setUrlAccessPolicy(() => false);
 			var definition = document({ text: 'BIG', fontSize: 96, id: 'big' }, 20, dontBreakRows);

@@ -1,6 +1,5 @@
-const assert = require('assert');
-
-const DocPreprocessor = require('../../js/DocPreprocessor').default;
+import assert from 'node:assert';
+import DocPreprocessor from '../../src/DocPreprocessor.js';
 
 describe('DocPreprocessor', function () {
 

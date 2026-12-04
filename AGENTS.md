@@ -16,9 +16,8 @@ These instructions apply to the entire repository. Follow `.github/CONTRIBUTING.
 Run commands from the repository root with Node.js >= 20.
 
 - Add a behavioral regression test for bug fixes. For layout bugs, use the integration tests and `tests/integration/integrationTestHelper.js`.
-- After source changes, run `npm run build:node` before targeted tests; most tests load compiled code from `js/`.
-- Run a targeted test with, for example, `npx mocha tests/unit/TableProcessor.spec.js`.
-- Run `npm run build` before browser tests, which load files from `build/`.
+- Run unit and integration tests directly from `src/` with `npm run test:src`. For a targeted run, use `npm run test:src -- tests/unit/TableProcessor.spec.js`.
+- Run `npm run build` before running the browser bundle tests with `npm run test:all -- --project browser`.
 - Before handing over implementation changes, run `npm test` (full build, tests, and lint).
 - If examples change, also run `npm run build:examples`.
 - For changes that may affect PDF output, run `npm run build:examples` and compare the generated PDFs with output from before the change. Check for unintended changes in layout, pagination, and content; visually inspect affected examples.

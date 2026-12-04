@@ -1,5 +1,5 @@
-const assert = require('assert');
-const { pack, offsetVector, convertToDynamicContent } = require('../../../js/helpers/tools');
+import assert from 'node:assert';
+import { pack, offsetVector, convertToDynamicContent } from '../../../src/helpers/tools.js';
 
 describe('helpers/tools', function () {
 	describe('pack', function () {

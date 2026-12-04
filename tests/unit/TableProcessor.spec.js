@@ -1,8 +1,5 @@
-'use strict';
-
-var assert = require('assert');
-var sinon = require('sinon');
-var TableProcessor = require('../../js/TableProcessor').default;
+import assert from 'node:assert';
+import TableProcessor from '../../src/TableProcessor.js';
 
 describe('TableProcessor', function () {
 
@@ -253,7 +250,7 @@ describe('TableProcessor', function () {
 				repeatables: [],
 				removeListener: function () { },
 				addVector: function () { },
-				popFromRepeatables: sinon.spy(),
+				popFromRepeatables: vi.fn(),
 				pushToRepeatables: function (repeatable) {
 					assert.equal(repeatable, header);
 				},
@@ -273,10 +270,10 @@ describe('TableProcessor', function () {
 			nestedTableProcessor.beginTable(fakeWriter);
 			nestedTableProcessor.endRow(0, fakeWriter, pageBreaks);
 			nestedTableProcessor.endTable(fakeWriter);
-			assert.equal(fakeWriter.popFromRepeatables.callCount, 0);
+			assert.equal(fakeWriter.popFromRepeatables.mock.calls.length, 0);
 
 			tableProcessor.endTable(fakeWriter);
-			assert.equal(fakeWriter.popFromRepeatables.callCount, 1);
+			assert.equal(fakeWriter.popFromRepeatables.mock.calls.length, 1);
 		});
 	});
 

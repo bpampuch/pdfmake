@@ -1,15 +1,11 @@
-'use strict';
-
-var assert = require('assert');
-var rewire = require("rewire");
-
-var DocumentContext = rewire('../../js/DocumentContext');
+import assert from 'node:assert';
+import DocumentContext from '../../src/DocumentContext.js';
 
 describe('DocumentContext', function () {
 	var pc;
 
 	beforeEach(function () {
-		pc = new DocumentContext.default();
+		pc = new DocumentContext();
 		pc.addPage({ width: 400, height: 800, orientation: 'portrait' }, { left: 40, right: 40, top: 60, bottom: 60 });
 	});
 
@@ -377,17 +373,31 @@ describe('DocumentContext', function () {
 		});
 	});
 
-	describe('bottomMostContext', function () {
-		it('should return context with larger page if pages are different', function () {
-			var result = DocumentContext.__get__('bottomMostContext')({ page: 2, y: 10 }, { page: 3, y: 5 });
-			assert.equal(result.page, 3);
-			assert.equal(result.y, 5);
+	describe('column group end position', function () {
+		it('should prefer the later page even if its y is smaller', function () {
+			pc.beginColumnGroup();
+			pc.beginColumn(30);
+			pc.page = 2;
+			pc.y = 10;
+			pc.beginColumn(30);
+			pc.page = 3;
+			pc.y = 5;
+			pc.completeColumnGroup();
+
+			assert.equal(pc.page, 3);
+			assert.equal(pc.y, 5);
 		});
 
-		it('should return context with larger y if both contexts have the same page', function () {
-			var result = DocumentContext.__get__('bottomMostContext')({ page: 3, y: 100 }, { page: 3, y: 50 });
-			assert.equal(result.page, 3);
-			assert.equal(result.y, 100);
+		it('should prefer the larger y on the same page', function () {
+			pc.beginColumnGroup();
+			pc.beginColumn(30);
+			pc.y = 100;
+			pc.beginColumn(30);
+			pc.y = 50;
+			pc.completeColumnGroup();
+
+			assert.equal(pc.page, 0);
+			assert.equal(pc.y, 100);
 		});
 	});
 

@@ -1,8 +1,7 @@
-var assert = require('assert');
-var sinon = require('sinon');
-var TextDecorator = require('../../js/TextDecorator').default;
-var Line = require('../../js/Line').default;
-var ElementWriter = require('../../js/ElementWriter').default;
+import assert from 'node:assert';
+import TextDecorator from '../../src/TextDecorator.js';
+import Line from '../../src/Line.js';
+import ElementWriter from '../../src/ElementWriter.js';
 
 describe('TextDecorator', function () {
 	var pdfDocument, decorator;
@@ -10,7 +9,7 @@ describe('TextDecorator', function () {
 	beforeEach(function () {
 		pdfDocument = {};
 		['fillColor', 'rect', 'fill', 'save', 'restore', 'clip', 'lineWidth', 'moveTo', 'bezierCurveTo', 'stroke'].forEach(function (method) {
-			pdfDocument[method] = sinon.stub().returnsThis();
+			pdfDocument[method] = vi.fn().mockReturnThis();
 		});
 		pdfDocument.resolveColor = (color, fallback) => color || fallback;
 		pdfDocument.providePattern = () => null;
@@ -29,7 +28,7 @@ describe('TextDecorator', function () {
 	}
 
 	function assertRectangle(callIndex, expected) {
-		var args = pdfDocument.rect.getCall(callIndex).args;
+		var args = pdfDocument.rect.mock.calls[callIndex];
 		assert.equal(args.length, expected.length);
 		args.forEach((value, index) => assert(Math.abs(value - expected[index]) < 1e-10,
 			'Rectangle coordinate ' + index + ': expected ' + expected[index] + ', received ' + value));
@@ -50,21 +49,21 @@ describe('TextDecorator', function () {
 
 		decorator.drawDecorations(line, 10, 20);
 		assertRectangle(3, [10, 38.6, 500, 2]);
-		assert.equal(pdfDocument.rect.callCount, 4);
+		assert.equal(pdfDocument.rect.mock.calls.length, 4);
 	});
 
 	describe('drawBackground', function () {
 		it('should skip inlines without a background', function () {
 			decorator.drawBackground(createLine([{}, {}]), 10, 20);
-			sinon.assert.notCalled(pdfDocument.rect);
-			sinon.assert.notCalled(pdfDocument.fill);
+			expect(pdfDocument.rect).not.toHaveBeenCalled();
+			expect(pdfDocument.fill).not.toHaveBeenCalled();
 		});
 
 		it('should draw backgrounds at the inline position using the full line height', function () {
 			decorator.drawBackground(createLine([{}, { background: 'yellow', height: 12, width: 30 }]), 10, 20);
-			sinon.assert.calledOnceWithExactly(pdfDocument.fillColor, 'yellow');
+			expect(pdfDocument.fillColor).toHaveBeenCalledExactlyOnceWith('yellow');
 			assertRectangle(0, [50, 20, 30, 24]);
-			sinon.assert.calledOnce(pdfDocument.fill);
+			expect(pdfDocument.fill).toHaveBeenCalledTimes(1);
 		});
 
 		it('should include the justification space before an inline', function () {
@@ -82,7 +81,7 @@ describe('TextDecorator', function () {
 			var pattern = [{ name: 'stripes' }, 'red'];
 			pdfDocument.providePattern = () => pattern;
 			decorator.drawBackground(createLine([{ background: ['stripes', 'red'] }]), 10, 20);
-			sinon.assert.calledOnceWithExactly(pdfDocument.fillColor, pattern);
+			expect(pdfDocument.fillColor).toHaveBeenCalledExactlyOnceWith(pattern);
 		});
 	});
 
@@ -90,8 +89,8 @@ describe('TextDecorator', function () {
 		it('should skip empty lines and undecorated inlines', function () {
 			decorator.drawDecorations(createLine([]), 10, 20);
 			decorator.drawDecorations(createLine([{ decoration: null }]), 10, 20);
-			sinon.assert.notCalled(pdfDocument.save);
-			sinon.assert.notCalled(pdfDocument.rect);
+			expect(pdfDocument.save).not.toHaveBeenCalled();
+			expect(pdfDocument.rect).not.toHaveBeenCalled();
 		});
 
 		[
@@ -102,27 +101,29 @@ describe('TextDecorator', function () {
 			it('should position ' + testCase.decoration + ' relative to the text baseline', function () {
 				decorator.drawDecorations(createLine([{ decoration: testCase.decoration }]), 10, 20);
 				assertRectangle(0, [10, testCase.y, 40, 2]);
-				sinon.assert.calledOnceWithExactly(pdfDocument.fillColor, 'black');
-				sinon.assert.callOrder(pdfDocument.save, pdfDocument.rect, pdfDocument.fill, pdfDocument.restore);
+				expect(pdfDocument.fillColor).toHaveBeenCalledExactlyOnceWith('black');
+				expect(pdfDocument.save).toHaveBeenCalledBefore(pdfDocument.rect);
+				expect(pdfDocument.rect).toHaveBeenCalledBefore(pdfDocument.fill);
+				expect(pdfDocument.fill).toHaveBeenCalledBefore(pdfDocument.restore);
 			});
 		});
 
 		it('should join adjacent inlines with matching decorations', function () {
 			decorator.drawDecorations(createLine([{ width: 40 }, { width: 30, justifyShift: 5 }]), 10, 20);
-			sinon.assert.calledOnce(pdfDocument.rect);
+			expect(pdfDocument.rect).toHaveBeenCalledTimes(1);
 			assertRectangle(0, [10, 38.6, 75, 2]);
 		});
 
 		it('should keep decoration colors separate', function () {
 			decorator.drawDecorations(createLine([{ decorationColor: 'red' }, { color: 'blue' }]), 10, 20);
-			assert.deepEqual(pdfDocument.fillColor.args, [['red'], ['blue']]);
+			assert.deepEqual(pdfDocument.fillColor.mock.calls, [['red'], ['blue']]);
 			assertRectangle(0, [10, 38.6, 40, 2]);
 			assertRectangle(1, [50, 38.6, 40, 2]);
 		});
 
 		it('should not join decorations across undecorated text', function () {
 			decorator.drawDecorations(createLine([{}, { decoration: null, width: 20 }, {}]), 10, 20);
-			assert.equal(pdfDocument.rect.callCount, 2);
+			assert.equal(pdfDocument.rect.mock.calls.length, 2);
 			assertRectangle(0, [10, 38.6, 40, 2]);
 			assertRectangle(1, [70, 38.6, 40, 2]);
 		});
@@ -135,7 +136,7 @@ describe('TextDecorator', function () {
 
 		it('should support multiple decorations on the same inline', function () {
 			decorator.drawDecorations(createLine([{ decoration: ['underline', 'lineThrough'] }]), 10, 20);
-			assert.equal(pdfDocument.rect.callCount, 2);
+			assert.equal(pdfDocument.rect.mock.calls.length, 2);
 			assertRectangle(0, [10, 38.6, 40, 2]);
 			assertRectangle(1, [10, 31, 40, 2]);
 		});
@@ -154,23 +155,25 @@ describe('TextDecorator', function () {
 
 		it('should draw two parallel strokes for double decorations', function () {
 			decorator.drawDecorations(createLine([{ decorationStyle: 'double' }]), 10, 20);
-			assert.equal(pdfDocument.rect.callCount, 2);
+			assert.equal(pdfDocument.rect.mock.calls.length, 2);
 			assertRectangle(0, [10, 38.6, 40, 1]);
 			assertRectangle(1, [10, 41.6, 40, 1]);
 		});
 
 		it('should clip dashed decorations to the text width', function () {
 			decorator.drawDecorations(createLine([{ width: 13.6, decorationStyle: 'dashed' }]), 10, 20);
-			assert.equal(pdfDocument.rect.callCount, 3);
+			assert.equal(pdfDocument.rect.mock.calls.length, 3);
 			assertRectangle(0, [10, 39.6, 13.6, 2]);
 			assertRectangle(1, [10, 38.6, 3.96, 2]);
 			assertRectangle(2, [16.8, 38.6, 3.96, 2]);
-			sinon.assert.callOrder(pdfDocument.save, pdfDocument.clip, pdfDocument.fill, pdfDocument.restore);
+			expect(pdfDocument.save).toHaveBeenCalledBefore(pdfDocument.clip);
+			expect(pdfDocument.clip).toHaveBeenCalledBefore(pdfDocument.fill);
+			expect(pdfDocument.fill).toHaveBeenCalledBefore(pdfDocument.restore);
 		});
 
 		it('should space dots according to the decoration thickness', function () {
 			decorator.drawDecorations(createLine([{ width: 10, decorationStyle: 'dotted' }]), 10, 20);
-			assert.equal(pdfDocument.rect.callCount, 3);
+			assert.equal(pdfDocument.rect.mock.calls.length, 3);
 			assertRectangle(0, [10, 39.6, 10, 2]);
 			assertRectangle(1, [10, 38.6, 2, 2]);
 			assertRectangle(2, [16, 38.6, 2, 2]);
@@ -179,9 +182,13 @@ describe('TextDecorator', function () {
 		it('should clip wavy decorations to their width and wave height', function () {
 			decorator.drawDecorations(createLine([{ width: 7, decorationStyle: 'wavy' }]), 10, 20);
 			assertRectangle(0, [10, 38.6, 7, 2]);
-			assert(pdfDocument.bezierCurveTo.callCount > 0);
-			sinon.assert.calledOnceWithExactly(pdfDocument.stroke, 'black');
-			sinon.assert.callOrder(pdfDocument.save, pdfDocument.clip, pdfDocument.moveTo, pdfDocument.bezierCurveTo, pdfDocument.stroke, pdfDocument.restore);
+			assert(pdfDocument.bezierCurveTo.mock.calls.length > 0);
+			expect(pdfDocument.stroke).toHaveBeenCalledExactlyOnceWith('black');
+			expect(pdfDocument.save).toHaveBeenCalledBefore(pdfDocument.clip);
+			expect(pdfDocument.clip).toHaveBeenCalledBefore(pdfDocument.moveTo);
+			expect(pdfDocument.moveTo).toHaveBeenCalledBefore(pdfDocument.bezierCurveTo);
+			expect(pdfDocument.bezierCurveTo).toHaveBeenCalledBefore(pdfDocument.stroke);
+			expect(pdfDocument.stroke).toHaveBeenCalledBefore(pdfDocument.restore);
 		});
 
 		[{ position: 'sub', y: 45.6 }, { position: 'sup', y: 23.6 }].forEach(function (testCase) {
@@ -193,7 +200,7 @@ describe('TextDecorator', function () {
 
 		it('should reject unknown decoration names', function () {
 			assert.throws(() => decorator.drawDecorations(createLine([{ decoration: 'invalid' }]), 10, 20), /Unknown decoration : invalid/);
-			sinon.assert.notCalled(pdfDocument.save);
+			expect(pdfDocument.save).not.toHaveBeenCalled();
 		});
 	});
 });
