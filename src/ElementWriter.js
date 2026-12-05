@@ -1,7 +1,7 @@
 import { isNumber } from './helpers/variableType.js';
 import { pack, offsetVector } from './helpers/tools.js';
 import DocumentContext from './DocumentContext.js';
-import { EventEmitter } from 'events';
+import EventEmitter from './EventEmitter.js';
 
 /**
  * A line/vector writer, which adds elements to current page and sets

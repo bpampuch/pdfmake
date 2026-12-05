@@ -1,5 +1,5 @@
 import { isString } from './helpers/variableType.js';
-import { EventEmitter } from 'events';
+import EventEmitter from './EventEmitter.js';
 
 /**
  * A store for current x, y positions and available width/height.
