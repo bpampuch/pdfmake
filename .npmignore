@@ -3,6 +3,11 @@
 AGENTS.md
 dev-playground/
 docs/
+scripts/
+benchmarks/
+release-package/
+package-lock.json
+docs/
 examples/
 tests/
 package-lock.json
