@@ -325,6 +325,22 @@ describe('DocumentContext', function () {
 			assert.equal(pc.x, 150);
 			assert.equal(pc.y, 300);
 		});
+
+		it('should change the available height by the vertical offset, not the available width', function () {
+			pc.availableWidth = 300;
+			pc.availableHeight = 400;
+			pc.moveToRelative(50, -100);
+
+			assert.equal(pc.availableWidth, 300);
+			assert.equal(pc.availableHeight, 500);
+		});
+
+		it('should not change the available height for a node moved down', function () {
+			pc.availableHeight = 400;
+			pc.moveToRelative(0, 100);
+
+			assert.equal(pc.availableHeight, 400);
+		});
 	});
 
 	describe('addPage', function () {
