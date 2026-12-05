@@ -1,5 +1,5 @@
-const assert = require('assert');
-const pdfmake = require('../../js');
+import assert from 'node:assert';
+import pdfmake from '../../src/pdfmake.js';
 const validate = (doc, options) => pdfmake.validateDocument(doc, options);
 
 describe('Document validation', function () {

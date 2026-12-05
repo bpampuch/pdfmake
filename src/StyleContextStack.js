@@ -1,4 +1,4 @@
-import { isString, isValue } from './helpers/variableType';
+import { isString, isValue } from './helpers/variableType.js';
 
 /**
  * Used for style inheritance and style overrides

@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict');
 const { performance } = require('node:perf_hooks');
-const flatten = require('rewire')('../js/TextInlines').__get__('flattenTextArray');
+const flatten = require('../src/TextInlines.js').flattenTextArray;
 
 function previous(array) {
 	return array.reduce((prev, cur) => {

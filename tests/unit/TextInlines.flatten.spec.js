@@ -1,6 +1,5 @@
-const assert = require('assert');
-const rewire = require('rewire');
-const flatten = rewire('../../js/TextInlines').__get__('flattenTextArray');
+import assert from 'node:assert';
+import { flattenTextArray as flatten } from '../../src/TextInlines.js';
 
 describe('flattenTextArray', function () {
 	it('preserves leaf identity, order, empty arrays and existing nested-style behavior', function () {

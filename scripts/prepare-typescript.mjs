@@ -27,14 +27,14 @@ export async function collectTypeFiles() {
     for (const item of await fs.readdir(directory, { withFileTypes: true }).catch(() => [])) {
       const file = path.join(directory, item.name);
       if (item.isDirectory()) await collect(file, base, prefix);
-      else if (item.name.endsWith('.d.ts') || item.name === 'package.json') files[prefix + path.relative(base, file).replaceAll('\\', '/')] = await fs.readFile(file, 'utf8');
+      else if (/\.d\.[cm]?ts$/.test(item.name) || item.name === 'package.json') files[prefix + path.relative(base, file).replaceAll('\\', '/')] = await fs.readFile(file, 'utf8');
     }
   }
   for (const name of ['typescript/lib', '@types', 'undici-types']) await collect(path.join(modules, name));
   const native = await nativeLibrary();
-  for (const name of ['types', 'build']) {
+  for (const name of ['types', 'build', 'js']) {
     if (name === 'types') await collect(path.join(native, name), native, '/node_modules/pdfmake/');
-    else for (const file of ['pdfmake.d.ts', 'pdfmake.min.d.ts', 'vfs_fonts.d.ts']) files['/node_modules/pdfmake/build/' + file] = await fs.readFile(path.join(native, name, file), 'utf8');
+    else for (const file of (name === 'js' ? ['pdfmake.node.d.cts', 'pdfmake.node.d.mts'] : ['pdfmake.d.ts', 'pdfmake.min.d.ts', 'vfs_fonts.d.ts'])) files['/node_modules/pdfmake/' + name + '/' + file] = await fs.readFile(path.join(native, name, file), 'utf8');
   }
   for (const file of ['package.json', 'interfaces.d.ts']) files['/node_modules/pdfmake/' + file] = await fs.readFile(path.join(native, file), 'utf8');
   return files;

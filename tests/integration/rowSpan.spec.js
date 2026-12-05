@@ -1,8 +1,11 @@
-'use strict';
+import { createRequire } from 'node:module';
+import assert from 'node:assert';
+import pdfmakeInstance from '../../src/pdfmake.js';
+import IntegrationTestHelper from './integrationTestHelper.js';
+import TableProcessor from '../../src/TableProcessor.js';
 
-var assert = require('assert');
-var IntegrationTestHelper = require('./integrationTestHelper');
-var TableProcessor = require('../../js/TableProcessor').default;
+const require = createRequire(import.meta.url);
+const roboto = require('../../fonts/Roboto.js');
 
 describe('Integration test: row span borders across pages', function () {
 	[false, true].forEach(function (nested) {
@@ -132,8 +135,8 @@ describe('Integration test: row spans with explicit page breaks (#207-31)', func
 	});
 
 	it('creates a PDF after retrying a short wrapped row span with an explicit break', async function () {
-		var pdfmake = new (require('../../js/index').constructor)();
-		pdfmake.addFonts(require('../../fonts/Roboto'));
+		var pdfmake = new pdfmakeInstance.constructor();
+		pdfmake.addFonts(roboto);
 		pdfmake.setLocalAccessPolicy(() => true);
 		pdfmake.setUrlAccessPolicy(() => false);
 		var docDefinition = definition(true, 1, 'after', true);

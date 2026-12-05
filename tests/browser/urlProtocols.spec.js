@@ -1,5 +1,8 @@
-var assert = require('assert');
-var fs = require('fs');
+import { createRequire } from 'node:module';
+import assert from 'node:assert';
+import fs from 'node:fs';
+
+const require = createRequire(import.meta.url);
 var pdfmake = require('../../build/pdfmake.js');
 
 describe('Browser URL protocols', function () {

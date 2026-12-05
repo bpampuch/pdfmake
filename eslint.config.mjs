@@ -15,7 +15,6 @@ export default [
 			globals: {
 				...globals.browser,
 				...globals.node,
-				...globals.mocha,
 			},
 
 			ecmaVersion: 11,
@@ -44,6 +43,12 @@ export default [
 			"jsdoc/require-returns-description": 0,
 			"jsdoc/require-returns-type": 1,
 			"jsdoc/valid-types": 1,
+		},
+	},
+	{
+		files: ["tests/**/*.js"],
+		languageOptions: {
+			globals: globals.vitest,
 		},
 	}
 ];

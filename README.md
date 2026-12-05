@@ -14,8 +14,8 @@ or let a browser download the result. No browser process is needed on the server
 
 > **Development branch:** this checkout targets 0.3.x and includes unreleased
 > bundled TypeScript declarations and document preflight validation. The published
-> 0.3.15 package does not include those additions. Build and pack this checkout to
-> try them locally; do not assume installing 0.3.15 from npm installs this branch.
+> 0.3.16 package does not include those additions. Build and pack this checkout to
+> try them locally; do not assume installing 0.3.16 from npm installs this branch.
 
 ## Start with a PDF
 
@@ -95,7 +95,7 @@ Use `module: "NodeNext"`, `moduleResolution: "NodeNext"`, `strict: true` and
 `import pdfmake = require('pdfmake')`. For browser bundlers, use the explicit
 browser imports above with `module: "ESNext"` and `moduleResolution: "Bundler"`.
 `pdfmake/interfaces` and `pdfmake/interfaces.js` remain supported type paths.
-The runtime is CommonJS/UMD; bundled declarations do not turn it into native ESM.
+Node uses native ESM for imports and a CommonJS bridge for require; both share the same singleton. Browser bundles remain UMD. TypeScript resolves matching declarations through the package exports.
 
 ## Validate document input
 
@@ -139,7 +139,7 @@ Development tools require Node >=20.19 on 20.x or >=22.12 on newer lines.
 The optional standalone playground requires Node >=22.13.
 
 Development-only dependency overrides keep `glob` and `minimatch` on patched
-versions while Mocha and ESLint still request the affected major versions.
+versions while tooling still requests affected major versions.
 
 ```sh
 npm ci
@@ -150,7 +150,7 @@ npm run test:package
 ```
 
 `npm test` verifies the generated validation contract, builds both environments,
-runs the test suite and lints source. Consumer tests install the real npm tarball
+runs Vitest and lints source. Consumer tests install the real npm tarball
 without `@types/pdfmake`, compile strict Node/browser fixtures and render PDFs.
 CI runs these checks on Linux, macOS and Windows with Node 20, 22, 24 and 26.
 

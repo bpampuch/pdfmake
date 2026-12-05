@@ -1,14 +1,14 @@
-const assert = require('assert');
-const http = require('http');
-const { createServer } = require('../../dev-playground/server');
+import assert from 'node:assert';
+import http from 'node:http';
+import { createServer } from '../../dev-playground/server.js';
 
 describe('Static development playground server', function () {
 	let server;
-	before(function (done) {
+	beforeAll(async function () {
 		server = createServer();
-		server.listen(0, '127.0.0.1', done);
+		await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
 	});
-	after(function (done) { server.close(done); });
+	afterAll(async function () { await new Promise(resolve => server.close(resolve)); });
 	function request(path, method = 'GET') {
 		return new Promise((resolve, reject) => {
 			const req = http.request({ hostname: '127.0.0.1', port: server.address().port, path, method }, res => {

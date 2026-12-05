@@ -1,15 +1,15 @@
-'use strict';
+import assert from 'node:assert';
+import { readFileSync } from 'node:fs';
+import { sha256 } from '@noble/hashes/sha2.js';
+import IntegrationTestHelper from './integrationTestHelper.js';
+import Renderer from '../../src/Renderer.js';
+import { VirtualFileSystem } from '../../src/virtual-fs.js';
 
-var assert = require('assert');
-var sinon = require('sinon');
-var rewire = require('rewire');
-
-var integrationTestHelper = rewire('./integrationTestHelper');
-var Renderer = require('../../js/Renderer').default;
+vi.mock('@noble/hashes/sha2.js', { spy: true });
 
 describe('Integration Test: images', function () {
 
-	var testHelper = new integrationTestHelper();
+	var testHelper = new IntegrationTestHelper();
 
 	var INLINE_TEST_IMAGE = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAGAQMAAADNIO3CAAAAA1BMVEUAAN7GEcIJAAAAAWJLR0QAiAUdSAAAAAlwSFlzAAALEwAACxMBAJqcGAAAAAd0SU1FB98DBREbA3IZ3d8AAAALSURBVAjXY2BABwAAEgAB74lUpAAAAABJRU5ErkJggg==';
 
@@ -58,7 +58,7 @@ describe('Integration Test: images', function () {
 			['Buffer', 'Uint8Array', 'ArrayBuffer'].forEach(function (type) {
 				[false, true].forEach(function (cover) {
 					it('reuses ' + format + ' ' + type + ' images across sources and pages, cover=' + cover, async function () {
-						var data = format === 'png' ? Buffer.from(INLINE_TEST_IMAGE.split(',')[1], 'base64') : require('fs').readFileSync('examples/images/sampleImage.jpg');
+						var data = format === 'png' ? Buffer.from(INLINE_TEST_IMAGE.split(',')[1], 'base64') : readFileSync('examples/images/sampleImage.jpg');
 						var dataUrl = 'data:image/' + format + ';base64,' + data.toString('base64');
 						function source() {
 							if (type === 'Buffer') return Buffer.from(data);
@@ -73,7 +73,7 @@ describe('Integration Test: images', function () {
 							{ svg: '<svg width="20" height="10"><image href="' + dataUrl + '" width="20" height="10"/></svg>' }];
 						content[1].pageBreak = 'before';
 						content[0].link = 'https://example.com/';
-						var helper = new integrationTestHelper();
+						var helper = new IntegrationTestHelper();
 						var pages = helper.renderPages('A6', { images: { logo: source() }, content: content });
 						var pdf = await renderPdf(helper, pages);
 
@@ -102,7 +102,7 @@ describe('Integration Test: images', function () {
 							return node;
 						}
 					};
-					var helper = new integrationTestHelper();
+					var helper = new IntegrationTestHelper();
 					var pages = helper.renderPages('A6', docDefinition);
 					var texts = pages.flatMap(page => page.items.filter(item => item.type === 'line')
 						.map(item => item.item.inlines.map(inline => inline.text).join('')));
@@ -120,10 +120,7 @@ describe('Integration Test: images', function () {
 
 	describe('basics', function () {
 		it('hashes repeated inline base64 images only once across content, headers and footers', function () {
-			var PDFDocument = rewire('../../js/PDFDocument');
-			var hash = sinon.spy(require('@noble/hashes/sha2.js').sha256);
-			var restoreHash = PDFDocument.__set__('_sha', { sha256: hash });
-			var restoreDocument = integrationTestHelper.__set__('PDFDocument', PDFDocument.default);
+			vi.mocked(sha256).mockClear();
 			var dd = {
 				content: [
 					{ image: INLINE_TEST_IMAGE, width: 20 },
@@ -132,21 +129,16 @@ describe('Integration Test: images', function () {
 				header: () => ({ image: INLINE_TEST_IMAGE, width: 10 }),
 				footer: () => ({ image: INLINE_TEST_IMAGE, width: 10 })
 			};
-			try {
-				var pages = testHelper.renderPages('A6', dd);
-				assert.equal(pages.length, 2);
-				assert.deepStrictEqual(dd.images, {});
-				pages.forEach(function (page) {
-					var images = page.items.filter(item => item.type === 'image');
-					assert.equal(images.length, 3);
-					images.forEach(item => assert.equal(item.item.image, INLINE_TEST_IMAGE));
-				});
-				new Renderer(testHelper.pdfDocument).renderPages(pages);
-				sinon.assert.calledOnce(hash);
-			} finally {
-				restoreDocument();
-				restoreHash();
-			}
+			var pages = testHelper.renderPages('A6', dd);
+			assert.equal(pages.length, 2);
+			assert.deepStrictEqual(dd.images, {});
+			pages.forEach(function (page) {
+				var images = page.items.filter(item => item.type === 'image');
+				assert.equal(images.length, 3);
+				images.forEach(item => assert.equal(item.item.image, INLINE_TEST_IMAGE));
+			});
+			new Renderer(testHelper.pdfDocument).renderPages(pages);
+			expect(sha256).toHaveBeenCalledTimes(1);
 		});
 
 		['data:image/png;base64,aW52YWxpZA==', 'missing-svg-image.png'].forEach(function (src) {
@@ -164,7 +156,6 @@ describe('Integration Test: images', function () {
 				content: [{ svg: '<svg width="24" height="6"><image href="logo" width="12" height="6"/><image href="virtual.png" x="12" width="12" height="6"/></svg>' }]
 			});
 			var doc = testHelper.pdfDocument;
-			var VirtualFileSystem = require('../../js/virtual-fs').VirtualFileSystem;
 			doc.virtualfs = new VirtualFileSystem();
 			doc.virtualfs.writeFileSync('virtual.png', Buffer.from(INLINE_TEST_IMAGE.split(',')[1], 'base64'));
 			doc.localAccessPolicy = () => false;

@@ -1,6 +1,6 @@
-import ElementWriter from './ElementWriter';
-import { normalizePageSize, normalizePageMargin } from './PageSize';
-import DocumentContext from './DocumentContext';
+import ElementWriter from './ElementWriter.js';
+import { normalizePageSize, normalizePageMargin } from './PageSize.js';
+import DocumentContext from './DocumentContext.js';
 
 /**
  * An extended ElementWriter which can handle:
@@ -161,7 +161,13 @@ class PageElementWriter extends ElementWriter {
 					super.addFragment(fragment, true, true, true);
 				} else {
 					// Repeatable headers can leave less space than the temporary context.
-					overflowed = !this.addFragment(fragment) || overflowed;
+					const context = this.context();
+					const pageCount = context.pages.length;
+					const added = this.addFragment(fragment);
+					if (!added && context.pages.length > pageCount) {
+						context.getCurrentPage().createdByFailedUnbreakableBlock = true;
+					}
+					overflowed = !added || overflowed;
 				}
 			}
 

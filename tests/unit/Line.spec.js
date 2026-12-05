@@ -1,8 +1,5 @@
-'use strict';
-
-var assert = require('assert');
-
-var Line = require('../../js/Line').default;
+import assert from 'node:assert';
+import Line from '../../src/Line.js';
 
 describe('Line', function () {
 	describe('addInline', function () {

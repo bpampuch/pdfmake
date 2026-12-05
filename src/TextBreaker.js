@@ -1,6 +1,6 @@
 import { LineBreaker } from 'linebreak';
-import { isObject } from './helpers/variableType';
-import StyleContextStack from './StyleContextStack';
+import { isObject } from './helpers/variableType.js';
+import StyleContextStack from './StyleContextStack.js';
 
 /**
  * @param {string} text

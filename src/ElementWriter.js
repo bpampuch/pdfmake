@@ -1,7 +1,7 @@
-import { isNumber } from './helpers/variableType';
-import { pack, offsetVector } from './helpers/tools';
-import DocumentContext from './DocumentContext';
-import { EventEmitter } from 'events';
+import { isNumber } from './helpers/variableType.js';
+import { pack, offsetVector } from './helpers/tools.js';
+import DocumentContext from './DocumentContext.js';
+import EventEmitter from './EventEmitter.js';
 
 /**
  * A line/vector writer, which adds elements to current page and sets
@@ -32,7 +32,8 @@ class ElementWriter extends EventEmitter {
 		let page = context.getCurrentPage();
 		let position = this.getCurrentPositionOnPage();
 
-		if (context.availableHeight < height || !page) {
+		// A list marker is drawn on the baseline of a line that already fits.
+		if (!page || (!line._isListMarker && context.availableHeight < height)) {
 			return false;
 		}
 

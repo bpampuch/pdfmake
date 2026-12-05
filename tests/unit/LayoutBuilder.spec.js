@@ -1,14 +1,10 @@
-'use strict';
-
-var assert = require('assert');
-var sinon = require('sinon');
-
-var LayoutBuilder = require('../../js/LayoutBuilder').default;
-var StyleContextStack = require('../../js/StyleContextStack').default;
-var ColumnCalculator = require('../../js/columnCalculator').default;
-var PageElementWriter = require('../../js/PageElementWriter').default;
-var DocumentContext = require('../../js/DocumentContext').default;
-var DocMeasure = require('../../js/DocMeasure').default;
+import assert from 'node:assert';
+import LayoutBuilder from '../../src/LayoutBuilder.js';
+import StyleContextStack from '../../src/StyleContextStack.js';
+import ColumnCalculator from '../../src/columnCalculator.js';
+import PageElementWriter from '../../src/PageElementWriter.js';
+import DocumentContext from '../../src/DocumentContext.js';
+import DocMeasure from '../../src/DocMeasure.js';
 
 // var TextInlines = pdfMake.TextInlines;
 // var Block = pdfMake.Block;
@@ -1729,13 +1725,13 @@ describe('LayoutBuilder', function () {
 
 		['header', 'footer'].forEach(function (type) {
 			it('should render a dynamic ' + type + ' with page numbers and page count on every page', function () {
-				var callback = sinon.spy(function (currentPage, pageCount) {
+				var callback = vi.fn(function (currentPage, pageCount) {
 					return { text: type + ' ' + currentPage + '/' + pageCount, fontSize: 10 };
 				});
 				var pages = builder.layoutDocument([
 					{ text: 'first' }, { text: 'second', pageBreak: 'before' }
 				], sampleTestProvider, {}, {}, undefined, type === 'header' ? callback : undefined, type === 'footer' ? callback : undefined);
-				assert.equal(callback.callCount, 2);
+				assert.equal(callback.mock.calls.length, 2);
 				pages.forEach(function (page, index) {
 					var line = page.items.find(item => item.type === 'line' && item.item.inlines.map(inline => inline.text).join('') === type + ' ' + (index + 1) + '/2');
 					assert(line);
@@ -2045,20 +2041,20 @@ describe('LayoutBuilder', function () {
 
 		it('should provide the current page, page count and page size', function () {
 			docStructure = ['Text'];
-			header = sinon.spy();
-			footer = sinon.spy();
-			background = sinon.spy();
+			header = vi.fn();
+			footer = vi.fn();
+			background = vi.fn();
 
 			builder.layoutDocument(docStructure, pdfDocument, styleDictionary, defaultStyle, background, header, footer, watermark, pageBreakBeforeFunction);
 
 			var pageSize = { width: 400, height: 800, orientation: 'portrait' };
-			assert.equal(header.getCall(0).args[0], 1);
-			assert.equal(header.getCall(0).args[1], 1);
-			assert.deepEqual(header.getCall(0).args[2], pageSize);
+			assert.equal(header.mock.calls[0][0], 1);
+			assert.equal(header.mock.calls[0][1], 1);
+			assert.deepEqual(header.mock.calls[0][2], pageSize);
 
-			assert.equal(footer.getCall(0).args[0], 1);
-			assert.equal(footer.getCall(0).args[1], 1);
-			assert.deepEqual(footer.getCall(0).args[2], pageSize);
+			assert.equal(footer.mock.calls[0][0], 1);
+			assert.equal(footer.mock.calls[0][1], 1);
+			assert.deepEqual(footer.mock.calls[0][2], pageSize);
 		});
 	});
 
@@ -2075,7 +2071,7 @@ describe('LayoutBuilder', function () {
 			var repeatables = [{ items: [] }];
 			var error = new Error('Background failure');
 			builder.writer.repeatables = repeatables;
-			var stub = sinon.stub(builder.docPreprocessor, 'preprocessBlock').callsFake(() => {
+			var stub = vi.spyOn(builder.docPreprocessor, 'preprocessBlock').mockImplementation(() => {
 				assert.notStrictEqual(builder.writer.repeatables, repeatables);
 				assert.deepStrictEqual(builder.writer.repeatables, []);
 				throw error;
@@ -2086,19 +2082,19 @@ describe('LayoutBuilder', function () {
 				assert.strictEqual(builder.writer.repeatables, repeatables);
 				assert.equal(builder.backgroundLevel, 0);
 			} finally {
-				stub.restore();
+				stub.mockRestore();
 			}
 		});
 
 		it('should provide the current page and page size', function () {
 			docStructure = ['Text'];
-			background = sinon.spy();
+			background = vi.fn();
 
 			builder.layoutDocument(docStructure, pdfDocument, styleDictionary, defaultStyle, background, header, footer, watermark, pageBreakBeforeFunction);
 
 			var pageSize = { width: 400, height: 800, orientation: 'portrait' };
-			assert.equal(background.getCall(0).args[0], 1);
-			assert.deepEqual(background.getCall(0).args[1], pageSize);
+			assert.equal(background.mock.calls[0][0], 1);
+			assert.deepEqual(background.mock.calls[0][1], pageSize);
 		});
 	});
 
@@ -2131,7 +2127,7 @@ describe('LayoutBuilder', function () {
 						layout: emptyTableLayout,
 						table: { dontBreakRows: dontBreakRows, body: [[cell]] }
 					};
-					var callback = sinon.spy(function () { return false; });
+					var callback = vi.fn(function () { return false; });
 					var pages = builder.layoutDocument([
 						{ text: 'Filler', margin: [0, 680, 0, 0] },
 						{ text: 'Heading', id: 'heading' },
@@ -2139,9 +2135,9 @@ describe('LayoutBuilder', function () {
 					], sampleTestProvider, {}, undefined, undefined, undefined, undefined, undefined, callback);
 
 					assert.equal(pages.length, 2);
-					var headingCall = callback.getCalls().find(call => call.args[0].id === 'heading');
-					assert.deepEqual(headingCall.args[1].getFollowingNodesOnPage(), []);
-					assert.deepEqual(headingCall.args[1].getNodesOnNextPage().map(node => node.id), ['table', 'cell']);
+					var headingCall = callback.mock.calls.find(args => args[0].id === 'heading');
+					assert.deepEqual(headingCall[1].getFollowingNodesOnPage(), []);
+					assert.deepEqual(headingCall[1].getNodesOnNextPage().map(node => node.id), ['table', 'cell']);
 					assert.deepEqual(cell.nodeInfo.pageNumbers, [2]);
 					assert.deepEqual(table.nodeInfo.pageNumbers, [2]);
 					cell.positions.forEach((position, index) => {
@@ -2197,7 +2193,7 @@ describe('LayoutBuilder', function () {
 					assert(++repeatableCalls <= 5, 'Page layout keeps recreating the ' + type);
 					return { stack: [{ text: 'Page number', id: 'page-number' }] };
 				};
-				var pageBreakBefore = sinon.spy(function (node) {
+				var pageBreakBefore = vi.fn(function (node) {
 					return node.startPosition.top >= 730;
 				});
 				var pages = builder.layoutDocument(
@@ -2210,8 +2206,8 @@ describe('LayoutBuilder', function () {
 
 				assert.equal(pages.length, 1);
 				assert.equal(repeatableCalls, 1);
-				assert.deepEqual(pageBreakBefore.getCalls().map(call => call.args[0].id), [undefined, 'content']);
-				assert.deepEqual(pageBreakBefore.getCall(1).args[1].getFollowingNodesOnPage(), []);
+				assert.deepEqual(pageBreakBefore.mock.calls.map(args => args[0].id), [undefined, 'content']);
+				assert.deepEqual(pageBreakBefore.mock.calls[1][1].getFollowingNodesOnPage(), []);
 				var lines = pages[0].items.filter(item => item.type === 'line');
 				assert.equal(lines.length, 2);
 				assert.equal(lines[1].item.inlines.map(inline => inline.text).join(''), 'Page number');
@@ -2231,7 +2227,7 @@ describe('LayoutBuilder', function () {
 				};
 				var pageHeader = { text: 'Header', id: 'page-header' };
 				var pageFooter = { text: 'Footer', id: 'page-footer' };
-				var callback = sinon.spy(function (node, container) {
+				var callback = vi.fn(function (node, container) {
 					var surrounding = container.getFollowingNodesOnPage().concat(container.getPreviousNodesOnPage(), container.getNodesOnNextPage());
 					assert(surrounding.every(item => item.id !== 'page-header' && item.id !== 'page-footer'));
 					if (node.id === 'first') {
@@ -2245,7 +2241,7 @@ describe('LayoutBuilder', function () {
 					() => JSON.parse(JSON.stringify(pageHeader)), () => JSON.parse(JSON.stringify(pageFooter)), undefined, callback);
 
 				assert.equal(pages.length, 3);
-				assert.deepEqual(callback.getCalls().map(call => call.args[0].id), ['body', 'first']);
+				assert.deepEqual(callback.mock.calls.map(args => args[0].id), ['body', 'first']);
 				pages.forEach(page => {
 					var lines = page.items.filter(item => item.type === 'line');
 					assert.deepEqual(lines.slice(-2).map(line => line.item.inlines[0].text), ['Header', 'Footer']);
@@ -2294,14 +2290,14 @@ describe('LayoutBuilder', function () {
 				],
 				id: 'stack'
 			};
-			pageBreakBeforeFunction = sinon.spy();
+			pageBreakBeforeFunction = vi.fn();
 
 
 			builder.layoutDocument(docStructure, pdfDocument, styleDictionary, defaultStyle, background, header, footer, watermark, pageBreakBeforeFunction);
 
-			assert(pageBreakBeforeFunction.calledTwice);
-			assert.equal(pageBreakBeforeFunction.getCall(0).args[0].id, 'stack');
-			assert.deepEqual({ id: pageBreakBeforeFunction.getCall(1).args[0].id, text: pageBreakBeforeFunction.getCall(1).args[0].text }, { id: 'text1', text: 'Text 1' });
+			expect(pageBreakBeforeFunction).toHaveBeenCalledTimes(2);
+			assert.equal(pageBreakBeforeFunction.mock.calls[0][0].id, 'stack');
+			assert.deepEqual({ id: pageBreakBeforeFunction.mock.calls[1][0].id, text: pageBreakBeforeFunction.mock.calls[1][0].text }, { id: 'text1', text: 'Text 1' });
 		});
 
 		it('should provide the list of following nodes on the same page', function () {
@@ -2312,12 +2308,12 @@ describe('LayoutBuilder', function () {
 				{ text: 'Text 4 (Page 2)', id: 'text4', pageBreak: 'before' }
 			];
 
-			pageBreakBeforeFunction = sinon.spy();
+			pageBreakBeforeFunction = vi.fn();
 
 
 			builder.layoutDocument(docStructure, pdfDocument, styleDictionary, defaultStyle, background, header, footer, watermark, pageBreakBeforeFunction);
 
-			assert.deepEqual(pageBreakBeforeFunction.getCall(1).args[1].getFollowingNodesOnPage().map(item => item.id), ['text2', 'text3']);
+			assert.deepEqual(pageBreakBeforeFunction.mock.calls[1][1].getFollowingNodesOnPage().map(item => item.id), ['text2', 'text3']);
 		});
 
 		it('should provide the list of nodes on the next page', function () {
@@ -2331,12 +2327,12 @@ describe('LayoutBuilder', function () {
 				id: 'stack'
 			};
 
-			pageBreakBeforeFunction = sinon.spy();
+			pageBreakBeforeFunction = vi.fn();
 
 
 			builder.layoutDocument(docStructure, pdfDocument, styleDictionary, defaultStyle, background, header, footer, watermark, pageBreakBeforeFunction);
 
-			assert.deepEqual(pageBreakBeforeFunction.getCall(0).args[1].getNodesOnNextPage().map(item => item.id), ['text2', 'text3', 'text4']);
+			assert.deepEqual(pageBreakBeforeFunction.mock.calls[0][1].getNodesOnNextPage().map(item => item.id), ['text2', 'text3', 'text4']);
 		});
 
 		it('should provide the list of previous nodes on the same page', function () {
@@ -2350,12 +2346,12 @@ describe('LayoutBuilder', function () {
 				id: 'stack'
 			};
 
-			pageBreakBeforeFunction = sinon.spy();
+			pageBreakBeforeFunction = vi.fn();
 
 
 			builder.layoutDocument(docStructure, pdfDocument, styleDictionary, defaultStyle, background, header, footer, watermark, pageBreakBeforeFunction);
 
-			assert.deepEqual(pageBreakBeforeFunction.getCall(4).args[1].getPreviousNodesOnPage().map(item => item.id), ['stack', 'text2', 'text3']);
+			assert.deepEqual(pageBreakBeforeFunction.mock.calls[4][1].getPreviousNodesOnPage().map(item => item.id), ['stack', 'text2', 'text3']);
 		});
 
 		it('should provide the pages of the node', function () {
@@ -2366,12 +2362,12 @@ describe('LayoutBuilder', function () {
 				{ text: 'Text 4 (Page 2)', id: 'text4', pageBreak: 'before' }
 			];
 
-			pageBreakBeforeFunction = sinon.spy();
+			pageBreakBeforeFunction = vi.fn();
 
 
 			builder.layoutDocument(docStructure, pdfDocument, styleDictionary, defaultStyle, background, header, footer, watermark, pageBreakBeforeFunction);
 
-			assert.equal(pageBreakBeforeFunction.getCall(0).args[0].pages, 2);
+			assert.equal(pageBreakBeforeFunction.mock.calls[0][0].pages, 2);
 		});
 
 		it('should provide the headlineLevel of the node', function () {
@@ -2379,11 +2375,11 @@ describe('LayoutBuilder', function () {
 				{ text: 'Text 1 (Page 1)', id: 'text1', headlineLevel: 6 }
 			];
 
-			pageBreakBeforeFunction = sinon.spy();
+			pageBreakBeforeFunction = vi.fn();
 
 			builder.layoutDocument(docStructure, pdfDocument, styleDictionary, defaultStyle, background, header, footer, watermark, pageBreakBeforeFunction);
 
-			assert.equal(pageBreakBeforeFunction.getCall(1).args[0].headlineLevel, 6);
+			assert.equal(pageBreakBeforeFunction.mock.calls[1][0].headlineLevel, 6);
 		});
 
 		it('should provide the position of the node', function () {
@@ -2391,11 +2387,11 @@ describe('LayoutBuilder', function () {
 				{ text: 'Text 1 (Page 1)', id: 'text1' }
 			];
 
-			pageBreakBeforeFunction = sinon.spy();
+			pageBreakBeforeFunction = vi.fn();
 
 			builder.layoutDocument(docStructure, pdfDocument, styleDictionary, defaultStyle, background, header, footer, watermark, pageBreakBeforeFunction);
 
-			assert.deepEqual(pageBreakBeforeFunction.getCall(0).args[0].startPosition, { pageNumber: 1, left: 40, top: 40, verticalRatio: 0, horizontalRatio: 0, pageOrientation: 'portrait', pageInnerHeight: 720, pageInnerWidth: 320 });
+			assert.deepEqual(pageBreakBeforeFunction.mock.calls[0][0].startPosition, { pageNumber: 1, left: 40, top: 40, verticalRatio: 0, horizontalRatio: 0, pageOrientation: 'portrait', pageInnerHeight: 720, pageInnerWidth: 320 });
 		});
 
 		it('should provide the pageOrientation of the node', function () {
@@ -2403,12 +2399,12 @@ describe('LayoutBuilder', function () {
 				{ text: 'Text 1 (Page 1)', id: 'text1', pageOrientation: 'landscape', style: 'super-text' }
 			];
 
-			pageBreakBeforeFunction = sinon.spy();
+			pageBreakBeforeFunction = vi.fn();
 
 			builder.layoutDocument(docStructure, pdfDocument, styleDictionary, defaultStyle, background, header, footer, watermark, pageBreakBeforeFunction);
 
-			assert.deepEqual(pageBreakBeforeFunction.getCall(1).args[0].pageOrientation, 'landscape');
-			assert.deepEqual(pageBreakBeforeFunction.getCall(1).args[0].style, 'super-text');
+			assert.deepEqual(pageBreakBeforeFunction.mock.calls[1][0].pageOrientation, 'landscape');
+			assert.deepEqual(pageBreakBeforeFunction.mock.calls[1][0].style, 'super-text');
 		});
 
 		it('should work with all specified elements', function () {
@@ -2435,12 +2431,12 @@ describe('LayoutBuilder', function () {
 
 			];
 
-			pageBreakBeforeFunction = sinon.spy();
+			pageBreakBeforeFunction = vi.fn();
 
 			builder.layoutDocument(docStructure, pdfDocument, styleDictionary, defaultStyle, background, header, footer, watermark, pageBreakBeforeFunction);
 
 			function validateCalled(callIndex, nodeType, id) {
-				var nodeInfo = pageBreakBeforeFunction.getCall(callIndex).args[0];
+				var nodeInfo = pageBreakBeforeFunction.mock.calls[callIndex][0];
 				assert.equal(nodeInfo.id, id);
 				assert(nodeInfo[nodeType], 'node type accessor ' + nodeType + ' not defined');
 				assert(isObject(nodeInfo.startPosition), 'start position is not an object but ' + toString(nodeInfo.startPosition));
@@ -2484,13 +2480,13 @@ describe('LayoutBuilder', function () {
 				{ text: 'Text 3 (Page 2)', id: 'text3' }
 			];
 
-			pageBreakBeforeFunction = sinon.spy();
+			pageBreakBeforeFunction = vi.fn();
 
 			builder.layoutDocument(docStructure, pdfDocument, styleDictionary, defaultStyle, background, header, footer, watermark, pageBreakBeforeFunction);
 
-			assert.deepEqual(pageBreakBeforeFunction.getCall(1).args[0].pageNumbers, [1]);
-			assert.deepEqual(pageBreakBeforeFunction.getCall(2).args[0].pageNumbers, [1, 2]);
-			assert.deepEqual(pageBreakBeforeFunction.getCall(3).args[0].pageNumbers, [2]);
+			assert.deepEqual(pageBreakBeforeFunction.mock.calls[1][0].pageNumbers, [1]);
+			assert.deepEqual(pageBreakBeforeFunction.mock.calls[2][0].pageNumbers, [1, 2]);
+			assert.deepEqual(pageBreakBeforeFunction.mock.calls[3][0].pageNumbers, [2]);
 		});
 	});
 

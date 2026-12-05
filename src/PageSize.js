@@ -1,5 +1,5 @@
-import sizes from './standardPageSizes';
-import { isString, isNumber } from './helpers/variableType';
+import sizes from './standardPageSizes.js';
+import { isString, isNumber } from './helpers/variableType.js';
 
 export function normalizePageSize(pageSize, pageOrientation) {
 	function isNeedSwapPageSizes(pageOrientation) {

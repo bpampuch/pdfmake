@@ -1,4 +1,4 @@
-import { isNumber, isString } from './variableType';
+import { isNumber, isString } from './variableType.js';
 
 function fontStringify(key, val) {
 	if (key === 'font') {

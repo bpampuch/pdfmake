@@ -1,10 +1,7 @@
-'use strict';
+import assert from 'node:assert';
+import DocumentContext from '../../src/DocumentContext.js';
+import PageElementWriter from '../../src/PageElementWriter.js';
 
-var assert = require('assert');
-var sinon = require('sinon');
-
-var DocumentContext = require('../../js/DocumentContext').default;
-var PageElementWriter = require('../../js/PageElementWriter').default;
 var originalEmit = PageElementWriter.prototype.emit;
 
 describe('PageElementWriter', function () {
@@ -105,11 +102,11 @@ describe('PageElementWriter', function () {
 		ctx.addPage(pageSize, MARGINS);
 
 		pew = new PageElementWriter(ctx);
-		sinon.spy(pew, 'emit');
+		vi.spyOn(pew, 'emit');
 	});
 
 	afterEach(function () {
-		pew.emit.restore();
+		pew.emit.mockRestore();
 	});
 
 	describe('addLine', function () {
@@ -452,8 +449,8 @@ describe('PageElementWriter', function () {
 			assert.equal(ctx.y, MARGINS.top);
 			assert.equal(ctx.availableHeight, AVAILABLE_HEIGHT);
 			assert.equal(ctx.availableWidth, AVAILABLE_WIDTH);
-			assert.equal(pew.emit.callCount, 2); // move to first page to write a line, and then move to next page
-			assert.deepEqual(pew.emit.getCall(1).args, ['pageChanged', { prevPage: 0, prevY: MARGINS.top + AVAILABLE_HEIGHT / 10, y: MARGINS.top }]);
+			assert.equal(pew.emit.mock.calls.length, 2); // move to first page to write a line, and then move to next page
+			assert.deepEqual(pew.emit.mock.calls[1], ['pageChanged', { prevPage: 0, prevY: MARGINS.top + AVAILABLE_HEIGHT / 10, y: MARGINS.top }]);
 		});
 
 		it('should use existing page', function () {
@@ -468,8 +465,8 @@ describe('PageElementWriter', function () {
 			assert.equal(ctx.y, MARGINS.top);
 			assert.equal(ctx.availableHeight, AVAILABLE_HEIGHT);
 			assert.equal(ctx.availableWidth, AVAILABLE_WIDTH);
-			assert.equal(pew.emit.callCount, 2);
-			assert.deepEqual(pew.emit.getCall(1).args, ['pageChanged', { prevPage: 0, prevY: MARGINS.top + AVAILABLE_HEIGHT / 10, y: MARGINS.top }]);
+			assert.equal(pew.emit.mock.calls.length, 2);
+			assert.deepEqual(pew.emit.mock.calls[1], ['pageChanged', { prevPage: 0, prevY: MARGINS.top + AVAILABLE_HEIGHT / 10, y: MARGINS.top }]);
 		});
 	});
 });

@@ -1,11 +1,12 @@
-const assert = require('assert');
-const { PassThrough } = require('stream');
-const DocPreprocessor = require('../../js/DocPreprocessor').default;
-const OutputDocument = require('../../js/OutputDocument').default;
-const OutputDocumentServer = require('../../js/OutputDocumentServer').default;
-const fs = require('fs/promises');
-const os = require('os');
-const path = require('path');
+import assert from 'node:assert';
+import { PassThrough } from 'node:stream';
+import DocPreprocessor from '../../src/DocPreprocessor.js';
+import OutputDocument from '../../src/OutputDocument.js';
+import OutputDocumentServer from '../../src/OutputDocumentServer.js';
+import pdfmake from '../../src/pdfmake.js';
+import fs from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
 
 describe('Document diagnostics', function () {
 	it('identifies the nested list node that cannot be recognized', function () {
@@ -31,7 +32,6 @@ describe('Document diagnostics', function () {
 	});
 
 	it('returns actionable diagnostics through the public asynchronous output API', async function () {
-		const pdfmake = require('../../js/index');
 		const urlPolicy = pdfmake.urlAccessPolicy;
 		const localPolicy = pdfmake.localAccessPolicy;
 		pdfmake.setUrlAccessPolicy(() => false);

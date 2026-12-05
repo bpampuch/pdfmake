@@ -43,6 +43,8 @@ function check(bytes) {
   assert.match(bytes.toString('latin1'), /\/Count 2\b/);
 }
 (async () => {
+  assert.strictEqual((await import('pdfmake')).default, pdfmake, 'CJS and native ESM share one singleton');
+  assert.strictEqual(require('pdfmake/js/index.js'), pdfmake, 'Legacy Node alias shares the singleton');
   assert.equal(pdfmake.validateDocument(definition()).valid, true);
   assert.equal(pdfmake.validateDocument({ content: [{ text: 'bad', fontSize: 'large' }] }).valid, false);
   const output = pdfmake.createPdf(definition(), { validation: true });

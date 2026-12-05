@@ -1,8 +1,6 @@
-'use strict';
-
-var assert = require('assert');
-var IntegrationTestHelper = require('./integrationTestHelper');
-var fixtures = require('./fixtures/unbreakable');
+import assert from 'node:assert';
+import IntegrationTestHelper from './integrationTestHelper.js';
+import fixtures from './fixtures/unbreakable.js';
 
 function snapshot(pages) {
 	var result = pages.map(page => ({

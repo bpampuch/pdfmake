@@ -1,9 +1,6 @@
-'use strict';
-
-var assert = require('assert');
-
-var ElementWriter = require('../../js/ElementWriter').default;
-var DocumentContext = require('../../js/DocumentContext').default;
+import assert from 'node:assert';
+import ElementWriter from '../../src/ElementWriter.js';
+import DocumentContext from '../../src/DocumentContext.js';
 
 describe('ElementWriter', function () {
 	var ew, ctx, page, fakePosition;

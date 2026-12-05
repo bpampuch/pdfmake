@@ -1,4 +1,4 @@
-import type * as Types from './interfaces';
+import type * as Types from './interfaces.js';
 declare const pdfmake: Types.BrowserPdfMake;
 declare namespace pdfmake {
     type FontSource = Types.FontSource;

@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const { execFileSync } = require('node:child_process');
-const webpack = require('webpack');
+const { rolldown } = require('rolldown');
 const root = path.resolve(__dirname, '..');
 const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'pdfmake-typescript-'));
 const npm = process.env.npm_execpath;
@@ -24,10 +24,8 @@ function compile(args) {
   compile(['--module', 'NodeNext', '--moduleResolution', 'NodeNext', '--outDir', 'node-out', 'src/node.cts', 'src/node.mts', 'src/invalid.cts']);
   for (const file of ['node.cjs', 'node.mjs']) execFileSync(process.execPath, [path.join('node-out', file)], { cwd: temp, stdio: 'inherit' });
   compile(['--module', 'ESNext', '--moduleResolution', 'Bundler', '--outDir', 'browser-out', 'src/browser.ts']);
-  await new Promise((resolve, reject) => {
-    const compiler = webpack({ mode: 'development', target: 'web', entry: path.join(temp, 'browser-out/browser.js'), output: { path: path.join(temp, 'bundled'), filename: 'browser.cjs', library: { type: 'commonjs2' } }, performance: { hints: false } });
-    compiler.run((error, stats) => compiler.close(() => error || stats.hasErrors() ? reject(error || new Error(stats.toString({ all: false, errors: true }))) : resolve()));
-  });
+  const bundle = await rolldown({ input: path.join(temp, 'browser-out/browser.js'), platform: 'browser' });
+  try { await bundle.write({ file: path.join(temp, 'bundled/browser.cjs'), format: 'cjs' }); } finally { await bundle.close(); }
   const blob = await require(path.join(temp, 'bundled/browser.cjs')).render();
   assert.equal(Buffer.from(await blob.arrayBuffer()).subarray(0, 5).toString(), '%PDF-');
   console.log(`TypeScript ${require('typescript/package.json').version}, bundled declarations: strict CJS, Node ESM, browser bundler, negative types and PDF output passed`);

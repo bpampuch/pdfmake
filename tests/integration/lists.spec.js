@@ -1,8 +1,5 @@
-'use strict';
-
-var assert = require('assert');
-
-var integrationTestHelper = require('./integrationTestHelper');
+import assert from 'node:assert';
+import integrationTestHelper from './integrationTestHelper.js';
 
 describe('Integration test: lists', function () {
 
@@ -68,6 +65,21 @@ describe('Integration test: lists', function () {
 
 		assert.equal(item4.content.x, testHelper.MARGINS.left + testHelper.getWidthOfString(testHelper.DEFAULT_BULLET_SPACER));
 		assert.equal(item4.content.y, testHelper.MARGINS.top + testHelper.LINE_HEIGHT * 3);
+	});
+
+	it('keeps an ordered marker with its smaller text at the bottom of a page', function () {
+		var pages = testHelper.renderPages('A6', {
+			content: {
+				margin: [0, 326, 0, 0],
+				fontSize: 12,
+				ol: [{ text: 'Last item', fontSize: 11 }]
+			}
+		});
+
+		assert.equal(pages.length, 1);
+		var item = getBulletListLine(pages, { pageNumber: 0 });
+		assert.equal(item.bullet.inlines[0].text, '1. ');
+		assert.equal(item.bullet.y + item.bullet.getAscenderHeight(), item.content.y + item.content.getAscenderHeight());
 	});
 
 	it('renders a ordered list and adapts margin to longest list number', function () {
@@ -534,6 +546,34 @@ describe('Integration test: lists', function () {
 		var item5 = getBulletListLine(pages, { pageNumber: 0, itemNumber: 5 });
 		assert.equal(item5.content.inlines.map(inline => inline.text).join(''), 'item 5');
 		assert.equal(item5.bullet.inlines.map(inline => inline.text).join(''), '(5) ');
+	});
+
+	it('renders a ordered list with separator containing spaces', function () {
+		var dd = {
+			content: [
+				{
+					separator: ['Step ', ' -'],
+					ol: [
+						'item 1',
+						'item 2'
+					]
+				}
+			]
+		};
+
+		var pages = testHelper.renderPages('A6', dd);
+
+		assert.equal(pages.length, 1);
+
+		var item1 = getBulletListLine(pages, { pageNumber: 0, itemNumber: 1 });
+		assert.equal(item1.content.inlines.map(inline => inline.text).join(''), 'item 1');
+		assert.equal(item1.bullet.inlines.map(inline => inline.text).join(''), 'Step 1 - ');
+		assert.equal(item1.bullet.x, testHelper.MARGINS.left);
+		assert.equal(item1.content.x, testHelper.MARGINS.left + testHelper.getWidthOfString('Step 1 - '));
+
+		var item2 = getBulletListLine(pages, { pageNumber: 0, itemNumber: 2 });
+		assert.equal(item2.content.inlines.map(inline => inline.text).join(''), 'item 2');
+		assert.equal(item2.bullet.inlines.map(inline => inline.text).join(''), 'Step 2 - ');
 	});
 
 	it('renders a ordered list with upper-roman style type', function () {

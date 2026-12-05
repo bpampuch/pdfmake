@@ -1,14 +1,12 @@
-'use strict';
-
-var assert = require('assert');
-var PdfMake = require('../../js/index').constructor;
+import assert from 'node:assert';
+import pdfmakeInstance from '../../src/pdfmake.js';
 
 describe('Integration test: attachments in static headers and footers', function () {
 	['header', 'footer'].forEach(function (location) {
 		[false, true].forEach(function (section) {
 			['static-buffer', 'dynamic-buffer', 'static-data'].forEach(function (mode) {
 				it('embeds ' + mode + ' in ' + (section ? 'section ' : '') + location + ' on every page', async function () {
-					var pdfmake = new PdfMake();
+					var pdfmake = new pdfmakeInstance.constructor();
 					pdfmake.addFonts({ Roboto: { normal: 'fonts/Roboto/Roboto-Regular.ttf' } });
 					pdfmake.setLocalAccessPolicy(() => true);
 					pdfmake.setUrlAccessPolicy(() => false);

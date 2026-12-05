@@ -12,26 +12,6 @@ switch (process.argv[2]) {
 	case 'clean':
 		for (const name of ['js', 'build']) fs.rmSync(destination(name), { recursive: true, force: true });
 		break;
-	case 'node': {
-		const babel = require('@babel/core');
-		let count = 0;
-		function compile(relative) {
-			for (const entry of fs.readdirSync(path.join(root, 'src', relative), { withFileTypes: true })) {
-				const file = path.join(relative, entry.name);
-				if (entry.isDirectory()) compile(file);
-				else if (file.endsWith('.js')) {
-					const target = destination(path.join('js', file));
-					fs.mkdirSync(path.dirname(target), { recursive: true });
-					const result = babel.transformFileSync(path.join(root, 'src', file), { cwd: root });
-					fs.writeFileSync(target, result.code + '\n');
-					count++;
-				}
-			}
-		}
-		compile('');
-		console.log(`Compiled ${count} JavaScript files using the existing Babel configuration`);
-		break;
-	}
 	case 'fonts': {
 		const target = destination('build/fonts/Roboto');
 		fs.mkdirSync(target, { recursive: true });
@@ -43,5 +23,5 @@ switch (process.argv[2]) {
 		break;
 	}
 	default:
-		throw new Error('Expected one of: clean, node, fonts');
+		throw new Error('Expected one of: clean, fonts');
 }

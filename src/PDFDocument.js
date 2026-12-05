@@ -1,6 +1,6 @@
 import { PDFDocument as PDFKitDocument } from 'pdfkit';
 import { sha256 } from '@noble/hashes/sha2.js';
-import { isString } from './helpers/variableType';
+import { isString } from './helpers/variableType.js';
 
 const typeName = (bold, italics) => {
 	let type = 'normal';

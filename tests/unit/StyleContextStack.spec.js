@@ -1,8 +1,5 @@
-'use strict';
-
-var assert = require('assert');
-
-var StyleContextStack = require('../../js/StyleContextStack').default;
+import assert from 'node:assert';
+import StyleContextStack from '../../src/StyleContextStack.js';
 
 describe('StyleContextStack', function () {
 

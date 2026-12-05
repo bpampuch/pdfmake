@@ -1,4 +1,4 @@
-import contract from './document-schema';
+import contract from './document-schema.js';
 
 const elementKeys = ['text', 'stack', 'columns', 'ul', 'ol', 'table', 'image', 'svg', 'qr', 'canvas', 'toc', 'section', 'attachment', 'pageReference', 'textReference'];
 const own = (value, key) => Object.prototype.hasOwnProperty.call(value, key);

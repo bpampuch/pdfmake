@@ -1,7 +1,14 @@
-'use strict';
+import { createRequire } from 'node:module';
+import assert from 'node:assert';
+import fs from 'node:fs';
+import path from 'node:path';
+import { tmpdir } from 'node:os';
+import pdfmake from '../../src/pdfmake.js';
+import IntegrationTestHelper from './integrationTestHelper.js';
+import Printer from '../../src/Printer.js';
 
-var assert = require('assert');
-var IntegrationTestHelper = require('./integrationTestHelper');
+const require = createRequire(import.meta.url);
+const roboto = require('../../fonts/Roboto.js');
 
 describe('Integration test: unbreakable overflow policy', function () {
 	var strict = { unbreakableOverflow: 'error' };
@@ -103,8 +110,7 @@ describe('Integration test: unbreakable overflow policy', function () {
 	});
 
 	it('rejects through the public API and isolates concurrent policies', async function () {
-		var pdfmake = require('../../js/index');
-		pdfmake.addFonts(require('../../fonts/Roboto'));
+		pdfmake.addFonts(roboto);
 		pdfmake.setLocalAccessPolicy(() => true);
 		pdfmake.setUrlAccessPolicy(() => false);
 		function definition() {
@@ -118,8 +124,7 @@ describe('Integration test: unbreakable overflow policy', function () {
 	});
 
 	it('allows long unbreakable content on an automatically sized page', async function () {
-		var pdfmake = require('../../js/index');
-		pdfmake.addFonts(require('../../fonts/Roboto'));
+		pdfmake.addFonts(roboto);
 		pdfmake.setLocalAccessPolicy(() => true);
 		pdfmake.setUrlAccessPolicy(() => false);
 		var buffer = await pdfmake.createPdf({ pageSize: { width: 300, height: 'auto' }, content: [cases.block()] }, strict).getBuffer();
@@ -127,13 +132,10 @@ describe('Integration test: unbreakable overflow policy', function () {
 	});
 
 	it('rejects write before opening an output file', async function () {
-		var pdfmake = require('../../js/index');
-		pdfmake.addFonts(require('../../fonts/Roboto'));
+		pdfmake.addFonts(roboto);
 		pdfmake.setLocalAccessPolicy(() => true);
 		pdfmake.setUrlAccessPolicy(() => false);
-		var fs = require('fs');
-		var path = require('path');
-		var directory = fs.mkdtempSync(path.join(require('os').tmpdir(), 'pdfmake-overflow-'));
+		var directory = fs.mkdtempSync(path.join(tmpdir(), 'pdfmake-overflow-'));
 		var filename = path.join(directory, 'output.pdf');
 		try {
 			await assert.rejects(pdfmake.createPdf({ pageSize: 'A6', content: [cases.block()] }, strict).write(filename), overflow);
@@ -145,7 +147,6 @@ describe('Integration test: unbreakable overflow policy', function () {
 
 	[null, false, 'split', 'unknown'].forEach(value => {
 		it('rejects invalid policy ' + value + ' before resolving sources', async function () {
-			var Printer = require('../../js/Printer').default;
 			var printer = new Printer({});
 			printer.resolveUrls = () => { throw new Error('Sources must not be resolved'); };
 			await assert.rejects(printer.createPdfKitDocument({ content: [] }, { unbreakableOverflow: value }), /Invalid unbreakableOverflow option/);

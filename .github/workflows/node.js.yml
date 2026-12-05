@@ -30,7 +30,11 @@ jobs:
       with:
         node-version: ${{ matrix.node-version }}
         cache: npm
-    - run: npm ci
+    # Keep upstream's npm 10 / Vitest peer-resolution workaround on Node 22.
+    - if: matrix.node-version == '22.x'
+      run: npx --yes npm@11.21.3 ci
+    - if: matrix.node-version != '22.x'
+      run: npm ci
     - run: npm audit --audit-level=low
       if: matrix.os == 'ubuntu-latest' && matrix.node-version == '24.x'
     - run: npm test

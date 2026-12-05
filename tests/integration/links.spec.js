@@ -1,11 +1,9 @@
-'use strict';
-
-var assert = require('assert');
-var PdfMake = require('../../js/index').constructor;
+import assert from 'node:assert';
+import pdfmakeInstance from '../../src/pdfmake.js';
 
 describe('Integration test: external links', function () {
 	it('normalizes absolute links and percent-encodes relative links while preserving existing escapes', async function () {
-		var pdfmake = new PdfMake();
+		var pdfmake = new pdfmakeInstance.constructor();
 		pdfmake.addFonts({ Roboto: { normal: 'fonts/Roboto/Roboto-Regular.ttf' } });
 		pdfmake.setLocalAccessPolicy(() => true);
 		pdfmake.setUrlAccessPolicy(() => false);

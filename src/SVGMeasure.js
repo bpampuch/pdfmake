@@ -1,5 +1,5 @@
 import { XmlDocument } from "xmldoc";
-import { isString } from './helpers/variableType';
+import { isString } from './helpers/variableType.js';
 
 /**
  * Strip unit postfix, parse number, but return undefined instead of NaN for bad input

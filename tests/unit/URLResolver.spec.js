@@ -1,11 +1,7 @@
-'use strict';
-
-var assert = require('assert');
-var sinon = require('sinon');
-var VirtualFileSystem = require('../../js/virtual-fs').VirtualFileSystem;
-var URLResolver = require('../../js/URLResolver').default;
-var defaultUrlProtocols = require('../../js/URLResolver').defaultUrlProtocols;
-var PdfMake = require('../../js/base').default;
+import assert from 'node:assert';
+import { VirtualFileSystem } from '../../src/virtual-fs.js';
+import URLResolver, { defaultUrlProtocols } from '../../src/URLResolver.js';
+import PdfMake from '../../src/base.js';
 
 describe('Document virtual file system', function () {
 	var shared, document, resolver, fetchStub;
@@ -15,13 +11,13 @@ describe('Document virtual file system', function () {
 		shared = new VirtualFileSystem();
 		document = new VirtualFileSystem(shared);
 		resolver = new URLResolver(document, shared, 5, defaultUrlProtocols);
-		fetchStub = sinon.stub(globalThis, 'fetch').callsFake(async function () {
+		fetchStub = vi.spyOn(globalThis, 'fetch').mockImplementation(async function () {
 			return { ok: true, status: 200, arrayBuffer: async () => Buffer.from('download') };
 		});
 	});
 
 	afterEach(function () {
-		sinon.restore();
+		vi.restoreAllMocks();
 	});
 
 	it('should read shared files before document files and preserve encoding', function () {
@@ -45,14 +41,14 @@ describe('Document virtual file system', function () {
 		}
 		await resolver.resolved();
 
-		sinon.assert.notCalled(fetchStub);
+		expect(fetchStub).not.toHaveBeenCalled();
 		assert.deepStrictEqual(resolver.resolving, {});
 	});
 
 	it('should download once into the document VFS by default', async function () {
 		await Promise.all([resolver.resolve(url), resolver.resolve(url, {}, false)]);
 		await resolver.resolved();
-		sinon.assert.calledOnce(fetchStub);
+		expect(fetchStub).toHaveBeenCalledTimes(1);
 		assert.equal(document.readFileSync(url, 'utf8'), 'download');
 		assert.equal(shared.existsSync(url), false);
 		assert.equal(new VirtualFileSystem(shared).existsSync(url), false);
@@ -62,7 +58,7 @@ describe('Document virtual file system', function () {
 		it('should limit downloads to ' + concurrency + ' until response bodies finish', async function () {
 			resolver = new URLResolver(document, shared, concurrency, defaultUrlProtocols);
 			var finishBodies = [];
-			fetchStub.callsFake(async function () {
+			fetchStub.mockImplementation(async function () {
 				return {
 					ok: true,
 					arrayBuffer: () => new Promise(resolve => finishBodies.push(() => resolve(Buffer.from('download'))))
@@ -73,13 +69,13 @@ describe('Document virtual file system', function () {
 			var complete = false;
 			var all = resolver.resolved().then(() => { complete = true; });
 			await new Promise(resolve => setImmediate(resolve));
-			assert.strictEqual(fetchStub.callCount, concurrency);
+			assert.strictEqual(fetchStub.mock.calls.length, concurrency);
 			assert.strictEqual(complete, false);
 
 			for (var index = 0; index < downloads.length; index++) {
 				finishBodies.shift()();
 				await new Promise(resolve => setImmediate(resolve));
-				assert.strictEqual(fetchStub.callCount, Math.min(downloads.length, concurrency + index + 1));
+				assert.strictEqual(fetchStub.mock.calls.length, Math.min(downloads.length, concurrency + index + 1));
 			}
 			await all;
 			for (var resource = 0; resource < downloads.length; resource++) {
@@ -91,10 +87,10 @@ describe('Document virtual file system', function () {
 	['fetch', 'body', 'policy', 'write'].forEach(function (failure) {
 		it('should release the download slot after a ' + failure + ' failure', async function () {
 			resolver = new URLResolver(document, shared, 1, defaultUrlProtocols);
-			if (failure === 'fetch') fetchStub.onFirstCall().rejects(new Error('download failed'));
-			if (failure === 'body') fetchStub.onFirstCall().resolves({ ok: true, arrayBuffer: async () => { throw new Error('download failed'); } });
+			if (failure === 'fetch') fetchStub.mockRejectedValueOnce(new Error('download failed'));
+			if (failure === 'body') fetchStub.mockResolvedValueOnce({ ok: true, arrayBuffer: async () => { throw new Error('download failed'); } });
 			if (failure === 'policy') resolver.setUrlAccessPolicy(resource => resource !== url);
-			if (failure === 'write') sinon.stub(document, 'writeFileSync').onFirstCall().throws(new Error('download failed')).callThrough();
+			if (failure === 'write') vi.spyOn(document, 'writeFileSync').mockImplementationOnce(() => { throw new Error('download failed'); });
 			var first = resolver.resolve(url);
 			var second = resolver.resolve(url + '/next');
 			var rejected = assert.rejects(first, /download failed|Access to URL denied/);
@@ -111,16 +107,16 @@ describe('Document virtual file system', function () {
 		pdfmake.localAccessPolicy = () => true;
 		pdfmake.setUrlResourceConcurrency(1);
 		var finishFirst;
-		fetchStub.onFirstCall().resolves({
+		fetchStub.mockResolvedValueOnce({
 			ok: true,
 			arrayBuffer: () => new Promise(resolve => { finishFirst = () => resolve(Buffer.from('download')); })
 		});
 		var result = pdfmake.createPdf({ content: [], images: { first: url, second: url + '/next' } });
 		await new Promise(resolve => setImmediate(resolve));
-		sinon.assert.calledOnce(fetchStub);
+		expect(fetchStub).toHaveBeenCalledTimes(1);
 		finishFirst();
 		await result;
-		sinon.assert.calledTwice(fetchStub);
+		expect(fetchStub).toHaveBeenCalledTimes(2);
 	});
 
 	it('should reject invalid concurrency limits without changing the current setting', function () {
@@ -140,7 +136,7 @@ describe('Document virtual file system', function () {
 		await resolver.resolve(url, headers, true);
 		var nextDocument = new VirtualFileSystem(shared);
 		await new URLResolver(nextDocument, shared, 5, defaultUrlProtocols).resolve(url);
-		sinon.assert.calledOnceWithExactly(fetchStub, url, { headers: headers, redirect: 'manual' });
+		expect(fetchStub).toHaveBeenCalledExactlyOnceWith(url, { headers: headers, redirect: 'manual' });
 		assert.equal(shared.readFileSync(url, 'utf8'), 'download');
 		assert.equal(nextDocument.readFileSync(url, 'utf8'), 'download');
 	});
@@ -148,7 +144,7 @@ describe('Document virtual file system', function () {
 	it('should reuse an existing shared file for a document download', async function () {
 		shared.writeFileSync(url, 'registered');
 		await resolver.resolve(url, {}, false);
-		sinon.assert.notCalled(fetchStub);
+		expect(fetchStub).not.toHaveBeenCalled();
 		assert.equal(document.readFileSync(url, 'utf8'), 'registered');
 		assert.deepStrictEqual(document.storage, {});
 	});
@@ -164,7 +160,7 @@ describe('Document virtual file system', function () {
 		});
 
 		var documents = await Promise.all([createDocument(false), createDocument(false)]);
-		sinon.assert.calledTwice(fetchStub);
+		expect(fetchStub).toHaveBeenCalledTimes(2);
 		assert.notStrictEqual(documents[0].virtualfs, documents[1].virtualfs);
 		assert.equal(shared.existsSync(url), false);
 		documents[0].virtualfs.writeFileSync('private', 'first document');
@@ -172,7 +168,7 @@ describe('Document virtual file system', function () {
 
 		await createDocument(true);
 		await createDocument(false);
-		assert.equal(fetchStub.callCount, 3);
+		assert.equal(fetchStub.mock.calls.length, 3);
 		assert.equal(shared.existsSync(url), true);
 	});
 
@@ -210,12 +206,12 @@ describe('Document virtual file system', function () {
 			}
 			pdfmake.setFonts(fonts);
 			await pdfmake.createPdf(definitions);
-			assert.strictEqual(fetchStub.callCount, expectations.length);
+			assert.strictEqual(fetchStub.mock.calls.length, expectations.length);
 			for (const expected of expectations) {
 				assert.strictEqual(shared.existsSync(expected.url), expected.cache, expected.url);
 			}
 			await pdfmake.createPdf(definitions);
-			assert.strictEqual(fetchStub.callCount, expectations.length + expectations.filter(resource => !resource.cache).length);
+			assert.strictEqual(fetchStub.mock.calls.length, expectations.length + expectations.filter(resource => !resource.cache).length);
 		});
 	});
 
@@ -260,12 +256,12 @@ describe('Document virtual file system', function () {
 		var createDocument = () => pdfmake.createPdf({ content: [], images: { resource: url } });
 		await createDocument();
 		await createDocument();
-		sinon.assert.calledOnce(fetchStub);
+		expect(fetchStub).toHaveBeenCalledTimes(1);
 
 		pdfmake.clearUrlResourceCache();
 		await createDocument();
 
-		sinon.assert.calledTwice(fetchStub);
+		expect(fetchStub).toHaveBeenCalledTimes(2);
 		assert.strictEqual(shared.existsSync(url), true);
 	});
 

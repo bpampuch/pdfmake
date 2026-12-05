@@ -1,6 +1,6 @@
-import TextDecorator from './TextDecorator';
-import TextInlines from './TextInlines';
-import { isNumber, isString } from './helpers/variableType';
+import TextDecorator from './TextDecorator.js';
+import TextInlines from './TextInlines.js';
+import { isNumber, isString } from './helpers/variableType.js';
 import SVGtoPDF from '@pdfmake/svg-to-pdfkit';
 
 const findFont = (fonts, requiredFonts, defaultFont) => {

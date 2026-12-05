@@ -1,5 +1,4 @@
-var pdfmake = require('../js/index'); // only during development, otherwise use the following line
-//var pdfmake = require('pdfmake');
+var pdfmake = require('pdfmake');
 
 var fs = require('fs').promises;
 var path = require('path');

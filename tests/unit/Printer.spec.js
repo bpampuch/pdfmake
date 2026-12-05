@@ -1,14 +1,8 @@
-'use strict';
-
-var assert = require('assert');
-var sinon = require('sinon');
-
-var PDFDocument = require('../../js/PDFDocument').default;
-var Printer = require('../../js/Printer').default;
-var virtualfs = require('../../js/virtual-fs').default;
-var URLResolver = require('../../js/URLResolver').default;
-var defaultUrlProtocols = require('../../js/URLResolver').defaultUrlProtocols;
-var embedFiles = require('rewire')('../../js/Printer').__get__('embedFiles');
+import assert from 'node:assert';
+import PDFDocument from '../../src/PDFDocument.js';
+import Printer from '../../src/Printer.js';
+import virtualfs, { VirtualFileSystem } from '../../src/virtual-fs.js';
+import URLResolver, { defaultUrlProtocols } from '../../src/URLResolver.js';
 
 describe('Printer', function () {
 
@@ -21,8 +15,12 @@ describe('Printer', function () {
 				normal: 'fonts/Roboto/Roboto-Regular.ttf'
 			}
 		};
-		PDFDocument.prototype.addPage = sinon.spy(PDFDocument.prototype.addPage);
+		vi.spyOn(PDFDocument.prototype, 'addPage');
 
+	});
+
+	afterEach(() => {
+		vi.restoreAllMocks();
 	});
 
 	describe('resolveUrls', function () {
@@ -40,7 +38,7 @@ describe('Printer', function () {
 				files: { report: { src: source }, plain: { src: plain } }
 			};
 			var original = JSON.parse(JSON.stringify({ fonts: fonts, doc: docDefinition }));
-			var resolver = { resolve: sinon.spy(), resolved: sinon.stub().resolves() };
+			var resolver = { resolve: vi.fn(), resolved: vi.fn().mockResolvedValue() };
 			printer = new Printer(fonts, virtualfs, resolver);
 			var expected = Array(8).fill([source.url, source.headers, true]).concat([
 				[source.url, source.headers, true], [plain, {}, false],
@@ -52,51 +50,67 @@ describe('Printer', function () {
 			await printer.resolveUrls(docDefinition);
 
 			assert.deepStrictEqual({ fonts: fonts, doc: docDefinition }, original);
-			assert.deepStrictEqual(resolver.resolve.getCalls().map(call => call.args), expected.concat(expected));
+			assert.deepStrictEqual(resolver.resolve.mock.calls, expected.concat(expected));
 		});
 	});
 
 	describe('embedFiles', function () {
-		it('should preserve file definitions when embedding from each document virtual file system', function () {
+		var resolver;
+
+		beforeEach(() => {
+			resolver = { resolve: vi.fn(), resolved: vi.fn().mockResolvedValue() };
+		});
+
+		it('should preserve file definitions when embedding from each document virtual file system', async function () {
 			var url = 'https://example.com/report.txt';
 			var source = { url: url, headers: { Authorization: 'Bearer token' } };
 			var docDefinition = {
+				content: [],
 				files: {
 					report: { src: source, description: 'Report description' },
 					named: { src: url, name: 'custom.txt' }
 				}
 			};
-			var original = JSON.parse(JSON.stringify(docDefinition));
+			var originalFiles = JSON.parse(JSON.stringify(docDefinition.files));
 			var content = Buffer.from('File contents');
+			var embed = vi.spyOn(PDFDocument.prototype, 'file').mockImplementation(() => {});
 
 			for (var i = 0; i < 2; i++) {
-				var doc = {
-					virtualfs: {
-						existsSync: filename => filename === url,
-						readFileSync: sinon.stub().withArgs(url).returns(content)
-					},
-					file: sinon.spy()
-				};
-				embedFiles(docDefinition, doc);
-				assert.deepStrictEqual(doc.file.firstCall.args, [content, { src: content, description: 'Report description', name: 'report' }]);
-				assert.deepStrictEqual(doc.file.secondCall.args, [content, { src: content, name: 'custom.txt' }]);
-				assert.equal(doc.virtualfs.readFileSync.callCount, 2);
-				assert.deepStrictEqual(docDefinition, original);
+				var documentVfs = new VirtualFileSystem();
+				documentVfs.writeFileSync(url, content);
+				var read = vi.spyOn(documentVfs, 'readFileSync');
+				printer = new Printer({}, documentVfs, resolver);
+				embed.mockClear();
+
+				var doc = await printer.createPdfKitDocument(docDefinition);
+				assert.deepStrictEqual(embed.mock.calls, [
+					[content, { src: content, description: 'Report description', name: 'report' }],
+					[content, { src: content, name: 'custom.txt' }]
+				]);
+				assert.deepStrictEqual(read.mock.calls, [[url], [url]]);
+				assert.deepStrictEqual(docDefinition.files, originalFiles);
+				doc.end();
 			}
 		});
 
-		it('should resolve file sources with headers without a virtual file system', function () {
+		it('should resolve file sources with headers without a virtual file system', async function () {
 			var source = { url: 'report.txt', headers: {} };
-			var docDefinition = { files: { report: { src: source } } };
-			var doc = { file: sinon.spy() };
-			embedFiles(docDefinition, doc);
-			sinon.assert.calledOnceWithExactly(doc.file, 'report.txt', { src: 'report.txt', name: 'report' });
+			var docDefinition = { content: [], files: { report: { src: source } } };
+			var embed = vi.spyOn(PDFDocument.prototype, 'file').mockImplementation(() => {});
+			printer = new Printer({}, null, resolver);
+
+			var doc = await printer.createPdfKitDocument(docDefinition);
+			expect(embed).toHaveBeenCalledExactlyOnceWith('report.txt', { src: 'report.txt', name: 'report' });
 			assert.deepStrictEqual(docDefinition.files.report, { src: source });
+			doc.end();
 		});
 
-		it('should enforce the local access policy for file sources with headers', function () {
-			var doc = new PDFDocument({}, {}, {}, {}, {}, null, () => false);
-			assert.throws(() => embedFiles({ files: { report: { src: { url: 'private.txt', headers: {} } } } }, doc), /Access to local file denied.*private\.txt/);
+		it('should enforce the local access policy for file sources with headers', async function () {
+			printer = new Printer({}, null, resolver, () => false);
+			await assert.rejects(printer.createPdfKitDocument({
+				content: [],
+				files: { report: { src: { url: 'private.txt', headers: {} } } }
+			}), /Access to local file denied.*private\.txt/);
 		});
 	});
 
@@ -117,10 +131,10 @@ describe('Printer', function () {
 		};
 		await printer.createPdfKitDocument(docDefinition);
 
-		assert(PDFDocument.prototype.addPage.callCount === 2);
+		assert(PDFDocument.prototype.addPage.mock.calls.length === 2);
 
-		assert.deepEqual(PDFDocument.prototype.addPage.firstCall.args[0].size, [SHORT_SIDE, LONG_SIDE]);
-		assert.deepEqual(PDFDocument.prototype.addPage.secondCall.args[0].size, [LONG_SIDE, SHORT_SIDE]);
+		assert.deepEqual(PDFDocument.prototype.addPage.mock.calls[0][0].size, [SHORT_SIDE, LONG_SIDE]);
+		assert.deepEqual(PDFDocument.prototype.addPage.mock.calls[1][0].size, [LONG_SIDE, SHORT_SIDE]);
 	});
 
 	it('should pass switched width and height to pdfkit if page orientation changes from portrait to landscape', async function () {
@@ -141,10 +155,10 @@ describe('Printer', function () {
 		};
 		await printer.createPdfKitDocument(docDefinition);
 
-		assert(PDFDocument.prototype.addPage.callCount === 2);
+		assert(PDFDocument.prototype.addPage.mock.calls.length === 2);
 
-		assert.deepEqual(PDFDocument.prototype.addPage.firstCall.args[0].size, [SHORT_SIDE, LONG_SIDE]);
-		assert.deepEqual(PDFDocument.prototype.addPage.secondCall.args[0].size, [LONG_SIDE, SHORT_SIDE]);
+		assert.deepEqual(PDFDocument.prototype.addPage.mock.calls[0][0].size, [SHORT_SIDE, LONG_SIDE]);
+		assert.deepEqual(PDFDocument.prototype.addPage.mock.calls[1][0].size, [LONG_SIDE, SHORT_SIDE]);
 	});
 
 	it('should pass switched width and height to pdfkit if page orientation changes from landscape to portrait', async function () {
@@ -170,11 +184,11 @@ describe('Printer', function () {
 		};
 		await printer.createPdfKitDocument(docDefinition);
 
-		assert(PDFDocument.prototype.addPage.callCount === 3);
+		assert(PDFDocument.prototype.addPage.mock.calls.length === 3);
 
-		assert.deepEqual(PDFDocument.prototype.addPage.firstCall.args[0].size, [LONG_SIDE, SHORT_SIDE]);
-		assert.deepEqual(PDFDocument.prototype.addPage.secondCall.args[0].size, [SHORT_SIDE, LONG_SIDE]);
-		assert.deepEqual(PDFDocument.prototype.addPage.thirdCall.args[0].size, [SHORT_SIDE, LONG_SIDE]);
+		assert.deepEqual(PDFDocument.prototype.addPage.mock.calls[0][0].size, [LONG_SIDE, SHORT_SIDE]);
+		assert.deepEqual(PDFDocument.prototype.addPage.mock.calls[1][0].size, [SHORT_SIDE, LONG_SIDE]);
+		assert.deepEqual(PDFDocument.prototype.addPage.mock.calls[2][0].size, [SHORT_SIDE, LONG_SIDE]);
 	});
 
 
@@ -201,12 +215,12 @@ describe('Printer', function () {
 		};
 		await printer.createPdfKitDocument(docDefinition);
 
-		assert.equal(PDFDocument.prototype.addPage.callCount, 3);
+		assert.equal(PDFDocument.prototype.addPage.mock.calls.length, 3);
 
 
-		assert.deepEqual(PDFDocument.prototype.addPage.firstCall.args[0].size, [SHORT_SIDE, LONG_SIDE]);
-		assert.deepEqual(PDFDocument.prototype.addPage.secondCall.args[0].size, [LONG_SIDE, SHORT_SIDE]);
-		assert.deepEqual(PDFDocument.prototype.addPage.thirdCall.args[0].size, [LONG_SIDE, SHORT_SIDE]);
+		assert.deepEqual(PDFDocument.prototype.addPage.mock.calls[0][0].size, [SHORT_SIDE, LONG_SIDE]);
+		assert.deepEqual(PDFDocument.prototype.addPage.mock.calls[1][0].size, [LONG_SIDE, SHORT_SIDE]);
+		assert.deepEqual(PDFDocument.prototype.addPage.mock.calls[2][0].size, [LONG_SIDE, SHORT_SIDE]);
 	});
 
 	it('should print bullet vectors as ellipses', async function () {
@@ -227,7 +241,7 @@ describe('Printer', function () {
 				}
 			]
 		};
-		PDFDocument.prototype.ellipse = sinon.spy(PDFDocument.prototype.ellipse);
+		vi.spyOn(PDFDocument.prototype, 'ellipse');
 
 		await printer.createPdfKitDocument(docDefinition);
 
@@ -248,10 +262,10 @@ describe('Printer', function () {
 			assert(!isNaN(firstEllipse.r2));
 		}
 
-		assert.equal(PDFDocument.prototype.ellipse.callCount, 2);
+		assert.equal(PDFDocument.prototype.ellipse.mock.calls.length, 2);
 
-		assertEllipse(PDFDocument.prototype.ellipse.firstCall.args);
-		assertEllipse(PDFDocument.prototype.ellipse.secondCall.args);
+		assertEllipse(PDFDocument.prototype.ellipse.mock.calls[0]);
+		assertEllipse(PDFDocument.prototype.ellipse.mock.calls[1]);
 
 	});
 
@@ -268,9 +282,9 @@ describe('Printer', function () {
 
 		await printer.createPdfKitDocument(docDefinition);
 
-		assert.equal(PDFDocument.prototype.addPage.callCount, 2);
-		assert.deepEqual(PDFDocument.prototype.addPage.firstCall.args[0].size, [300, 110]);
-		assert.deepEqual(PDFDocument.prototype.addPage.secondCall.args[0].size, [300, 230]);
+		assert.equal(PDFDocument.prototype.addPage.mock.calls.length, 2);
+		assert.deepEqual(PDFDocument.prototype.addPage.mock.calls[0][0].size, [300, 110]);
+		assert.deepEqual(PDFDocument.prototype.addPage.mock.calls[1][0].size, [300, 230]);
 	});
 
 	it('should print only the require number of pages', async function () {
@@ -292,7 +306,7 @@ describe('Printer', function () {
 
 		await printer.createPdfKitDocument(docDefinition);
 
-		assert(PDFDocument.prototype.addPage.callCount === 1);
+		assert(PDFDocument.prototype.addPage.mock.calls.length === 1);
 	});
 
 	it('should print all pages when maxPagesNumber is undefined', async function () {
@@ -317,14 +331,14 @@ describe('Printer', function () {
 
 		await printer.createPdfKitDocument(docDefinition);
 
-		assert(PDFDocument.prototype.addPage.callCount === 3);
+		assert(PDFDocument.prototype.addPage.mock.calls.length === 3);
 	});
 
 	it('should report progress on each rendered item when a progressCallback is passed', async function () {
 
 		printer = new Printer(fontDescriptors, virtualfs, new URLResolver(virtualfs, undefined, 5, defaultUrlProtocols));
 
-		var progressCallback = sinon.spy(function () { });
+		var progressCallback = vi.fn(function () { });
 
 		var docDefinition = {
 			pageSize: 'A4',
@@ -351,10 +365,10 @@ describe('Printer', function () {
 
 		await printer.createPdfKitDocument(docDefinition, { progressCallback: progressCallback });
 
-		assert(progressCallback.withArgs(0.25).calledOnce);
-		assert(progressCallback.withArgs(0.5).calledOnce);
-		assert(progressCallback.withArgs(0.75).calledOnce);
-		assert(progressCallback.withArgs(1).calledOnce);
+		assert.equal(progressCallback.mock.calls.filter(([progress]) => progress === 0.25).length, 1);
+		assert.equal(progressCallback.mock.calls.filter(([progress]) => progress === 0.5).length, 1);
+		assert.equal(progressCallback.mock.calls.filter(([progress]) => progress === 0.75).length, 1);
+		assert.equal(progressCallback.mock.calls.filter(([progress]) => progress === 1).length, 1);
 	});
 
 	it('should work without a progressCallback', async function () {

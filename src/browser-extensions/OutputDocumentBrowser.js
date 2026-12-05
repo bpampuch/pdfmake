@@ -1,4 +1,4 @@
-import OutputDocument from '../OutputDocument';
+import OutputDocument from '../OutputDocument.js';
 import { saveAs } from 'file-saver';
 
 /**

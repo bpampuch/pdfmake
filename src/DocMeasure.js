@@ -1,12 +1,12 @@
-import TextInlines from './TextInlines';
-import StyleContextStack from './StyleContextStack';
-import ColumnCalculator from './columnCalculator';
-import { defaultTableLayout } from './tableLayouts';
-import { isString, isNumber, isObject } from './helpers/variableType';
-import { stringifyNode, getNodeId, getNodeMargin } from './helpers/node';
-import { pack } from './helpers/tools';
+import TextInlines from './TextInlines.js';
+import StyleContextStack from './StyleContextStack.js';
+import ColumnCalculator from './columnCalculator.js';
+import { defaultTableLayout } from './tableLayouts.js';
+import { isString, isNumber, isObject } from './helpers/variableType.js';
+import { stringifyNode, getNodeId, getNodeMargin } from './helpers/node.js';
+import { pack } from './helpers/tools.js';
 import qrEncoder from './qrEnc.js';
-import measurePath from './PathMeasure';
+import measurePath from './PathMeasure.js';
 
 class DocMeasure {
 	constructor(
@@ -410,7 +410,8 @@ class DocMeasure {
 		let markerColor = StyleContextStack.getStyleProperty(item, styleStack, 'markerColor', undefined) || styleStack.getProperty('color') || 'black';
 		let textArray = {
 			text: counterText,
-			color: markerColor
+			color: markerColor,
+			noWrap: true // the marker is laid out as a single inline
 		};
 
 		return { _inlines: this.textInlines.buildInlines(textArray, styleStack).items };

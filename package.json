@@ -1,60 +1,92 @@
 {
   "name": "pdfmake",
-  "version": "0.3.15",
+  "version": "0.3.16",
   "description": "Client/server side PDF printing in pure JavaScript",
-  "main": "js/index.js",
-  "esnext": "src/index.js",
+  "main": "js/pdfmake.node.cjs",
   "browser": "build/pdfmake.js",
+  "exports": {
+    ".": {
+      "browser": {
+        "types": "./types/browser.d.ts",
+        "default": "./build/pdfmake.js"
+      },
+      "node": {
+        "import": {
+          "types": "./types/index.d.mts",
+          "default": "./js/pdfmake.node.mjs"
+        },
+        "require": {
+          "types": "./types/index.d.ts",
+          "default": "./js/pdfmake.node.cjs"
+        }
+      },
+      "types": "./types/index.d.ts",
+      "default": "./build/pdfmake.js"
+    },
+    "./build/*.js": "./build/*.js",
+    "./build/*.map": "./build/*.map",
+    "./build/fonts/Roboto/*": "./build/fonts/Roboto/*",
+    "./build/*": "./build/*.js",
+    "./fonts/*.js": "./fonts/*.js",
+    "./fonts/Roboto/*": "./fonts/Roboto/*",
+    "./fonts/*": "./fonts/*.js",
+    "./standard-fonts/*.js": "./standard-fonts/*.js",
+    "./standard-fonts/*": "./standard-fonts/*.js",
+    "./js": "./js/pdfmake.node.cjs",
+    "./js/index": "./js/pdfmake.node.cjs",
+    "./js/index.js": "./js/pdfmake.node.cjs",
+    "./src": "./src/index.js",
+    "./src/*.js": "./src/*.js",
+    "./src/*.cjs": "./src/*.cjs",
+    "./src/*": "./src/*.js",
+    "./*": "./*",
+    "./interfaces": {
+      "types": "./interfaces.d.ts"
+    },
+    "./interfaces.js": {
+      "types": "./interfaces.d.ts"
+    }
+  },
   "directories": {
     "test": "tests"
   },
   "dependencies": {
     "@noble/hashes": "^2.4.0",
     "@pdfmake/svg-to-pdfkit": "~0.2.0",
-    "linebreak": "^2.0.0",
+    "linebreak": "^2.1.0",
     "pdfkit": "^0.21.0",
     "xmldoc": "^2.0.3",
     "@types/pdfkit": "^0.17.6"
   },
   "devDependencies": {
-    "@babel/core": "^7.29.7",
-    "@babel/preset-env": "^7.29.7",
     "@eslint/js": "^10.0.1",
-    "babel-loader": "^10.1.1",
     "brfs": "^2.0.2",
     "buffer": "^6.0.3",
-    "core-js": "^3.49.0",
-    "eslint": "^10.4.1",
+    "eslint": "^10.16.0",
     "eslint-plugin-jsdoc": "^62.9.0",
-    "expose-loader": "^5.0.1",
     "file-saver": "^2.0.5",
-    "globals": "^17.6.0",
-    "mocha": "^12.0.3",
+    "globals": "^17.15.0",
     "npm-run-all": "^4.1.5",
-    "process": "^0.11.10",
-    "rewire": "^9.0.1",
-    "sinon": "^22.0.0",
-    "source-map-loader": "^5.0.0",
-    "terser-webpack-plugin": "^5.6.1",
-    "typescript": "~5.9.3",
-    "webpack": "^5.107.2",
-    "webpack-cli": "^7.0.3"
+    "rolldown": "^1.4.0",
+    "vitest": "^4.1.12",
+    "typescript": "~5.9.3"
   },
   "engines": {
     "node": ">=20.19.0"
   },
   "scripts": {
-    "test": "run-s schema:check build mocha lint",
+    "test": "run-s schema:check build test:all lint",
     "build": "run-s build:clean build:node build:browser build:standard-fonts build:fonts build:vfs build:types",
     "build:clean": "node scripts/build-tasks.cjs clean",
-    "build:node": "node scripts/build-tasks.cjs node",
-    "build:browser": "webpack",
+    "build:node": "rolldown --config rolldown.node.config.mjs",
+    "build:browser": "rolldown --config rolldown.browser.config.mjs",
     "build:vfs": "node build-vfs.js \"./fonts/Roboto\"",
     "build:examples": "node build-examples.js",
     "build:standard-fonts": "node build-standard-fonts.js",
     "build:fonts": "node scripts/build-tasks.cjs fonts",
     "lint": "eslint \"./src/**/*.js\" \"./tests/**/*.js\" \"./examples/**/*.js\" \"./standard-fonts/**/*.js\" \"./fonts/**/*.js\"",
-    "mocha": "mocha --reporter spec \"./tests/**/*.spec.js\"",
+    "test:all": "vitest run",
+    "test:src": "vitest run --project unit --project integration",
     "playground": "run-s build:playground playground:serve",
     "build:playground": "npm --prefix dev-playground ci && node scripts/build-playground.cjs",
     "playground:serve": "node dev-playground/server.js",

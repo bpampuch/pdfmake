@@ -1,6 +1,5 @@
-const assert = require('assert');
-
-const { stringifyNode } = require('../../../js/helpers/node');
+import assert from 'node:assert';
+import { stringifyNode } from '../../../src/helpers/node.js';
 
 describe('helpers/node', function () {
 

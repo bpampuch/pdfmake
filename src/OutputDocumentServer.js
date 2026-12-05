@@ -1,4 +1,4 @@
-import OutputDocument from './OutputDocument';
+import OutputDocument from './OutputDocument.js';
 import fs from 'fs';
 import { pipeline } from 'stream/promises';
 

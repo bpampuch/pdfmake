@@ -1,8 +1,5 @@
-'use strict';
-
-var assert = require('assert');
-
-var ColumnCalculator = require('../../js/columnCalculator').default;
+import assert from 'node:assert';
+import ColumnCalculator from '../../src/columnCalculator.js';
 
 describe('ColumnCalculator', function () {
 	describe('measureMinMax', function () {

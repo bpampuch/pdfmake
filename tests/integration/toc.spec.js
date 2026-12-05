@@ -1,9 +1,7 @@
-'use strict';
-
-var assert = require('assert');
-var IntegrationTestHelper = require('./integrationTestHelper');
-var LayoutBuilder = require('../../js/LayoutBuilder').default;
-var Renderer = require('../../js/Renderer').default;
+import assert from 'node:assert';
+import IntegrationTestHelper from './integrationTestHelper.js';
+import LayoutBuilder from '../../src/LayoutBuilder.js';
+import Renderer from '../../src/Renderer.js';
 
 describe('Integration test: oversized table of contents entries', function () {
 	var originalTryLayout;
