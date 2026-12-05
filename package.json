@@ -2,9 +2,35 @@
   "name": "pdfmake",
   "version": "0.3.16",
   "description": "Client/server side PDF printing in pure JavaScript",
-  "main": "js/index.js",
-  "esnext": "src/index.js",
+  "main": "js/pdfmake.node.cjs",
   "browser": "build/pdfmake.js",
+  "exports": {
+    ".": {
+      "browser": "./build/pdfmake.js",
+      "node": {
+        "import": "./js/pdfmake.node.mjs",
+        "require": "./js/pdfmake.node.cjs"
+      },
+      "default": "./build/pdfmake.js"
+    },
+    "./build/*.js": "./build/*.js",
+    "./build/*.map": "./build/*.map",
+    "./build/fonts/Roboto/*": "./build/fonts/Roboto/*",
+    "./build/*": "./build/*.js",
+    "./fonts/*.js": "./fonts/*.js",
+    "./fonts/Roboto/*": "./fonts/Roboto/*",
+    "./fonts/*": "./fonts/*.js",
+    "./standard-fonts/*.js": "./standard-fonts/*.js",
+    "./standard-fonts/*": "./standard-fonts/*.js",
+    "./js": "./js/pdfmake.node.cjs",
+    "./js/index": "./js/pdfmake.node.cjs",
+    "./js/index.js": "./js/pdfmake.node.cjs",
+    "./src": "./src/index.js",
+    "./src/*.js": "./src/*.js",
+    "./src/*.cjs": "./src/*.cjs",
+    "./src/*": "./src/*.js",
+    "./*": "./*"
+  },
   "directories": {
     "test": "tests"
   },
@@ -16,28 +42,17 @@
     "xmldoc": "^2.0.3"
   },
   "devDependencies": {
-    "@babel/cli": "^7.29.7",
-    "@babel/core": "^7.29.7",
-    "@babel/preset-env": "^7.29.7",
     "@eslint/js": "^10.0.1",
-    "babel-loader": "^10.1.1",
     "brfs": "^2.0.2",
     "buffer": "^6.0.3",
-    "core-js": "^3.49.0",
     "eslint": "^10.4.1",
     "eslint-plugin-jsdoc": "^62.9.0",
-    "expose-loader": "^5.0.1",
     "file-saver": "^2.0.5",
     "globals": "^17.6.0",
     "npm-run-all": "^4.1.5",
-    "process": "^0.11.10",
+    "rolldown": "^1.3.4",
     "shx": "^0.4.0",
-    "source-map-loader": "^5.0.0",
-    "string-replace-webpack-plugin": "^0.1.3",
-    "terser-webpack-plugin": "^5.6.1",
-    "vitest": "^4.1.9",
-    "webpack": "^5.107.2",
-    "webpack-cli": "^7.0.3"
+    "vitest": "^4.1.9"
   },
   "engines": {
     "node": ">=20.19.0"
@@ -46,8 +61,8 @@
     "test": "run-s build test:all lint",
     "build": "run-s build:clean build:node build:browser build:standard-fonts build:fonts build:vfs",
     "build:clean": "shx rm -rf js build",
-    "build:node": "babel src --out-dir js",
-    "build:browser": "webpack",
+    "build:node": "rolldown --config rolldown.node.config.mjs",
+    "build:browser": "rolldown --config rolldown.browser.config.mjs",
     "build:vfs": "node build-vfs.js \"./fonts/Roboto\"",
     "build:examples": "node build-examples.js",
     "build:standard-fonts": "node build-standard-fonts.js",

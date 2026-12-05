@@ -76,6 +76,13 @@ pdfmake.createPdf(docDefinition).write('document.pdf').catch(console.error);
 
 Run `node example.js` to create `document.pdf` in the current directory.
 
+For an ES module (`.mjs` or `"type": "module"`), use these imports:
+
+```js
+import pdfmake from 'pdfmake';
+import Roboto from 'pdfmake/fonts/Roboto';
+```
+
 ### Browser
 
 Save the following as `index.html` next to your `node_modules` directory and open it in a browser.

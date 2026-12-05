@@ -4,7 +4,7 @@ var express = require('express');
 var path = require('path');
 var bodyParser = require('body-parser');
 
-var pdfmake = require('../js/index');
+var pdfmake = require('..');
 
 var app = express();
 

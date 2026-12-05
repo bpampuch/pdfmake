@@ -1,6 +1,6 @@
 const normalizeFilename = filename => {
-	if (filename.indexOf(__dirname) === 0) {
-		filename = filename.substring(__dirname.length);
+	if (filename.indexOf(import.meta.dirname) === 0) {
+		filename = filename.substring(import.meta.dirname.length);
 	}
 
 	if (filename.indexOf('/') === 0) {

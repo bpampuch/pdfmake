@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Switched Node.js and browser builds to Rolldown
+- Added a native Node.js ESM entry
+
 ## 0.3.16 - 2026-12-04
 
 - Added `pdfmake.setUrlResourceConcurrency(concurrency)` to limit concurrent URL resource downloads per document (default: `5`)

@@ -25,6 +25,13 @@ export default defineConfig({
 					name: { label: 'browser', color: 'green' },
 					include: ['tests/browser/**/*.spec.js']
 				}
+			},
+			{
+				extends: true,
+				test: {
+					name: { label: 'node', color: 'green' },
+					include: ['tests/node/**/*.spec.js']
+				}
 			}
 		]
 	}
