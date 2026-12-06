@@ -3,6 +3,9 @@ import assert from 'node:assert';
 
 const require = createRequire(import.meta.url);
 var pdfmake = require('../../build/pdfmake.js');
+pdfmake.setUrlAccessPolicy(() => false);
+// The browser bundle runs in Node.js for this test.
+pdfmake.localAccessPolicy = () => false;
 pdfmake.addVirtualFileSystem(require('../../build/vfs_fonts.js'));
 
 describe('Browser unbreakable overflow policy', function () {

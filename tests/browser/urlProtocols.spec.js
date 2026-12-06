@@ -4,6 +4,8 @@ import fs from 'node:fs';
 
 const require = createRequire(import.meta.url);
 var pdfmake = require('../../build/pdfmake.js');
+// The browser bundle runs in Node.js for this test.
+pdfmake.localAccessPolicy = () => false;
 
 describe('Browser URL protocols', function () {
 	it('should embed an image downloaded by a custom protocol handler', async function () {
