@@ -1018,4 +1018,28 @@ describe('Integration test: tables', function () {
 		assert.ok(findFillIndex(lastItems, '#0000ff') < findLineIndex(lastItems, 'Nested'));
 	});
 
+	it('does not draw default borders on spanned cells when the span cell border array leaves sides out (#2817)', function () {
+		var borderLines = function (spanCell, rowSpan) {
+			var body = rowSpan
+				? [[{}, spanCell, 'B'], [{}, {}, 'C']]
+				: [[{}, { text: '', border: [] }], [spanCell, {}]];
+			var pages = testHelper.renderPages('A6', { content: [{ table: { widths: rowSpan ? ['30%', '30%', '30%'] : ['50%', '50%'], body } }] });
+			return pages[0].items.filter(entry => entry.type === 'vector' && entry.item.type === 'line')
+				.map(entry => [entry.item.x1, entry.item.y1, entry.item.x2, entry.item.y2].join(','))
+				.sort();
+		};
+
+		[false, true].forEach(function (rowSpan) {
+			var span = rowSpan ? { rowSpan: 2 } : { colSpan: 2 };
+			assert.deepStrictEqual(
+				borderLines({ text: '', border: [], ...span }, rowSpan),
+				borderLines({ text: '', border: [false, false, false, false], ...span }, rowSpan)
+			);
+			assert.deepStrictEqual(
+				borderLines({ text: '', border: [true, true], ...span }, rowSpan),
+				borderLines({ text: '', border: [true, true, false, false], ...span }, rowSpan)
+			);
+		});
+	});
+
 });

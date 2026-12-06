@@ -64,29 +64,28 @@ class TableProcessor {
 					if (cell.border) {
 						let rowSpan = cell.rowSpan || 1;
 						let colSpan = cell.colSpan || 1;
+						// a side left out of the border array is not drawn for this cell,
+						// so the spanned cells must not fall back to the default border either
+						let border = [0, 1, 2, 3].map(i => cell.border[i] ?? false);
 
 						for (let rowOffset = 0; rowOffset < rowSpan; rowOffset++) {
 							// set left border
-							if (cell.border[0] !== undefined && rowOffset > 0) {
-								setBorder(rowIndex + rowOffset, colIndex, 0, cell.border[0]);
+							if (rowOffset > 0) {
+								setBorder(rowIndex + rowOffset, colIndex, 0, border[0]);
 							}
 
 							// set right border
-							if (cell.border[2] !== undefined) {
-								setBorder(rowIndex + rowOffset, colIndex + colSpan - 1, 2, cell.border[2]);
-							}
+							setBorder(rowIndex + rowOffset, colIndex + colSpan - 1, 2, border[2]);
 						}
 
 						for (let colOffset = 0; colOffset < colSpan; colOffset++) {
 							// set top border
-							if (cell.border[1] !== undefined && colOffset > 0) {
-								setBorder(rowIndex, colIndex + colOffset, 1, cell.border[1]);
+							if (colOffset > 0) {
+								setBorder(rowIndex, colIndex + colOffset, 1, border[1]);
 							}
 
 							// set bottom border
-							if (cell.border[3] !== undefined) {
-								setBorder(rowIndex + rowSpan - 1, colIndex + colOffset, 3, cell.border[3]);
-							}
+							setBorder(rowIndex + rowSpan - 1, colIndex + colOffset, 3, border[3]);
 						}
 					}
 				}
