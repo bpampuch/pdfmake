@@ -43,7 +43,6 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "brfs": "^2.0.2",
     "buffer": "^6.0.3",
     "eslint": "^10.16.0",
     "eslint-plugin-jsdoc": "^62.9.0",
@@ -51,7 +50,6 @@
     "globals": "^17.15.0",
     "npm-run-all": "^4.1.5",
     "rolldown": "^1.4.0",
-    "shx": "^0.4.0",
     "vitest": "^4.1.12"
   },
   "engines": {
@@ -60,13 +58,13 @@
   "scripts": {
     "test": "run-s build test:all lint",
     "build": "run-s build:clean build:node build:browser build:standard-fonts build:fonts build:vfs",
-    "build:clean": "shx rm -rf js build",
+    "build:clean": "node -e \"for (const dir of ['js', 'build']) require('node:fs').rmSync(dir, { recursive: true, force: true })\"",
     "build:node": "rolldown --config rolldown.node.config.mjs",
     "build:browser": "rolldown --config rolldown.browser.config.mjs",
     "build:vfs": "node build-vfs.js \"./fonts/Roboto\"",
     "build:examples": "node build-examples.js",
     "build:standard-fonts": "node build-standard-fonts.js",
-    "build:fonts": "shx mkdir -p build/fonts && shx mkdir -p build/fonts/Roboto && shx cp -r fonts/Roboto/*.* build/fonts/Roboto && brfs \"./src/browser-extensions/fonts/Roboto.js\" > build/fonts/Roboto.js",
+    "build:fonts": "node build-fonts.js",
     "lint": "eslint \"./src/**/*.js\" \"./tests/**/*.js\" \"./examples/**/*.js\" \"./standard-fonts/**/*.js\" \"./fonts/**/*.js\"",
     "test:all": "vitest run",
     "test:src": "vitest run --project unit --project integration",
