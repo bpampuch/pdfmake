@@ -9,24 +9,14 @@ import StyleContextStack from './StyleContextStack.js';
 const splitWords = text => {
 	const words = [];
 	const breaker = new LineBreaker(text);
-	let last = 0;
 	let bk;
 
 	while ((bk = breaker.nextBreak())) {
-		const word = text.slice(last, bk.position);
-
-		// linebreak 2.0.0 does not mark a hard break at the end of the text as required.
-		// A newer version will fix this.
-		if (word.match(/\r?\n$|\r$/)) {
-			bk.required = true;
-		}
-
 		const result = { end: bk.position };
 		if (bk.required) {
 			result.lineEnd = true;
 		}
 		words.push(result);
-		last = bk.position;
 	}
 
 	return words;

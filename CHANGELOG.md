@@ -4,6 +4,7 @@
 
 - Switched Node.js and browser builds to Rolldown
 - Added a native Node.js ESM entry
+- Updated linebreak to 2.2.0 for faster line breaking
 
 ## 0.3.16 - 2026-12-04
 
