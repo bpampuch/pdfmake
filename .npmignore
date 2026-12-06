@@ -14,5 +14,6 @@ vitest.config.mjs
 build-fonts.js
 build-standard-fonts.js
 build-examples.js
+check-compatibility.mjs
 rolldown.browser.config.mjs
 rolldown.node.config.mjs

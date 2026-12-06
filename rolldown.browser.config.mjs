@@ -4,7 +4,7 @@ import pkg from './package.json' with {type: 'json'};
 
 const banner = `/*! ${pkg.name} v${pkg.version}, @license ${pkg.license}, @link ${pkg.homepage} */`;
 
-const supportedBrowsers = {
+export const supportedBrowsers = {
 	'chrome': '109',
 	'edge': '109',
 	'firefox': '115',

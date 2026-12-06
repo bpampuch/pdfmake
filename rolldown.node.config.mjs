@@ -1,7 +1,7 @@
 import { isAbsolute } from 'node:path';
 import { defineConfig } from 'rolldown';
 
-const supportedNode = {
+export const supportedNode = {
 	'node': '20.19'
 };
 

@@ -44,6 +44,7 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "buffer": "^6.0.3",
+    "es-check": "^9.9.1",
     "eslint": "^10.16.0",
     "eslint-plugin-jsdoc": "^62.9.0",
     "file-saver": "^2.0.5",
@@ -56,7 +57,7 @@
     "node": ">=20.19.0"
   },
   "scripts": {
-    "test": "run-s build test:all lint",
+    "test": "run-s build test:compat test:all lint",
     "build": "run-s build:clean build:node build:browser build:standard-fonts build:fonts build:vfs",
     "build:clean": "node -e \"for (const dir of ['js', 'build']) require('node:fs').rmSync(dir, { recursive: true, force: true })\"",
     "build:node": "rolldown --config rolldown.node.config.mjs",
@@ -67,6 +68,7 @@
     "build:fonts": "node build-fonts.js",
     "lint": "eslint \"./src/**/*.js\" \"./tests/**/*.js\" \"./examples/**/*.js\" \"./standard-fonts/**/*.js\" \"./fonts/**/*.js\"",
     "test:all": "vitest run",
+    "test:compat": "node check-compatibility.mjs",
     "test:src": "vitest run --project unit --project integration",
     "playground": "node dev-playground/server.js"
   },
