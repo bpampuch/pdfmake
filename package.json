@@ -11,7 +11,7 @@
         "import": "./js/pdfmake.node.mjs",
         "require": "./js/pdfmake.node.cjs"
       },
-      "default": "./build/pdfmake.js"
+      "default": "./js/pdfmake.node.cjs"
     },
     "./build/*.js": "./build/*.js",
     "./build/*.map": "./build/*.map",
