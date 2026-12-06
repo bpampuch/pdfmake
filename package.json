@@ -46,7 +46,7 @@
     "buffer": "^6.0.3",
     "es-check": "^9.9.1",
     "eslint": "^10.16.0",
-    "eslint-plugin-jsdoc": "^62.9.0",
+    "eslint-plugin-jsdoc": "^62.9.0 || ^65.7.2",
     "file-saver": "^2.0.5",
     "globals": "^17.15.0",
     "npm-run-all": "^4.1.5",
