@@ -29,23 +29,6 @@ const pdfkitIccProfile = {
 	}
 };
 
-const fileSaverCompatibility = {
-	name: 'filesaver-compatibility',
-	transform(code, id) {
-		const filename = id.replaceAll('\\', '/');
-		if (!filename.endsWith('/FileSaver.min.js')) {
-			return;
-		}
-
-		// temporary bugfix for FileSaver: added hack for mobile device support, see https://github.com/bpampuch/pdfmake/issues/1664
-		// waiting to merge and release PR https://github.com/eligrey/FileSaver.js/pull/533
-		const source = new RolldownMagicString(code)
-			.replace('"download"in HTMLAnchorElement.prototype', '(typeof HTMLAnchorElement !== "undefined" && "download" in HTMLAnchorElement.prototype)');
-
-		return { code: source.toString(), map: source.generateMap({ source: id, includeContent: true }) };
-	}
-};
-
 export default defineConfig({
 	input: './src/browser-extensions/pdfMake.js',
 	platform: 'browser',
@@ -65,7 +48,7 @@ export default defineConfig({
 			Buffer: ['buffer/', 'Buffer']
 		}
 	},
-	plugins: [pdfkitIccProfile, fileSaverCompatibility],
+	plugins: [pdfkitIccProfile],
 	output: [
 		{
 			file: './build/pdfmake.js',

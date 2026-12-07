@@ -1,5 +1,4 @@
 import OutputDocument from '../OutputDocument.js';
-import { saveAs } from 'file-saver';
 
 /**
  * @returns {Window}
@@ -31,7 +30,18 @@ class OutputDocumentBrowser extends OutputDocument {
 	 */
 	async download(filename = 'file.pdf') {
 		const blob = await this.getBlob();
-		saveAs(blob, filename);
+
+		const link = document.createElement('a');
+		const url = URL.createObjectURL(blob);
+		link.href = url;
+		link.download = filename || 'file.pdf';
+
+		try {
+			link.click();
+		} finally {
+			// give the browser time to start reading the download before releasing the URL
+			setTimeout(() => URL.revokeObjectURL(url), 40000);
+		}
 	}
 
 	/**
@@ -44,9 +54,7 @@ class OutputDocumentBrowser extends OutputDocument {
 		}
 		const blob = await this.getBlob();
 		try {
-			let urlCreator = window.URL || window.webkitURL;
-			let pdfUrl = urlCreator.createObjectURL(blob);
-			win.location.href = pdfUrl;
+			win.location.href = URL.createObjectURL(blob);
 		} catch (e) {
 			win.close();
 			throw e;

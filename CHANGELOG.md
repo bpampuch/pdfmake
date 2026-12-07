@@ -5,6 +5,7 @@
 - Switched Node.js and browser builds to Rolldown
 - Added a native Node.js ESM entry
 - Updated linebreak to 2.2.0 for faster line breaking
+- `download()` now uses native browser APIs available in all supported browsers, so FileSaver was removed
 
 ## 0.3.16 - 2026-12-04
 
