@@ -47,19 +47,6 @@ class OutputDocumentBrowser extends OutputDocument {
 			let urlCreator = window.URL || window.webkitURL;
 			let pdfUrl = urlCreator.createObjectURL(blob);
 			win.location.href = pdfUrl;
-
-			/* temporarily disabled
-			if (win === window) {
-				return;
-			} else {
-				setTimeout(() => {
-					if (win.window === null) { // is closed by AdBlock
-						window.location.href = pdfUrl; // open in actual window
-					}
-					return;
-				}, 500);
-			}
-			*/
 		} catch (e) {
 			win.close();
 			throw e;
