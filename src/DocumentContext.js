@@ -440,6 +440,11 @@ class DocumentContext extends EventEmitter {
 		}
 		if (y !== undefined && y !== null) {
 			this.y = this.y + y;
+			if (y < 0) {
+				// (more space below a node moved up; a node moved down keeps the space of the current
+				// position, so that it is drawn where it overflows, e.g. in a header or footer)
+				this.availableHeight = this.availableHeight - y;
+			}
 		}
 	}
 
