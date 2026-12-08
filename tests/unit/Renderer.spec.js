@@ -131,8 +131,8 @@ describe('Renderer', function () {
 			], pdfDocument, {}, { fontSize: 12 });
 
 			assert.equal(pages.length, 2);
-			assert(pages[1].items.some(item => item.type === 'line' && item.item._node === heading));
-			assert(pages[1].items.some(item => item.type === 'image'));
+			assert.ok(pages[1].items.some(item => item.type === 'line' && item.item._node === heading));
+			assert.ok(pages[1].items.some(item => item.type === 'image'));
 			var tocLine = pages[0].items.find(item => item.type === 'line' && item.item._pageNodeRef === heading).item;
 			renderer.renderLine(tocLine, tocLine.x, tocLine.y);
 			assert.equal(pdfDocument.text.mock.calls[0][0], '2');
@@ -152,7 +152,7 @@ describe('Renderer', function () {
 			assert.equal(pdfDocument.text.mock.calls[1][1], 30);
 			var baselineY = 50 + (20 - inlines[1].fontSize) * 0.8;
 			var shift = inlines[1].fontSize * (position === 'sub' ? 0.35 : -0.75);
-			assert(Math.abs(pdfDocument.text.mock.calls[1][2] - (baselineY + shift)) < 1e-10);
+			assert.ok(Math.abs(pdfDocument.text.mock.calls[1][2] - (baselineY + shift)) < 1e-10);
 		});
 	});
 });

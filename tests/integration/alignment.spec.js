@@ -140,7 +140,7 @@ describe('Integration test: alignment', function () {
 			assert.equal(justified.inlines[1].justifyShift, 0);
 
 			var last = justified.inlines[justified.inlines.length - 1];
-			assert(Math.abs(last.x + last.width - last.trailingCut - justified.maxWidth) < 1e-8);
+			assert.ok(Math.abs(last.x + last.width - last.trailingCut - justified.maxWidth) < 1e-8);
 		});
 	});
 
@@ -165,17 +165,17 @@ describe('Integration test: alignment', function () {
 			var firstLine = lines[0];
 			assert.equal(firstLine.inlines[0].text, example.prefix[0].text);
 			assert.equal(firstLine.inlines[1].text, example.prefix[1].text);
-			assert(Math.abs(firstLine.inlines[1].x - firstLine.inlines[0].x - firstLine.inlines[0].width) < 1e-8);
+			assert.ok(Math.abs(firstLine.inlines[1].x - firstLine.inlines[0].x - firstLine.inlines[0].width) < 1e-8);
 
 			var lastInline = firstLine.inlines[firstLine.inlines.length - 1];
 			var availableWidth = sizes.A6[0] - testHelper.MARGINS.left - testHelper.MARGINS.right;
-			assert(Math.abs(lastInline.x + lastInline.width - lastInline.trailingCut - availableWidth) < 1e-8);
+			assert.ok(Math.abs(lastInline.x + lastInline.width - lastInline.trailingCut - availableWidth) < 1e-8);
 			var firstJustifiedIndex = 2;
 			if (example.prefix[1].text === '') {
 				assert.equal(firstLine.inlines[2].x, firstLine.inlines[1].x);
 				firstJustifiedIndex = 3;
 			}
-			assert(firstLine.inlines[firstJustifiedIndex].justifyShift > 0);
+			assert.ok(firstLine.inlines[firstJustifiedIndex].justifyShift > 0);
 
 			assert.equal(lines[1].inlines[0].x, 0);
 			assert.equal(lines[1].inlines[0].justifyShift, undefined);
@@ -208,13 +208,13 @@ describe('Integration test: alignment', function () {
 					assert.equal(line.y, leftLine.y);
 					assert.deepEqual(line.inlines.map(inline => inline.text), leftLine.inlines.map(inline => inline.text));
 					line.inlines.forEach(function (inline, index) {
-						assert(Number.isFinite(inline.x));
+						assert.ok(Number.isFinite(inline.x));
 						if (line.lastLineInParagraph || line.newLineForced) {
 							assert.equal(inline.x, leftLine.inlines[index].x);
 							assert.equal(inline.justifyShift, undefined);
 						} else if (index && line.inlines[index - 1].noNewLine) {
 							var previous = line.inlines[index - 1];
-							assert(Math.abs(inline.x - previous.x - previous.width) < 1e-8);
+							assert.ok(Math.abs(inline.x - previous.x - previous.width) < 1e-8);
 						}
 					});
 				});
@@ -259,15 +259,15 @@ describe('Integration test: alignment', function () {
 					assert.equal(line.y, leftLine.y);
 					assert.deepEqual(line.inlines.map(inline => inline.text), leftLine.inlines.map(inline => inline.text));
 					line.inlines.forEach(function (inline, index) {
-						assert(Number.isFinite(inline.x));
+						assert.ok(Number.isFinite(inline.x));
 						if (index && line.inlines[index - 1].noNewLine) {
 							var previous = line.inlines[index - 1];
-							assert(Math.abs(inline.x - previous.x - previous.width) < 1e-8);
+							assert.ok(Math.abs(inline.x - previous.x - previous.width) < 1e-8);
 						}
 					});
 					if (line.inlines[0].alignment === 'justify' && !line.lastLineInParagraph && !line.newLineForced) {
 						var last = line.inlines[line.inlines.length - 1];
-						assert(Math.abs(last.x + last.width - last.trailingCut - line.maxWidth) < 1e-8);
+						assert.ok(Math.abs(last.x + last.width - last.trailingCut - line.maxWidth) < 1e-8);
 					}
 				});
 			});

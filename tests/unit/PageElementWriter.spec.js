@@ -209,7 +209,7 @@ describe('PageElementWriter', function () {
 		});
 
 		it('should begin a new transaction only once', function () {
-			assert(pew.transactionLevel === 0);
+			assert.ok(pew.transactionLevel === 0);
 			pew.beginUnbreakableBlock();
 			var transactionCtx = pew.transactionContext;
 
@@ -352,13 +352,13 @@ describe('PageElementWriter', function () {
 			assert.equal(ctx.pages[0].items[6].item.marker, 'rep');
 			assert.equal(ctx.pages[0].items[7].item.marker, 'rep');
 			assert.equal(ctx.pages[0].items[8].item.marker, 'rep');
-			assert(!ctx.pages[0].items[9].item.marker);
+			assert.ok(!ctx.pages[0].items[9].item.marker);
 
 			assert.equal(ctx.pages[1].items[0].item.marker, 'rep');
 			assert.equal(ctx.pages[1].items[1].item.marker, 'rep');
 			assert.equal(ctx.pages[1].items[2].item.marker, 'rep');
 			assert.equal(ctx.pages[1].items[2].item.y, MARGINS.top + 2 * AVAILABLE_HEIGHT / 10);
-			assert(!ctx.pages[1].items[3].item.marker);
+			assert.ok(!ctx.pages[1].items[3].item.marker);
 			assert.equal(ctx.pages[1].items[3].item.y, ctx.pages[1].items[2].item.y + AVAILABLE_HEIGHT / 10);
 		});
 
@@ -397,7 +397,7 @@ describe('PageElementWriter', function () {
 			assert.equal(ctx.pages[1].items[0].item.y, MARGINS.top);
 			assert.equal(ctx.pages[1].items[1].item.marker, 'rep2');
 			assert.equal(ctx.pages[1].items[1].item.y, MARGINS.top + 50);
-			assert(!ctx.pages[1].items[2].item.marker);
+			assert.ok(!ctx.pages[1].items[2].item.marker);
 			assert.equal(ctx.pages[1].items[2].item.y, MARGINS.top + 50 + 60);
 		});
 

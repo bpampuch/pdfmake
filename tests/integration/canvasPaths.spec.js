@@ -33,7 +33,7 @@ describe('Integration test: canvas paths (#1290)', function () {
 		} finally {
 			document.moveTo = original;
 		}
-		assert(points.length > 0);
+		assert.ok(points.length > 0);
 		for (let i = 0; i < points.length; i += 2) {
 			assert.deepStrictEqual(points[i], points[i + 1]);
 		}
@@ -79,10 +79,10 @@ describe('Integration test: canvas paths (#1290)', function () {
 			var helper = new IntegrationTestHelper();
 			var node = { canvas: [{ type: 'path', d: testCase.d }] };
 			var pages = helper.renderPages('A4', { content: [node, { text: 'AFTER' }] });
-			assert(Math.abs(node._minWidth - testCase.width) < 1e-8);
-			assert(Math.abs(node._minHeight - testCase.height) < 1e-8);
+			assert.ok(Math.abs(node._minWidth - testCase.width) < 1e-8);
+			assert.ok(Math.abs(node._minHeight - testCase.height) < 1e-8);
 			var text = pages[0].items.find(item => item.type === 'line').item;
-			assert(Math.abs(text.y - (40 + testCase.height)) < 1e-8);
+			assert.ok(Math.abs(text.y - (40 + testCase.height)) < 1e-8);
 		});
 	});
 
@@ -105,7 +105,7 @@ describe('Integration test: canvas paths (#1290)', function () {
 			{ text: 'AFTER' }
 		] });
 		assert.equal(pages.length, 2);
-		assert(pages[1].items.some(item => item.type === 'vector' && item.item.type === 'path'));
+		assert.ok(pages[1].items.some(item => item.type === 'vector' && item.item.type === 'path'));
 		assert.equal(pages[1].items.find(item => item.type === 'line').item.y, 140);
 	});
 });

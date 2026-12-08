@@ -284,11 +284,11 @@ describe('DocumentContext', function () {
 		});
 
 		it('should return true if there is still some space left on the page', function () {
-			assert(pc.moveDown(123));
+			assert.ok(pc.moveDown(123));
 		});
 
 		it('should return false if there\'s no space left after the operation', function () {
-			assert(!pc.moveDown(1200));
+			assert.ok(!pc.moveDown(1200));
 		});
 	});
 

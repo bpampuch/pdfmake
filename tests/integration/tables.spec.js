@@ -87,7 +87,7 @@ describe('Integration test: tables', function () {
 				var tableWidth = 80 + 2 * TABLE_PADDING_X + 2 * TABLE_BORDER_STRENGTH;
 				var freeWidth = sizes.A6[0] - 80 - 13 - 27 - tableWidth;
 				var offset = alignment === 'center' ? freeWidth / 2 : (alignment === 'right' ? freeWidth : 0);
-				assert(pages.length > 1);
+				assert.ok(pages.length > 1);
 				pages.forEach(function (page) {
 					var lines = page.items.filter(node => node.type === 'line');
 					lines.forEach(function (node) {
@@ -96,8 +96,8 @@ describe('Integration test: tables', function () {
 					});
 					var borders = page.items.filter(node => node.type === 'vector' && node.item.type === 'line');
 					borders.forEach(function (node) {
-						assert(node.item.x1 >= 40 + 13 + offset);
-						assert(node.item.x2 <= 40 + 13 + offset + tableWidth);
+						assert.ok(node.item.x1 >= 40 + 13 + offset);
+						assert.ok(node.item.x2 <= 40 + 13 + offset + tableWidth);
 					});
 				});
 			});
@@ -142,10 +142,10 @@ describe('Integration test: tables', function () {
 		left.forEach(function (node, index) {
 			var item = centered[index].item;
 			if (node.type === 'line' || node.item.type === 'rect') {
-				assert(Math.abs(item.x - node.item.x - offset) < 0.000001);
+				assert.ok(Math.abs(item.x - node.item.x - offset) < 0.000001);
 			} else {
-				assert(Math.abs(item.x1 - node.item.x1 - offset) < 0.000001);
-				assert(Math.abs(item.x2 - node.item.x2 - offset) < 0.000001);
+				assert.ok(Math.abs(item.x1 - node.item.x1 - offset) < 0.000001);
+				assert.ok(Math.abs(item.x2 - node.item.x2 - offset) < 0.000001);
 			}
 		});
 	});
@@ -182,13 +182,13 @@ describe('Integration test: tables', function () {
 			page.items.filter(node => node.type === 'line').forEach(function (node) {
 				var isAfter = node.item.inlines[0].text === 'After';
 				var expected = origins.map(x => x + (isAfter ? 0 : offset + 5));
-				assert(expected.some(x => Math.abs(x - node.item.x) < 0.000001), 'Unexpected x: ' + node.item.x);
+				assert.ok(expected.some(x => Math.abs(x - node.item.x) < 0.000001), 'Unexpected x: ' + node.item.x);
 				if (node.item.x > origins[1]) {
 					foundSecondColumn = true;
 				}
 			});
 		});
-		assert(foundSecondColumn);
+		assert.ok(foundSecondColumn);
 	});
 
 	it('renders a simple table', function () {
@@ -344,7 +344,7 @@ describe('Integration test: tables', function () {
 						};
 					}
 					var pages = testHelper.renderPages('A6', { content: [nested] });
-					assert(pages.length > 2);
+					assert.ok(pages.length > 2);
 					pages.forEach(function (page) {
 						var lines = page.items.filter(node => node.type === 'line');
 						var headers = lines.filter(node => /^Inner /.test(node.item.inlines.map(inline => inline.text).join('')));
@@ -356,7 +356,7 @@ describe('Integration test: tables', function () {
 							headers.forEach(function (header) {
 								assert.equal(borders.filter(node => node.item.y1 <= header.item.y &&
 									node.item.y2 >= header.item.y + header.item.getHeight()).length, 2);
-								assert(fills.some(node => node.item.y <= header.item.y &&
+								assert.ok(fills.some(node => node.item.y <= header.item.y &&
 									node.item.y + node.item.h >= header.item.y + header.item.getHeight()));
 							});
 						});
@@ -489,7 +489,7 @@ describe('Integration test: tables', function () {
 		var lines = render(true);
 		assert.equal(lines[1].item.x, baseline[1].item.x);
 		assert.equal(lines[1].item.maxWidth, baseline[1].item.maxWidth);
-		assert(lines.length > baseline.length + 1);
+		assert.ok(lines.length > baseline.length + 1);
 		assert.equal(lines.slice(baseline.length).map(line => line.item.inlines.map(inline => inline.text).join('')).join(''), comment);
 	});
 
@@ -515,8 +515,8 @@ describe('Integration test: tables', function () {
 
 		var lines = getCells(pages, { pageNumber: 0 });
 		var percentageCell = lines.find(line => line.item.inlines.map(inline => inline.text).join('') === 'Percent data');
-		assert(percentageCell);
-		assert(percentageCell.item.getWidth() <= percentageCell.item.maxWidth);
+		assert.ok(percentageCell);
+		assert.ok(percentageCell.item.getWidth() <= percentageCell.item.maxWidth);
 	});
 
 	it('renders a simple table with rowspan', function () {
@@ -583,7 +583,7 @@ describe('Integration test: tables', function () {
 					}
 				});
 
-				assert(pages.length > 1);
+				assert.ok(pages.length > 1);
 				assert.deepEqual(getPageItems(pages), getPageItems(testHelper.renderPages('A4', explicit)));
 				var texts = pages.flatMap(page => page.items.filter(node => node.type === 'line'))
 					.map(node => node.item.inlines.map(inline => inline.text).join(''));
@@ -593,7 +593,7 @@ describe('Integration test: tables', function () {
 					var lines = page.items.filter(node => node.type === 'line');
 					var bottom = Math.max(...lines.map(node => node.item.y + node.item.getHeight()));
 					page.items.filter(node => node.type === 'vector' && node.item.type === 'line').forEach(function (node) {
-						assert(Math.max(node.item.y1, node.item.y2) <= bottom + TABLE_PADDING_Y + TABLE_BORDER_STRENGTH);
+						assert.ok(Math.max(node.item.y1, node.item.y2) <= bottom + TABLE_PADDING_Y + TABLE_BORDER_STRENGTH);
 					});
 				});
 			});

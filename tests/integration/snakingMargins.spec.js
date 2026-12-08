@@ -5,7 +5,7 @@ describe('Integration test: margins in snaking columns', function () {
 	var testHelper = new IntegrationTestHelper();
 
 	function near(actual, expected) {
-		assert(Math.abs(actual - expected) < 1e-8, actual + ' should equal ' + expected);
+		assert.ok(Math.abs(actual - expected) < 1e-8, actual + ' should equal ' + expected);
 	}
 
 	[[15, 0], [0, 10], [15, 10], [-5, 10]].forEach(function (margin) {

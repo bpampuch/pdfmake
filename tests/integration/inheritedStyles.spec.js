@@ -37,7 +37,7 @@ describe('Integration test: inherited styles of reused nodes', function () {
 				var actual = render(true);
 				assert.deepEqual(actual, render(false));
 				actual.forEach(function (page, i) {
-					assert(page.length > 0);
+					assert.ok(page.length > 0);
 					page.forEach(fill => assert.deepEqual(fill, { color: i % 2 ? 'blue' : 'red', opacity: i % 2 ? 0.8 : 0.2 }));
 				});
 			});
@@ -117,8 +117,8 @@ describe('Integration test: inherited styles of reused nodes', function () {
 				},
 				pageBreakBefore: node => node.text === 'MOVE' && node.startPosition.pageNumber === 1
 			});
-			assert(calls.includes(1));
-			assert(calls.includes(2));
+			assert.ok(calls.includes(1));
+			assert.ok(calls.includes(2));
 			assert.equal(pages.length, 2);
 			if (kind === 'table') {
 				assert.deepEqual(fills(pages), [[{ color: 'blue', opacity: 0.8 }], [{ color: 'blue', opacity: 0.8 }]]);

@@ -156,7 +156,7 @@ describe('LayoutBuilder', function () {
 			var pages = builder.layoutDocument(desc, sampleTestProvider);
 
 			assert.equal(pages.length, 1);
-			assert(pages[0].items[0].item.y < pages[0].items[1].item.y);
+			assert.ok(pages[0].items[0].item.y < pages[0].items[1].item.y);
 			assert.equal(pages[0].items[0].item.y + pages[0].items[0].item.getHeight(), pages[0].items[1].item.y);
 		});
 
@@ -187,7 +187,7 @@ describe('LayoutBuilder', function () {
 			var pages = builder.layoutDocument(desc, sampleTestProvider);
 
 			assert.equal(pages.length, 1);
-			assert(pages[0].items.length, 3);
+			assert.ok(pages[0].items.length, 3);
 		});
 
 		it('should span text into lines if theres not enough horizontal space', function () {
@@ -425,7 +425,7 @@ describe('LayoutBuilder', function () {
 			];
 
 			var pages = builder.layoutDocument(desc, sampleTestProvider);
-			assert(pages[0].items.length, 3);
+			assert.ok(pages[0].items.length, 3);
 			assert.equal(pages[0].items[0].item.x, 40);
 			assert.equal(pages[0].items[1].item.x, 40 + 100);
 			assert.equal(pages[0].items[2].item.x, 40 + 100 + 150);
@@ -545,7 +545,7 @@ describe('LayoutBuilder', function () {
 			];
 
 			var pages = builder.layoutDocument(desc, sampleTestProvider);
-			assert(pages[0].items.length, 3);
+			assert.ok(pages[0].items.length, 3);
 			assert.equal(pages[0].items[0].item.x, 40);
 			assert.equal(pages[0].items[1].item.x, 40 + 100);
 			assert.equal(pages[0].items[2].item.x, 40 + 100 + 150);
@@ -575,7 +575,7 @@ describe('LayoutBuilder', function () {
 			];
 
 			var pages = builder.layoutDocument(desc, sampleTestProvider);
-			assert(pages[0].items.length, 3);
+			assert.ok(pages[0].items.length, 3);
 			assert.equal(pages[0].items[0].item.x, 40);
 			assert.equal(pages[0].items[1].item.x, 40 + 4 * 12);
 			assert.equal(pages[0].items[2].item.x, 40 + 4 * 12 + 6 * 12);
@@ -649,7 +649,7 @@ describe('LayoutBuilder', function () {
 			var pageSpace = 400 - 40 - 40;
 			var starWidth = (pageSpace - 50) / 2;
 
-			assert(pages[0].items.length, 3);
+			assert.ok(pages[0].items.length, 3);
 			assert.equal(pages[0].items[0].item.x, 40);
 			assert.equal(pages[0].items[1].item.x, 40 + starWidth);
 			assert.equal(pages[0].items[2].item.x, 40 + starWidth + 50);
@@ -702,7 +702,7 @@ describe('LayoutBuilder', function () {
 
 			var pages = builder.layoutDocument(desc, sampleTestProvider);
 			assert.equal(pages.length, 1);
-			assert(pages[0].items[0].item.getHeight() > 0);
+			assert.ok(pages[0].items[0].item.getHeight() > 0);
 			assert.equal(pages[0].items.length, 2);
 			assert.equal(pages[0].items[0].item.y + pages[0].items[0].item.getHeight(), pages[0].items[1].item.y);
 		});
@@ -789,8 +789,8 @@ describe('LayoutBuilder', function () {
 				var circle = pages[0].items[i + 1].item; // circle is added after line
 				var itemLine = pages[0].items[i].item;
 
-				assert(circle.x < itemLine.x);
-				assert(circle.y > itemLine.y && circle.y < itemLine.y + itemLine.getHeight());
+				assert.ok(circle.x < itemLine.x);
+				assert.ok(circle.y > itemLine.y && circle.y < itemLine.y + itemLine.getHeight());
 			}
 		});
 
@@ -843,13 +843,13 @@ describe('LayoutBuilder', function () {
 			// positioning
 			assert.equal(pages[0].items[0].item.x, pages[0].items[8].item.x);
 			assert.equal(pages[0].items[2].item.x, pages[0].items[4].item.x);
-			assert(pages[0].items[0].item.x < pages[0].items[2].item.x);
+			assert.ok(pages[0].items[0].item.x < pages[0].items[2].item.x);
 
 			// circle positioning
 			var circle = pages[0].items[3].item;
 			var itemLine = pages[0].items[2].item;
-			assert(circle.x < itemLine.x);
-			assert(circle.y > itemLine.y && circle.y < itemLine.y + itemLine.getHeight());
+			assert.ok(circle.x < itemLine.x);
+			assert.ok(circle.y > itemLine.y && circle.y < itemLine.y + itemLine.getHeight());
 		});
 
 		it('if there is enough space left on the page for the circle but not enough for the following line of text, circle should be drawn on the next page, together with the text', function () {
@@ -942,9 +942,9 @@ describe('LayoutBuilder', function () {
 				var itemLine = pages[0].items[1 + 2 * i].item;
 				var numberLine = pages[0].items[2 + 2 * i].item;
 
-				assert(numberLine.x < itemLine.x);
-				assert(numberLine.x + numberLine.getWidth() <= itemLine.x);
-				assert(numberLine.y >= itemLine.y && numberLine.y <= itemLine.y + itemLine.getHeight());
+				assert.ok(numberLine.x < itemLine.x);
+				assert.ok(numberLine.x + numberLine.getWidth() <= itemLine.x);
+				assert.ok(numberLine.y >= itemLine.y && numberLine.y <= itemLine.y + itemLine.getHeight());
 			}
 		});
 
@@ -969,8 +969,8 @@ describe('LayoutBuilder', function () {
 				var paragraphLine = pages[0].items[1 + 2 * i].item;
 				var numberLine = pages[0].items[2 + 2 * i].item;
 
-				assert(numberLine.x < paragraphLine.x);
-				assert(numberLine.x + numberLine.getWidth() <= paragraphLine.x);
+				assert.ok(numberLine.x < paragraphLine.x);
+				assert.ok(numberLine.x + numberLine.getWidth() <= paragraphLine.x);
 			}
 		});
 
@@ -1281,7 +1281,7 @@ describe('LayoutBuilder', function () {
 
 			assert.equal(pages.length, 2);
 			assert.equal(pages[0].items[0].item.x, 40);
-			assert(pages[0].items[4].item.x > 40);
+			assert.ok(pages[0].items[4].item.x > 40);
 			assert.equal(pages[1].items[0].item.x, 40);
 		});
 
@@ -1686,7 +1686,7 @@ describe('LayoutBuilder', function () {
 			var body = [[{ image: 'header.jpg', width: 20 }]];
 			for (var i = 0; i < 80; i++) body.push([{ text: 'row ' + i }]);
 			var pages = builder.layoutDocument([{ table: { headerRows: 1, widths: [100], body: body }, layout: emptyTableLayout }], sampleTestProvider);
-			assert(pages.length > 1);
+			assert.ok(pages.length > 1);
 			pages.forEach(function (page) {
 				var images = page.items.filter(item => item.type === 'image');
 				assert.equal(images.length, 1);
@@ -1712,7 +1712,7 @@ describe('LayoutBuilder', function () {
 			var pages = builder.layoutDocument([{
 				table: { widths: [240], body: [[nested]] }, layout: emptyTableLayout
 			}], sampleTestProvider);
-			assert(pages.length > 1);
+			assert.ok(pages.length > 1);
 			pages.forEach(function (page) {
 				var firstLine = page.items.find(item => item.type === 'line');
 				assert.equal(firstLine.item.inlines.map(inline => inline.text).join(''), 'nested header');
@@ -1734,7 +1734,7 @@ describe('LayoutBuilder', function () {
 				assert.equal(callback.mock.calls.length, 2);
 				pages.forEach(function (page, index) {
 					var line = page.items.find(item => item.type === 'line' && item.item.inlines.map(inline => inline.text).join('') === type + ' ' + (index + 1) + '/2');
-					assert(line);
+					assert.ok(line);
 					assert.equal(line.item.y, type === 'header' ? 0 : 760);
 				});
 			});
@@ -1744,13 +1744,13 @@ describe('LayoutBuilder', function () {
 			it('should lay out content within page size ' + size.width + 'x' + size.height, function () {
 				var sizedBuilder = new LayoutBuilder(size, { left: 40, right: 40, top: 40, bottom: 40 });
 				var pages = sizedBuilder.layoutDocument([{ text: 'a\n'.repeat(100) + 'end' }], sampleTestProvider);
-				assert(pages.length > 1);
+				assert.ok(pages.length > 1);
 				pages.forEach(function (page) {
 					assert.equal(page.pageSize.width, size.width);
 					assert.equal(page.pageSize.height, size.height);
 					page.items.forEach(function (item) {
-						assert(item.item.y >= 40);
-						assert(item.item.y + item.item.getHeight() <= size.height - 40);
+						assert.ok(item.item.y >= 40);
+						assert.ok(item.item.y + item.item.getHeight() <= size.height - 40);
 					});
 				});
 			});
@@ -1787,10 +1787,10 @@ describe('LayoutBuilder', function () {
 				}
 			}], sampleTestProvider);
 			var vectors = pages[0].items.filter(item => item.type === 'vector').map(item => item.item);
-			assert(vectors.some(vector => vector.type === 'line' && vector.lineWidth === 2 && vector.lineColor === 'red'));
-			assert(vectors.some(vector => vector.type === 'line' && vector.lineWidth === 3 && vector.lineColor === 'blue'));
-			assert(vectors.some(vector => vector.type === 'rect' && vector.color === 'yellow'));
-			assert(vectors.some(vector => vector.type === 'rect' && vector.color === 'green'));
+			assert.ok(vectors.some(vector => vector.type === 'line' && vector.lineWidth === 2 && vector.lineColor === 'red'));
+			assert.ok(vectors.some(vector => vector.type === 'line' && vector.lineWidth === 3 && vector.lineColor === 'blue'));
+			assert.ok(vectors.some(vector => vector.type === 'rect' && vector.color === 'yellow'));
+			assert.ok(vectors.some(vector => vector.type === 'rect' && vector.color === 'green'));
 		});
 
 		it('should support vertical alignment inside table cells', function () {
@@ -1832,7 +1832,7 @@ describe('LayoutBuilder', function () {
 		it('should continue inline text across pages without losing content', function () {
 			var texts = Array.from({ length: 100 }, (_, index) => 'line ' + index);
 			var pages = builder.layoutDocument([{ text: texts.map((text, index) => ({ text: text + (index < 99 ? '\n' : ''), color: index % 2 ? 'red' : 'blue' })) }], sampleTestProvider);
-			assert(pages.length > 1);
+			assert.ok(pages.length > 1);
 			var lines = pages.flatMap(page => page.items).map(item => item.item.inlines.map(inline => inline.text).join(''));
 			assert.deepEqual(lines, texts);
 		});
@@ -1924,7 +1924,7 @@ describe('LayoutBuilder', function () {
 				rowIndex: 0
 			});
 
-			assert(result.pageBreaks instanceof Array);
+			assert.ok(result.pageBreaks instanceof Array);
 			assert.equal(result.pageBreaks.length, 0);
 		});
 
@@ -1937,7 +1937,7 @@ describe('LayoutBuilder', function () {
 				tableBody: doc.table.body,
 				rowIndex: 0
 			});
-			assert(result.pageBreaks instanceof Array);
+			assert.ok(result.pageBreaks instanceof Array);
 			assert.equal(result.pageBreaks.length, 1);
 			assert.equal(result.pageBreaks[0].prevPage, 0);
 			assert.equal(result.pageBreaks[0].prevY, 40 + 12 * 6);
@@ -1953,7 +1953,7 @@ describe('LayoutBuilder', function () {
 				rowIndex: 0
 			});
 
-			assert(result.pageBreaks instanceof Array);
+			assert.ok(result.pageBreaks instanceof Array);
 			assert.equal(result.pageBreaks.length, 1);
 			assert.equal(result.pageBreaks[0].prevPage, 0);
 
@@ -1983,7 +1983,7 @@ describe('LayoutBuilder', function () {
 				rowIndex: 0
 			});
 
-			assert(result.pageBreaks instanceof Array);
+			assert.ok(result.pageBreaks instanceof Array);
 			assert.equal(result.pageBreaks.length, 2);
 			assert.equal(result.pageBreaks[0].prevPage, 0);
 			assert.equal(result.pageBreaks[0].prevY, 40 + 60 * 12);
@@ -2001,7 +2001,7 @@ describe('LayoutBuilder', function () {
 				rowIndex: 0
 			});
 
-			assert(result.pageBreaks instanceof Array);
+			assert.ok(result.pageBreaks instanceof Array);
 			assert.equal(result.pageBreaks.length, 2);
 			assert.equal(result.pageBreaks[0].prevPage, 0);
 			assert.equal(result.pageBreaks[0].prevY, 40 + 60 * 12);
@@ -2019,7 +2019,7 @@ describe('LayoutBuilder', function () {
 				rowIndex: 0
 			});
 
-			assert(result.pageBreaks instanceof Array);
+			assert.ok(result.pageBreaks instanceof Array);
 			assert.equal(result.pageBreaks.length, 2);
 			assert.equal(result.pageBreaks[0].prevPage, 0);
 			assert.equal(result.pageBreaks[0].prevY, 40 + 60 * 12);
@@ -2165,7 +2165,7 @@ describe('LayoutBuilder', function () {
 			assert.equal(pages.length, 2);
 			assert.equal(heading.positions[0].pageNumber, 2);
 			assert.equal(heading.positions[0].top, 40);
-			assert(table.positions.every(position => position.pageNumber === 2));
+			assert.ok(table.positions.every(position => position.pageNumber === 2));
 		});
 
 		['header', 'footer'].forEach(function (type) {
@@ -2190,7 +2190,7 @@ describe('LayoutBuilder', function () {
 			it('should not apply pageBreakBefore to dynamic ' + type + ' nodes (issue #1095)', function () {
 				var repeatableCalls = 0;
 				var repeatable = function () {
-					assert(++repeatableCalls <= 5, 'Page layout keeps recreating the ' + type);
+					assert.ok(++repeatableCalls <= 5, 'Page layout keeps recreating the ' + type);
 					return { stack: [{ text: 'Page number', id: 'page-number' }] };
 				};
 				var pageBreakBefore = vi.fn(function (node) {
@@ -2229,7 +2229,7 @@ describe('LayoutBuilder', function () {
 				var pageFooter = { text: 'Footer', id: 'page-footer' };
 				var callback = vi.fn(function (node, container) {
 					var surrounding = container.getFollowingNodesOnPage().concat(container.getPreviousNodesOnPage(), container.getNodesOnNextPage());
-					assert(surrounding.every(item => item.id !== 'page-header' && item.id !== 'page-footer'));
+					assert.ok(surrounding.every(item => item.id !== 'page-header' && item.id !== 'page-footer'));
 					if (node.id === 'first') {
 						assert.deepEqual(container.getFollowingNodesOnPage(), []);
 						assert.deepEqual(container.getNodesOnNextPage().map(item => item.id), ['second']);
@@ -2438,9 +2438,9 @@ describe('LayoutBuilder', function () {
 			function validateCalled(callIndex, nodeType, id) {
 				var nodeInfo = pageBreakBeforeFunction.mock.calls[callIndex][0];
 				assert.equal(nodeInfo.id, id);
-				assert(nodeInfo[nodeType], 'node type accessor ' + nodeType + ' not defined');
-				assert(isObject(nodeInfo.startPosition), 'start position is not an object but ' + toString(nodeInfo.startPosition));
-				assert(isArray(nodeInfo.pageNumbers), 'page numbers is not an array but ' + toString(nodeInfo.pageNumbers));
+				assert.ok(nodeInfo[nodeType], 'node type accessor ' + nodeType + ' not defined');
+				assert.ok(isObject(nodeInfo.startPosition), 'start position is not an object but ' + toString(nodeInfo.startPosition));
+				assert.ok(isArray(nodeInfo.pageNumbers), 'page numbers is not an array but ' + toString(nodeInfo.pageNumbers));
 			}
 
 			var textIndex = 1;

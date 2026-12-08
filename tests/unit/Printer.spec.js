@@ -131,7 +131,7 @@ describe('Printer', function () {
 		};
 		await printer.createPdfKitDocument(docDefinition);
 
-		assert(PDFDocument.prototype.addPage.mock.calls.length === 2);
+		assert.ok(PDFDocument.prototype.addPage.mock.calls.length === 2);
 
 		assert.deepEqual(PDFDocument.prototype.addPage.mock.calls[0][0].size, [SHORT_SIDE, LONG_SIDE]);
 		assert.deepEqual(PDFDocument.prototype.addPage.mock.calls[1][0].size, [LONG_SIDE, SHORT_SIDE]);
@@ -155,7 +155,7 @@ describe('Printer', function () {
 		};
 		await printer.createPdfKitDocument(docDefinition);
 
-		assert(PDFDocument.prototype.addPage.mock.calls.length === 2);
+		assert.ok(PDFDocument.prototype.addPage.mock.calls.length === 2);
 
 		assert.deepEqual(PDFDocument.prototype.addPage.mock.calls[0][0].size, [SHORT_SIDE, LONG_SIDE]);
 		assert.deepEqual(PDFDocument.prototype.addPage.mock.calls[1][0].size, [LONG_SIDE, SHORT_SIDE]);
@@ -184,7 +184,7 @@ describe('Printer', function () {
 		};
 		await printer.createPdfKitDocument(docDefinition);
 
-		assert(PDFDocument.prototype.addPage.mock.calls.length === 3);
+		assert.ok(PDFDocument.prototype.addPage.mock.calls.length === 3);
 
 		assert.deepEqual(PDFDocument.prototype.addPage.mock.calls[0][0].size, [LONG_SIDE, SHORT_SIDE]);
 		assert.deepEqual(PDFDocument.prototype.addPage.mock.calls[1][0].size, [SHORT_SIDE, LONG_SIDE]);
@@ -252,14 +252,14 @@ describe('Printer', function () {
 				r1: ellipseCallArgs[2],
 				r2: ellipseCallArgs[3]
 			};
-			assert(firstEllipse.x !== undefined);
-			assert(!isNaN(firstEllipse.x));
-			assert(firstEllipse.y !== undefined);
-			assert(!isNaN(firstEllipse.y));
-			assert(firstEllipse.r1 !== undefined);
-			assert(!isNaN(firstEllipse.r1));
-			assert(firstEllipse.r2 !== undefined);
-			assert(!isNaN(firstEllipse.r2));
+			assert.ok(firstEllipse.x !== undefined);
+			assert.ok(!isNaN(firstEllipse.x));
+			assert.ok(firstEllipse.y !== undefined);
+			assert.ok(!isNaN(firstEllipse.y));
+			assert.ok(firstEllipse.r1 !== undefined);
+			assert.ok(!isNaN(firstEllipse.r1));
+			assert.ok(firstEllipse.r2 !== undefined);
+			assert.ok(!isNaN(firstEllipse.r2));
 		}
 
 		assert.equal(PDFDocument.prototype.ellipse.mock.calls.length, 2);
@@ -306,7 +306,7 @@ describe('Printer', function () {
 
 		await printer.createPdfKitDocument(docDefinition);
 
-		assert(PDFDocument.prototype.addPage.mock.calls.length === 1);
+		assert.ok(PDFDocument.prototype.addPage.mock.calls.length === 1);
 	});
 
 	it('should print all pages when maxPagesNumber is undefined', async function () {
@@ -331,7 +331,7 @@ describe('Printer', function () {
 
 		await printer.createPdfKitDocument(docDefinition);
 
-		assert(PDFDocument.prototype.addPage.mock.calls.length === 3);
+		assert.ok(PDFDocument.prototype.addPage.mock.calls.length === 3);
 	});
 
 	it('should report progress on each rendered item when a progressCallback is passed', async function () {

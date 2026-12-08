@@ -180,24 +180,24 @@ describe('Line', function () {
 	describe('hasEnoughSpaceForInline', function () {
 		it('should return true if there is enough space left', function () {
 			var line = new Line(100);
-			assert(line.hasEnoughSpaceForInline({ width: 50 }));
+			assert.ok(line.hasEnoughSpaceForInline({ width: 50 }));
 		});
 
 		it('should return true if line is empty, even if there is not enough space left', function () {
 			var line = new Line(100);
-			assert(line.hasEnoughSpaceForInline({ width: 170 }));
+			assert.ok(line.hasEnoughSpaceForInline({ width: 170 }));
 		});
 
 		it('should return false if there is not enough space', function () {
 			var line = new Line(100);
 			line.addInline({ width: 70 });
-			assert(!line.hasEnoughSpaceForInline({ width: 40 }));
+			assert.ok(!line.hasEnoughSpaceForInline({ width: 40 }));
 		});
 
 		it('should take into account first inline leadingCut (left-trimming) when deciding if theres enough space', function () {
 			var line = new Line(100);
 			line.addInline({ width: 70, leadingCut: 20 });
-			assert(line.hasEnoughSpaceForInline({ width: 40 }));
+			assert.ok(line.hasEnoughSpaceForInline({ width: 40 }));
 		});
 
 		it('should not take into account following inline leadingCuts (left-trimming) when deciding if theres enough space', function () {
@@ -205,21 +205,21 @@ describe('Line', function () {
 			line.addInline({ width: 70, leadingCut: 20 });
 			line.addInline({ width: 20, leadingCut: 10 });
 			line.addInline({ width: 20, leadingCut: 10 });
-			assert(!line.hasEnoughSpaceForInline({ width: 20, leadingCut: 10 }));
+			assert.ok(!line.hasEnoughSpaceForInline({ width: 20, leadingCut: 10 }));
 		});
 
 		it('should take into account last inline trailingCut (right-trimming) when deciding if theres enough space', function () {
 			var line = new Line(100);
 			line.addInline({ width: 30 });
 			line.addInline({ width: 40 });
-			assert(line.hasEnoughSpaceForInline({ width: 50, trailingCut: 20 }));
+			assert.ok(line.hasEnoughSpaceForInline({ width: 50, trailingCut: 20 }));
 		});
 
 		it('should not take into account previous inline trailingCuts (right-trimming) when deciding if theres enough space', function () {
 			var line = new Line(100);
 			line.addInline({ width: 40, trailingCut: 20 });
 			line.addInline({ width: 30, trailingCut: 20 });
-			assert(!line.hasEnoughSpaceForInline({ width: 31 }));
+			assert.ok(!line.hasEnoughSpaceForInline({ width: 31 }));
 		});
 
 		it('should reject an inline when its unbreakable continuation does not fit', function () {
