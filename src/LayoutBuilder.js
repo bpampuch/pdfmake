@@ -1355,8 +1355,12 @@ class LayoutBuilder {
 			if (i > 0 && this.breakableBlocks.has(tableNode.table.body[i]) && !tableNode.table.body[i].some(cell => cell._rowSpanCurrentOffset)) {
 				const pageBefore = this.writer.context().page;
 				this.moveToNextPageIfNeeded(processor);
-				if (this.writer.context().page !== pageBefore && !processor.headerRows && processor.layout.hLineWhenBroken !== false) {
-					processor.drawHorizontalLine(i, this.writer);
+				if (this.writer.context().page !== pageBefore) {
+					// The row starts on the next page, so only the row above decides the line below it
+					processor.drawPendingHorizontalLine(this.writer, true);
+					if (!processor.headerRows && processor.layout.hLineWhenBroken !== false) {
+						processor.drawHorizontalLine(i, this.writer);
+					}
 				}
 			}
 			// Between table rows: check if we should move to the next snaking column.
@@ -1371,6 +1375,8 @@ class LayoutBuilder {
 					processor.bottomLineWidth + processor.topLineWidth
 				);
 				if (this.writer.context().availableHeight < minRowHeight) {
+					// The next row starts in the next column, so only the row above decides the line below it
+					processor.drawPendingHorizontalLine(this.writer, true);
 					// Column selection needs the container origin, before table alignment.
 					if (processor.alignmentOffset) {
 						this.writer.context().addMargin(-processor.alignmentOffset, processor.alignmentOffset);

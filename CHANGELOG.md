@@ -6,6 +6,7 @@
 - Added a native Node.js ESM entry
 - Updated linebreak to 2.2.0 for faster line breaking
 - `download()` now uses native browser APIs available in all supported browsers, so FileSaver was removed
+- Fixed table borders at the bottom of a page or snaking column being drawn for cells without a bottom border when the next row starts on the next page or column, including split rows, `dontBreakRows`, header rows and `keepWithHeaderRows`
 
 ## 0.3.16 - 2026-12-04
 
