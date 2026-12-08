@@ -1,5 +1,5 @@
 import assert from 'node:assert';
-import sizes from '../../src/standardPageSizes.js';
+import { PAGE_SIZES } from 'pdfkit';
 import integrationTestHelper from './integrationTestHelper.js';
 
 describe('Integration test: tables', function () {
@@ -85,7 +85,7 @@ describe('Integration test: tables', function () {
 					]
 				});
 				var tableWidth = 80 + 2 * TABLE_PADDING_X + 2 * TABLE_BORDER_STRENGTH;
-				var freeWidth = sizes.A6[0] - 80 - 13 - 27 - tableWidth;
+				var freeWidth = PAGE_SIZES.A6[0] - 80 - 13 - 27 - tableWidth;
 				var offset = alignment === 'center' ? freeWidth / 2 : (alignment === 'right' ? freeWidth : 0);
 				assert.ok(pages.length > 1);
 				pages.forEach(function (page) {
@@ -137,7 +137,7 @@ describe('Integration test: tables', function () {
 		var centered = render('center');
 		var borders = left.filter(node => node.type === 'vector' && node.item.type === 'line');
 		var rightEdge = Math.max(...borders.map(node => Math.max(node.item.x1, node.item.x2))) + 1.5;
-		var offset = (sizes.A6[0] - 40 - rightEdge) / 2;
+		var offset = (PAGE_SIZES.A6[0] - 40 - rightEdge) / 2;
 		assert.equal(left.length, centered.length);
 		left.forEach(function (node, index) {
 			var item = centered[index].item;
@@ -174,7 +174,7 @@ describe('Integration test: tables', function () {
 				snakingColumns: true
 			}
 		});
-		var columnWidth = (sizes.A6[0] - 80 - 10) / 2;
+		var columnWidth = (PAGE_SIZES.A6[0] - 80 - 10) / 2;
 		var offset = (columnWidth - 50) / 2;
 		var origins = [40, 40 + columnWidth + 10];
 		var foundSecondColumn = false;
@@ -403,7 +403,7 @@ describe('Integration test: tables', function () {
 		assert.deepEqual(getColumnText(lines, { cell: 0 }), 'C1');
 		assert.deepEqual(getColumnText(lines, { cell: 1 }), 'C2');
 
-		var starWidth = sizes.A6[0] - (testHelper.MARGINS.left + testHelper.MARGINS.right) - definedWidth - 4 * TABLE_PADDING_X - 3 * TABLE_BORDER_STRENGTH;
+		var starWidth = PAGE_SIZES.A6[0] - (testHelper.MARGINS.left + testHelper.MARGINS.right) - definedWidth - 4 * TABLE_PADDING_X - 3 * TABLE_BORDER_STRENGTH;
 		assert.equal(lines[1].item.maxWidth, starWidth);
 	});
 

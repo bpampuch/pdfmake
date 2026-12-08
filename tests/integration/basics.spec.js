@@ -1,5 +1,5 @@
 import assert from 'node:assert';
-import sizes from '../../src/standardPageSizes.js';
+import { PAGE_SIZES } from 'pdfkit';
 import integrationTestHelper from './integrationTestHelper.js';
 
 describe('Integration test: basics', function () {
@@ -51,7 +51,7 @@ describe('Integration test: basics', function () {
 		assert.equal(pages[0].items[2].item.x, testHelper.MARGINS.left + anotherCustomMargin);
 		assert.equal(pages[0].items[2].item.y.toFixed(3), testHelper.MARGINS.top + customMargin * 4 + anotherCustomMargin + testHelper.LINE_HEIGHT * 2);
 
-		assert.equal(pages[0].items[3].item.x, sizes.A5[0] - testHelper.MARGINS.right - 20 - testHelper.getWidthOfString('has only right margin'));
+		assert.equal(pages[0].items[3].item.x, PAGE_SIZES.A5[0] - testHelper.MARGINS.right - 20 - testHelper.getWidthOfString('has only right margin'));
 		assert.equal(pages[0].items[3].item.y.toFixed(3), (testHelper.MARGINS.top + customMargin * 4 + anotherCustomMargin * 2 + testHelper.LINE_HEIGHT * 3).toFixed(3));
 	});
 

@@ -1,5 +1,5 @@
 import assert from 'node:assert';
-import sizes from '../../src/standardPageSizes.js';
+import { PAGE_SIZES } from 'pdfkit';
 import integrationTestHelper from './integrationTestHelper.js';
 
 describe('Integration test: alignment', function () {
@@ -34,7 +34,7 @@ describe('Integration test: alignment', function () {
 		assert.equal(itemLeftBefore.y, testHelper.MARGINS.top);
 
 		var itemRight = pages[0].items[1].item;
-		assert.equal(itemRight.x, sizes.A6[0] - testHelper.MARGINS.right - testHelper.getWidthOfString('Right aligned'));
+		assert.equal(itemRight.x, PAGE_SIZES.A6[0] - testHelper.MARGINS.right - testHelper.getWidthOfString('Right aligned'));
 		assert.equal(itemRight.y, testHelper.MARGINS.top + testHelper.LINE_HEIGHT);
 
 		var itemLeftAfter = pages[0].items[2].item;
@@ -70,7 +70,7 @@ describe('Integration test: alignment', function () {
 		assert.equal(itemLeftBefore.y, testHelper.MARGINS.top);
 
 		var itemCenter = pages[0].items[1].item;
-		assert.equal(itemCenter.x, sizes.A6[0] / 2 - testHelper.getWidthOfString('Right aligned') / 2);
+		assert.equal(itemCenter.x, PAGE_SIZES.A6[0] / 2 - testHelper.getWidthOfString('Right aligned') / 2);
 		assert.equal(itemCenter.y, testHelper.MARGINS.top + testHelper.LINE_HEIGHT);
 
 		var itemLeftAfter = pages[0].items[2].item;
@@ -109,7 +109,7 @@ describe('Integration test: alignment', function () {
 		assert.equal(itemJustify1.x, testHelper.MARGINS.left);
 		assert.equal(itemJustify1.y, testHelper.MARGINS.top + testHelper.LINE_HEIGHT);
 
-		var availablePageWidth = sizes.A6[0] - testHelper.MARGINS.left - testHelper.MARGINS.right;
+		var availablePageWidth = PAGE_SIZES.A6[0] - testHelper.MARGINS.left - testHelper.MARGINS.right;
 		var endOfLastItem = itemJustify1.inlines[itemJustify1.inlines.length - 1].x + testHelper.getWidthOfString('is');
 		assert.equal(endOfLastItem, availablePageWidth);
 
@@ -168,7 +168,7 @@ describe('Integration test: alignment', function () {
 			assert.ok(Math.abs(firstLine.inlines[1].x - firstLine.inlines[0].x - firstLine.inlines[0].width) < 1e-8);
 
 			var lastInline = firstLine.inlines[firstLine.inlines.length - 1];
-			var availableWidth = sizes.A6[0] - testHelper.MARGINS.left - testHelper.MARGINS.right;
+			var availableWidth = PAGE_SIZES.A6[0] - testHelper.MARGINS.left - testHelper.MARGINS.right;
 			assert.ok(Math.abs(lastInline.x + lastInline.width - lastInline.trailingCut - availableWidth) < 1e-8);
 			var firstJustifiedIndex = 2;
 			if (example.prefix[1].text === '') {

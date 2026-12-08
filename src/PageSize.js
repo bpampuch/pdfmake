@@ -1,4 +1,4 @@
-import sizes from './standardPageSizes.js';
+import { PAGE_SIZES } from 'pdfkit';
 import { isString, isNumber } from './helpers/variableType.js';
 
 export function normalizePageSize(pageSize, pageOrientation) {
@@ -13,7 +13,7 @@ export function normalizePageSize(pageSize, pageOrientation) {
 
 	function pageSizeToWidthAndHeight(pageSize) {
 		if (isString(pageSize)) {
-			let size = sizes[pageSize.toUpperCase()];
+			let size = PAGE_SIZES[pageSize.toUpperCase()];
 			if (!size) {
 				throw new Error(`Page size ${pageSize} not recognized`);
 			}

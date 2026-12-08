@@ -1,5 +1,5 @@
 import PDFDocument from '../../src/PDFDocument.js';
-import sizes from '../../src/standardPageSizes.js';
+import { PAGE_SIZES } from 'pdfkit';
 import LayoutBuilder from '../../src/LayoutBuilder.js';
 import SVGMeasure from '../../src/SVGMeasure.js';
 
@@ -11,7 +11,7 @@ export default class IntegrationTestHelper {
 	}
 
 	renderPages(sizeName, docDefinition, options = {}) {
-		var size = sizes[sizeName];
+		var size = PAGE_SIZES[sizeName];
 		docDefinition.images = docDefinition.images || {};
 		docDefinition.attachments = docDefinition.attachments || {};
 		var fontDescriptors = {
