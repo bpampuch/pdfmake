@@ -10,6 +10,8 @@ const normalizeFilename = filename => {
 	return filename;
 };
 
+const hasOwnFile = (storage, filename) => Object.prototype.hasOwnProperty.call(storage, filename);
+
 export class VirtualFileSystem {
 	constructor(parent = null) {
 		this.storage = {};
@@ -25,12 +27,11 @@ export class VirtualFileSystem {
 			return false;
 		}
 
-		if (this.parent && this.parent.existsSync(filename)) {
+		if (hasOwnFile(this.storage, normalizeFilename(filename))) {
 			return true;
 		}
 
-		const normalizedFilename = normalizeFilename(filename);
-		return typeof this.storage[normalizedFilename] !== 'undefined';
+		return !!(this.parent && this.parent.existsSync(filename));
 	}
 
 	/**
@@ -44,12 +45,12 @@ export class VirtualFileSystem {
 		}
 
 		const normalizedFilename = normalizeFilename(filename);
-		const encoding = typeof options === 'object' ? options.encoding : options;
 
-		if (!this.existsSync(normalizedFilename)) {
+		if (!hasOwnFile(this.storage, normalizedFilename)) {
 			throw new Error(`File '${normalizedFilename}' not found in virtual file system`);
 		}
 
+		const encoding = typeof options === 'object' ? options.encoding : options;
 		const buffer = this.storage[normalizedFilename];
 		if (encoding) {
 			return buffer.toString(encoding);
@@ -71,7 +72,15 @@ export class VirtualFileSystem {
 			throw new Error('No content');
 		}
 
-		this.storage[normalizedFilename] = encoding || typeof content === 'string' ? Buffer.from(content, encoding) : content;
+		const buffer = encoding || typeof content === 'string' ? Buffer.from(content, encoding) : content;
+		// defineProperty so a filename like '__proto__' is stored as a file
+		// instead of changing the prototype of the storage object
+		Object.defineProperty(this.storage, normalizedFilename, {
+			value: buffer,
+			writable: true,
+			enumerable: true,
+			configurable: true
+		});
 	}
 
 	/**
@@ -80,7 +89,7 @@ export class VirtualFileSystem {
 	unlinkSync(filename) {
 		const normalizedFilename = normalizeFilename(filename);
 
-		if (typeof this.storage[normalizedFilename] === 'undefined') {
+		if (!hasOwnFile(this.storage, normalizedFilename)) {
 			throw new Error(`File '${normalizedFilename}' not found in virtual file system`);
 		}
 
