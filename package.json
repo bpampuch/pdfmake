@@ -36,10 +36,9 @@
   },
   "dependencies": {
     "@noble/hashes": "^2.4.0",
-    "@pdfmake/svg-to-pdfkit": "~0.2.0",
+    "@pdfmake/svg-to-pdfkit": "github:pdfmake/svg-to-pdfkit#a9ac0d80520924b8198fa9c8643b3925d115d4c3",
     "linebreak": "^2.2.0",
-    "pdfkit": "^0.21.0",
-    "xmldoc": "^2.0.3"
+    "pdfkit": "^0.21.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

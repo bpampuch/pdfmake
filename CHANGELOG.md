@@ -6,6 +6,7 @@
 - Added a native Node.js ESM entry
 - Updated linebreak to 2.2.0 for faster line breaking
 - `download()` now uses native browser APIs available in all supported browsers, so FileSaver was removed
+- SVG dimensions are now determined directly by `@pdfmake/svg-to-pdfkit`
 
 ## 0.3.16 - 2026-12-04
 

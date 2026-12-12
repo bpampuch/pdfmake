@@ -25,13 +25,11 @@ class LayoutBuilder {
 	/**
 	 * @param {object} pageSize - an object defining page width and height
 	 * @param {object} pageMargins - an object defining top, left, right and bottom margins
-	 * @param {object} svgMeasure
 	 * @param {string} unbreakableOverflow
 	 */
-	constructor(pageSize, pageMargins, svgMeasure, unbreakableOverflow = 'allowBreak') {
+	constructor(pageSize, pageMargins, unbreakableOverflow = 'allowBreak') {
 		this.pageSize = pageSize;
 		this.pageMargins = pageMargins;
-		this.svgMeasure = svgMeasure;
 		this.unbreakableOverflow = unbreakableOverflow;
 		this.tableLayouts = {};
 		this.nestedLevel = 0;
@@ -162,7 +160,7 @@ class LayoutBuilder {
 		}
 
 		this.docPreprocessor = new DocPreprocessor();
-		this.docMeasure = new DocMeasure(pdfDocument, styleDictionary, defaultStyle, this.svgMeasure, this.tableLayouts);
+		this.docMeasure = new DocMeasure(pdfDocument, styleDictionary, defaultStyle, this.tableLayouts);
 
 		function resetXYs(result) {
 			result.linearNodeList.forEach(node => {

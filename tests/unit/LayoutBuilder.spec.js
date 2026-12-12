@@ -1896,7 +1896,7 @@ describe('LayoutBuilder', function () {
 				tableNode.table.body.push([stack1, stack2]);
 			}
 
-			new DocMeasure(sampleTestProvider, {}, {}, {}).measureDocument(tableNode);
+			new DocMeasure(sampleTestProvider, {}, {}).measureDocument(tableNode);
 			ColumnCalculator.buildColumnWidths(tableNode.table.widths, 320);
 
 			return tableNode;
@@ -1906,7 +1906,7 @@ describe('LayoutBuilder', function () {
 			var pageSize = { width: 400, height: 800, orientation: 'portrait' };
 			var pageMargins = { left: 40, top: 40, bottom: 40, right: 40 };
 
-			builder2 = new LayoutBuilder(pageSize, pageMargins, {});
+			builder2 = new LayoutBuilder(pageSize, pageMargins);
 			var ctx = new DocumentContext();
 			ctx.addPage(pageSize, pageMargins);
 			builder2.writer = new PageElementWriter(ctx);
