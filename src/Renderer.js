@@ -1,7 +1,7 @@
 import TextDecorator from './TextDecorator.js';
 import TextInlines from './TextInlines.js';
 import { isNumber, isString } from './helpers/variableType.js';
-import SVGtoPDF from '@pdfmake/svg-to-pdfkit';
+import { SVGtoPDF } from '@pdfmake/svg-to-pdfkit';
 
 const findFont = (fonts, requiredFonts, defaultFont) => {
 	for (let i = 0; i < requiredFonts.length; i++) {
@@ -356,12 +356,15 @@ class Renderer {
 	}
 
 	renderSVG(svg) {
+		const width = Number(svg._width);
+		const height = Number(svg._height);
 		let options = {
-			width: svg._width,
-			height: svg._height,
+			width,
+			height,
 			assumePt: true,
 			useCSS: !isString(svg.svg),
-			...svg.options
+			...svg.options,
+			viewportOverride: { width, height }
 		};
 		options.fontCallback = (family, bold, italic) => {
 			let fontsFamily = family.split(',').map(f => f.trim().replace(/('|")/g, ''));
@@ -379,7 +382,9 @@ class Renderer {
 			return src;
 		};
 
-		SVGtoPDF(this.pdfDocument, svg.svg, svg.x, svg.y, options);
+		if (width !== 0 && height !== 0) {
+			SVGtoPDF(this.pdfDocument, svg.svg, svg.x, svg.y, options);
+		}
 
 		if (svg.link) {
 			this.pdfDocument.link(svg.x, svg.y, svg._width, svg._height, svg.link);

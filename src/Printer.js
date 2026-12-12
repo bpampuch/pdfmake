@@ -1,6 +1,5 @@
 import PDFDocument from './PDFDocument.js';
 import LayoutBuilder from './LayoutBuilder.js';
-import SVGMeasure from './SVGMeasure.js';
 import { normalizePageSize, normalizePageMargin } from './PageSize.js';
 import { tableLayouts } from './tableLayouts.js';
 import Renderer from './Renderer.js';
@@ -81,7 +80,7 @@ class PdfPrinter {
 		this.pdfKitDoc = new PDFDocument(this.fontDescriptors, docDefinition.images, docDefinition.patterns, docDefinition.attachments, pdfOptions, this.virtualfs, this.localAccessPolicy);
 		embedFiles(docDefinition, this.pdfKitDoc);
 
-		const builder = new LayoutBuilder(pageSize, normalizePageMargin(docDefinition.pageMargins), new SVGMeasure(), unbreakableOverflow);
+		const builder = new LayoutBuilder(pageSize, normalizePageMargin(docDefinition.pageMargins), unbreakableOverflow);
 
 		builder.registerTableLayouts(tableLayouts);
 		if (options.tableLayouts) {
