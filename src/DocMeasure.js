@@ -627,25 +627,30 @@ class DocMeasure {
 				let minDifference = span.minWidth - currentMinMax.minWidth;
 				let maxDifference = span.maxWidth - currentMinMax.maxWidth;
 				let ignoreMaxWidth = ignoreFullSpanMaxWidth && span.span === widths.length;
+				// fixed columns keep their width, so only the other columns can make room for the content
+				let flexibleWidths = widths.slice(span.col, span.col + span.span).filter(width => !isFixedWidth(width));
 
 				if (minDifference > 0) {
-					let increase = minDifference / span.span;
-					for (let j = 0; j < span.span; j++) {
-						let width = widths[span.col + j];
+					let increase = minDifference / flexibleWidths.length;
+					flexibleWidths.forEach(width => {
 						width._minWidth += increase;
 						if (ignoreMaxWidth) {
 							width._maxWidth = Math.max(width._maxWidth, width._minWidth);
 						}
-					}
+					});
 				}
 
 				if (!ignoreMaxWidth && maxDifference > 0) {
-					let increase = maxDifference / span.span;
-					for (let j = 0; j < span.span; j++) {
-						widths[span.col + j]._maxWidth += increase;
-					}
+					let increase = maxDifference / flexibleWidths.length;
+					flexibleWidths.forEach(width => {
+						width._maxWidth += increase;
+					});
 				}
 			}
+		}
+
+		function isFixedWidth(column) {
+			return isNumber(column.width) && !column.elasticWidth;
 		}
 
 		function getMinMax(col, span, offsets) {
@@ -653,8 +658,9 @@ class DocMeasure {
 
 			for (let i = 0; i < span; i++) {
 				let offset = i ? offsets.offsets[col + i] : 0;
-				result.minWidth += widths[col + i]._minWidth + offset;
-				result.maxWidth += widths[col + i]._maxWidth + offset;
+				let width = widths[col + i];
+				result.minWidth += (isFixedWidth(width) ? width.width : width._minWidth) + offset;
+				result.maxWidth += (isFixedWidth(width) ? width.width : width._maxWidth) + offset;
 			}
 
 			return result;
