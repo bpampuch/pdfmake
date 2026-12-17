@@ -7,6 +7,7 @@
 - Updated linebreak to 2.2.0 for faster line breaking
 - `download()` now uses native browser APIs available in all supported browsers, so FileSaver was removed
 - SVG dimensions are now determined directly by `@pdfmake/svg-to-pdfkit`
+- Fixed `colSpan` cells over fixed-width columns giving `auto` columns too much or too little width
 
 ## 0.3.16 - 2026-12-04
 

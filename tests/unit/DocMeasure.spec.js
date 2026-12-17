@@ -371,6 +371,7 @@ describe('DocMeasure', function () {
 
 		it('spanning cells, having min-width larger than the sum of min-widths of the columns they span over, should update column min-widths equally', function () {
 			tableNode.layout = emptyTableLayout;
+			tableNode.table.widths = ['*', 'auto', 'auto', 'auto'];
 
 			docPreprocessor.preprocessTable(tableNode);
 			docMeasure.measureTable(tableNode);
@@ -395,6 +396,7 @@ describe('DocMeasure', function () {
 
 		it('spanning cells, having max-width larger than the sum of max-widths of the columns they span over, should update column max-widths equally', function () {
 			tableNode.layout = emptyTableLayout;
+			tableNode.table.widths = ['*', 'auto', 'auto', 'auto'];
 
 			docPreprocessor.preprocessTable(tableNode);
 			docMeasure.measureTable(tableNode);
