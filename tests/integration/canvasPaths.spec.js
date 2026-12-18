@@ -71,6 +71,8 @@ describe('Integration test: canvas paths (#1290)', function () {
 		{ d: 'M 10 10 L 210 10', width: 210, height: 10 },
 		{ d: 'M 0 0 C 0 100 100 100 100 0', width: 100, height: 75 },
 		{ d: 'M 0 0 C 100 0 100 100 0 100', width: 75, height: 100 },
+		{ d: 'M 0 0 Q 50 180 100 40', width: 100, height: 101.25 },
+		{ d: 'M 0 0 Q 180 50 40 100', width: 101.25, height: 100 },
 		{ d: 'M 0 0 C 10 20 20 40 30 60', width: 30, height: 60 },
 		{ d: 'M 0 50 A 50 50 0 0 0 100 50', width: 100, height: 100 },
 		{ d: 'M 10 20 l 20 20 z l 50 60', width: 60, height: 80 }
