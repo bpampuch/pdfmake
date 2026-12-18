@@ -1242,17 +1242,25 @@ class LayoutBuilder {
 			// I'm not very happy with the way list processing is implemented
 			// (both code and algorithm should be rethinked)
 			// Background lines must only consume markers from lists in that background.
-			if (nextMarker && this.backgroundLevel === backgroundLevel && !line._isListMarker) {
-				let marker = nextMarker;
-				nextMarker = null;
+			if (nextItem?.listMarker && this.backgroundLevel === backgroundLevel && !line._isListMarker) {
+				const { listMarker: marker, table } = nextItem;
+				nextItem = null;
 
-				// The marker precedes the first line of its item, so it has to follow
-				// the alignment shift of that line and stay at this list's margin
-				// even when nested lists or inner margins indent the first line.
 				let context = this.writer.context();
-				let alignmentOffset = line.x - context.x;
-				let innerMarginOffset = context === listContext ? context.activeMarginLeft - listMarginLeft : context.activeMarginLeft;
-				let markerOffset = alignmentOffset - innerMarginOffset - marker._minWidth;
+				let markerOffset;
+				if (table) {
+					// Use the row origin before column offsets and cell alignment.
+					// Unbreakable rows use a separate context with local coordinates.
+					const row = columnGroups()[listDepth] || listContext;
+					const listX = row.x - (row.activeMarginLeft - listMarginLeft);
+					const originX = context === listContext ? 0 : this.writer.originalX;
+					markerOffset = listX - originX - context.x - marker._minWidth;
+				} else {
+					// Follow the alignment of the first line, ignoring inner margins.
+					let alignmentOffset = line.x - context.x;
+					let innerMarginOffset = context === listContext ? context.activeMarginLeft - listMarginLeft : context.activeMarginLeft;
+					markerOffset = alignmentOffset - innerMarginOffset - marker._minWidth;
+				}
 
 				if (marker.canvas) {
 					let vector = marker.canvas[0];
@@ -1278,13 +1286,16 @@ class LayoutBuilder {
 		this.writer.context().addMargin(gapSize.width);
 		let listContext = this.writer.context();
 		let listMarginLeft = listContext.activeMarginLeft;
+		// Moving to the next snaking column does not introduce a nested group.
+		const columnGroups = () => listContext.snapshots.filter(snapshot => !snapshot.overflowed);
+		const listDepth = columnGroups().length;
 
-		let nextMarker;
+		let nextItem;
 
 		this.writer.addListener('lineAdded', addMarkerToFirstLeaf);
 
 		items.forEach(item => {
-			nextMarker = item.listMarker;
+			nextItem = item;
 			this.processNode(item);
 			addAll(node.positions, item.positions);
 		});

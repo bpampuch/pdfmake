@@ -198,6 +198,49 @@ describe('Integration test: lists', function () {
 		});
 	});
 
+	['ol', 'ul'].forEach(function (type) {
+		[false, true].forEach(function (dontBreakRows) {
+			it('keeps the ' + type + ' marker outside a table item, dontBreakRows=' + dontBreakRows + ' (#1735)', function () {
+				var pages = testHelper.renderPages('A6', {
+					content: {
+						[type]: [
+							'First',
+							{ table: { dontBreakRows: dontBreakRows, body: [['a', 'b']] } },
+							{ table: { dontBreakRows: dontBreakRows, widths: [100], body: [[{ text: '100', alignment: 'right' }]] } },
+							'Last'
+						]
+					}
+				});
+				var markers = pages[0].items.filter(entry => type === 'ol'
+					? entry.type === 'line' && /^\d+\. $/.test(entry.item.inlines[0].text)
+					: entry.type === 'vector' && entry.item.type === 'ellipse');
+
+				assert.equal(markers.length, 4);
+				assert.equal(markers[1].item.x, markers[0].item.x);
+				assert.equal(markers[2].item.x, markers[0].item.x);
+				assert.equal(markers[3].item.x, markers[0].item.x);
+			});
+		});
+	});
+
+	it('keeps the marker with its table when a top margin moves it to the next column', function () {
+		var list = {
+			ol: [
+				{ text: 'First', margin: [0, 310, 0, 0] },
+				{ table: { body: [['100']] }, margin: [5, 20, 0, 0] },
+				'Last'
+			]
+		};
+		var pages = testHelper.renderPages('A6', {
+			content: { snakingColumns: true, columnGap: 10, columns: [list, { text: '' }] }
+		});
+		var lines = pages[0].items.filter(entry => entry.type === 'line').map(entry => entry.item);
+
+		assert.ok(lines[5].x > lines[1].x);
+		assert.equal(lines[3].x, lines[5].x);
+		assert.equal(lines[3].y, lines[2].y);
+	});
+
 	it('keeps outer and inner markers of nested lists inside stack aligned across alignments', function () {
 		var outerNumberWidth = testHelper.getWidthOfString('1. ');
 		var bulletSpacerWidth = testHelper.getWidthOfString(testHelper.DEFAULT_BULLET_SPACER);
