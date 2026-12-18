@@ -8,11 +8,13 @@ const MAX_REDIRECTS = 30;
  * @returns {Promise<{buffer: ArrayBuffer, url: string}>}
  */
 export async function fetchUrl(url, headers = {}, validateUrlAccessPolicy) {
+	let initialUrl;
+	let requestHeaders = headers;
 	for (let i = 0; i <= MAX_REDIRECTS; i++) {
 		validateUrlAccessPolicy(url);
 
 		try {
-			let response = await fetch(url, { headers, redirect: 'manual' });
+			let response = await fetch(url, { headers: requestHeaders, redirect: 'manual' });
 
 			// redirect url
 			if (response.status >= 300 && response.status < 400) {
@@ -20,7 +22,19 @@ export async function fetchUrl(url, headers = {}, validateUrlAccessPolicy) {
 				if (!location) {
 					throw new Error('Redirect response missing Location header');
 				}
-				url = new URL(location, url).href;
+
+				initialUrl = initialUrl || new URL(url);
+				const targetUrl = new URL(location, url);
+				requestHeaders = headers;
+
+				if (targetUrl.protocol !== initialUrl.protocol || targetUrl.origin !== initialUrl.origin) {
+					requestHeaders = new Headers(headers);
+					requestHeaders.delete('Authorization');
+					requestHeaders.delete('Cookie');
+				}
+
+				url = targetUrl.href;
+
 				continue;
 			}
 
