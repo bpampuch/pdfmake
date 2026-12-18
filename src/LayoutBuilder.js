@@ -2,6 +2,7 @@ import DocPreprocessor from './DocPreprocessor.js';
 import DocMeasure from './DocMeasure.js';
 import DocumentContext from './DocumentContext.js';
 import PageElementWriter from './PageElementWriter.js';
+import { calculatePageHeight } from './PageSize.js';
 import ColumnCalculator from './columnCalculator.js';
 import TableProcessor from './TableProcessor.js';
 import Line from './Line.js';
@@ -233,6 +234,14 @@ class LayoutBuilder {
 		this.processNode(docStructure);
 		// Backgrounds, headers and footers must not participate in page break decisions.
 		const pageBreakNodes = this.contentNodes.slice();
+
+		// Resolve automatic heights from the body before positioning headers and footers.
+		for (const page of this.writer.context().pages) {
+			if (page.pageSize.height === Infinity) {
+				page.pageSize.height = calculatePageHeight(page, page.pageMargins);
+			}
+		}
+
 		this.addHeadersAndFooters(header, footer);
 		this.addWatermark(watermark, pdfDocument, defaultStyle);
 
