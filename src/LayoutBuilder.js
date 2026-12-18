@@ -998,6 +998,7 @@ class LayoutBuilder {
 	processRow({ marginX = [0, 0], dontBreakRows = false, keepRowSpanTogether = false, rowsWithoutPageBreak = 0, cells, widths, gaps, tableNode, tableBody, rowIndex, height, snakingColumns = false }) {
 		const isUnbreakableRow = dontBreakRows || rowIndex <= rowsWithoutPageBreak - 1;
 		const rowContext = this.writer.context();
+		const rowTop = rowContext.y;
 		const detachedBlock = rowContext.detachedBlock;
 		const repeatablesAtRowStart = this.writer.repeatables.length;
 		let pageBreaks = [];
@@ -1040,7 +1041,7 @@ class LayoutBuilder {
 				}
 				// Each row needs its own break position. Headers belonging to nested
 				// tables are inside this row's borders, unlike its own/ancestor headers.
-				data = { ...data };
+				data = { ...data, contentY: rowContext.y };
 				if (tableNode) {
 					for (let j = repeatablesAtRowStart; j < this.writer.repeatables.length; j++) {
 						data.y -= this.writer.repeatables[j].height;
@@ -1189,7 +1190,9 @@ class LayoutBuilder {
 			}
 		}
 
-		const bottomByPage = this.writer.context().completeColumnGroup(height, endingSpanCell);
+		// A row that moved before any content fit starts below the repeated headers and padding.
+		const movedTop = pageBreaks.length === 1 && pageBreaks[0].prevY === rowTop ? pageBreaks[0].contentY : undefined;
+		const bottomByPage = rowContext.completeColumnGroup(height, endingSpanCell, movedTop);
 
 		if (tableNode) {
 			tableNode._bottomByPage = bottomByPage;
