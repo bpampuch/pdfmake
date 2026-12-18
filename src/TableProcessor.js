@@ -563,6 +563,7 @@ class TableProcessor {
 				let leftCellBorder = false;
 				let rightCellBorder = false;
 				let colIndex = xs[i].index;
+				const rightColumn = i + 1 < l ? xs[i + 1].index : body[rowIndex].length;
 
 				// current cell
 				if (colIndex < body[rowIndex].length) {
@@ -578,8 +579,8 @@ class TableProcessor {
 				}
 
 				// after cell
-				if (colIndex + 1 < body[rowIndex].length && !rightCellBorder) {
-					let cell = body[rowIndex][colIndex + 1];
+				if (rightColumn < body[rowIndex].length && !rightCellBorder) {
+					let cell = body[rowIndex][rightColumn];
 					rightCellBorder = cell.border ? cell.border[0] : this.layout.defaultBorder;
 				}
 
@@ -628,10 +629,10 @@ class TableProcessor {
 					if (fillColor || overlayPattern) {
 						let widthLeftBorder = leftCellBorder ? this.layout.vLineWidth(colIndex, this.tableNode) : 0;
 						let widthRightBorder;
-						if ((colIndex === 0 || colIndex + 1 == body[rowIndex].length) && !rightCellBorder) {
-							widthRightBorder = this.layout.vLineWidth(colIndex + 1, this.tableNode);
+						if (rightColumn === body[rowIndex].length && !rightCellBorder) {
+							widthRightBorder = this.layout.vLineWidth(rightColumn, this.tableNode);
 						} else if (rightCellBorder) {
-							widthRightBorder = this.layout.vLineWidth(colIndex + 1, this.tableNode) / 2;
+							widthRightBorder = this.layout.vLineWidth(rightColumn, this.tableNode) / 2;
 						} else {
 							widthRightBorder = 0;
 						}
