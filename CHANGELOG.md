@@ -7,6 +7,7 @@
 - Updated linebreak to 2.2.0 for faster line breaking
 - `download()` now uses native browser APIs available in all supported browsers, so FileSaver was removed
 - SVG dimensions are now determined directly by `@pdfmake/svg-to-pdfkit`
+- Fixed cross-origin redirects for HTTP(S) resource downloads in Node.js so `Authorization` and `Cookie` are sent only to the original origin
 
 ## 0.3.16 - 2026-12-04
 
