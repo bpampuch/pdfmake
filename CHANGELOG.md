@@ -9,6 +9,7 @@
 - SVG dimensions are now determined directly by `@pdfmake/svg-to-pdfkit`
 - Fixed cross-origin redirects for HTTP(S) resource downloads in Node.js so `Authorization` and `Cookie` are sent only to the original origin
 - Fixed underestimated canvas bounds for quadratic paths
+- Fixed header and footer layout on auto-height pages
 
 ## 0.3.16 - 2026-12-04
 
