@@ -547,6 +547,16 @@ class ElementWriter extends EventEmitter {
 			page.items.splice(index, 0, item);
 		}
 	}
+
+	/**
+	 * Removes the items of the page from the given index on.
+	 *
+	 * @param {object} page
+	 * @param {number} index
+	 */
+	removePageItemsFrom(page, index) {
+		page.items.splice(index);
+	}
 }
 
 export default ElementWriter;

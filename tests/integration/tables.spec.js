@@ -1018,4 +1018,258 @@ describe('Integration test: tables', function () {
 		assert.ok(findFillIndex(lastItems, '#0000ff') < findLineIndex(lastItems, 'Nested'));
 	});
 
+	describe('line below the last row on a page (#2869)', function () {
+		var noBorder = text => ({ text: text || '', border: [false, false, false, false] });
+		var big = (text, options) => Object.assign({ text: text, fontSize: 28 }, options);
+		var rows = (count, row) => Array.from({ length: count }, (_, index) => row(index));
+		// rows alternate between cells with borders and a row ending with a cell without borders
+		var alternatingRows = count => rows(count, index => index % 2 ? [big('a' + index), noBorder()] : [big('b' + index), big('c' + index)]);
+
+		function horizontalLines(page) {
+			return page.items.filter(entry => entry.type === 'vector' && entry.item.type === 'line' && entry.item.y1 === entry.item.y2)
+				.map(entry => entry.item);
+		}
+
+		function lineYs(page) {
+			return [...new Set(horizontalLines(page).map(line => line.y1))].sort((a, b) => a - b);
+		}
+
+		function hasLine(page, y, x) {
+			return horizontalLines(page).some(line => line.y1 === y && line.x1 < x && line.x2 > x);
+		}
+
+		function textYs(page, x) {
+			return page.items.filter(entry => entry.type === 'line' && entry.item.x < x).map(entry => entry.item.y);
+		}
+
+		// centers of the two '*' columns of a table on an A6 page
+		var leftColumn = 90;
+		var rightColumn = 200;
+
+		[{ headerRows: 0 }, { headerRows: 1 }, { dontBreakRows: true }].forEach(function (options) {
+			it('does not draw the bottom border of a cell without borders when the next row starts on the next page, ' + JSON.stringify(options), function () {
+				var fullRow = () => ['ABC', 'DEF', 'GHI', 'JKL'];
+				var spanRow = () => ['ABC', { text: 'XYZ', colSpan: 2 }, '', { text: '', border: [false, false, false, false] }];
+				var pages = testHelper.renderPages('A4', {
+					content: [
+						{ text: ' ', fontSize: 360 },
+						{
+							table: Object.assign({
+								widths: ['*', '*', '*', '*'],
+								heights: 50,
+								body: [fullRow(), spanRow(), fullRow(), spanRow(), fullRow(), spanRow(), fullRow(), spanRow()]
+							}, options)
+						}
+					]
+				});
+
+				var columnWidth = (PAGE_SIZES.A4[0] - testHelper.MARGINS.left - testHelper.MARGINS.right) / 4;
+				var columnCenter = column => testHelper.MARGINS.left + columnWidth * (column + 0.5);
+
+				assert.equal(pages.length, 2);
+
+				// rows 0 to 5 fit on the first page, row 6 starts on the next page
+				var firstPageYs = lineYs(pages[0]);
+				assert.equal(firstPageYs.length, 7);
+
+				// the next row on the same page still draws its top border below the cell without borders
+				assert.equal(hasLine(pages[0], firstPageYs[2], columnCenter(3)), true);
+
+				// at the bottom of the page, only the last row on the page decides the line
+				var bottomY = firstPageYs[6];
+				assert.equal(hasLine(pages[0], bottomY, columnCenter(0)), true);
+				assert.equal(hasLine(pages[0], bottomY, columnCenter(1)), true);
+				assert.equal(hasLine(pages[0], bottomY, columnCenter(3)), false);
+
+				// the line above the moved row on the next page, below the repeated header if there is one
+				var secondPageYs = lineYs(pages[1]);
+				assert.equal(hasLine(pages[1], secondPageYs[options.headerRows || 0], columnCenter(3)), true);
+			});
+		});
+
+		it('does not draw the bottom border of a cell without borders for the last row kept with the header', function () {
+			var pages = testHelper.renderPages('A6', {
+				content: [
+					{ text: 'x', margin: [0, 250, 0, 0] },
+					{
+						table: {
+							widths: ['*', '*'],
+							headerRows: 1,
+							keepWithHeaderRows: 1,
+							body: [['H1', 'H2'], [big('k0'), noBorder()], [big('b1'), big('c1')], [big('b2'), big('c2')]]
+						}
+					}
+				]
+			});
+
+			assert.equal(pages.length, 2);
+			var bottomY = lineYs(pages[0]).pop();
+			assert.ok(bottomY > Math.max(...textYs(pages[0], rightColumn)));
+			assert.equal(hasLine(pages[0], bottomY, leftColumn), true);
+			assert.equal(hasLine(pages[0], bottomY, rightColumn), false);
+		});
+
+		it('does not draw the line below a header without a bottom border when the next row starts on the next page', function () {
+			var pages = testHelper.renderPages('A6', {
+				content: [
+					{ text: 'x', margin: [0, 290, 0, 0] },
+					{
+						table: {
+							widths: ['*', '*'],
+							headerRows: 1,
+							body: [[{ text: 'H1', border: [true, true, true, false] }, { text: 'H2', border: [true, true, true, false] }], [big('b0'), big('c0')], [big('b1'), big('c1')]]
+						}
+					}
+				]
+			});
+
+			assert.equal(pages.length, 2);
+			// the header stays at the bottom of the first page without a line below it
+			var headerY = Math.max(...textYs(pages[0], rightColumn));
+			assert.equal(lineYs(pages[0]).filter(y => y > headerY).length, 0);
+			// the repeated header keeps the line above the first row on the next page
+			var secondPageYs = lineYs(pages[1]);
+			assert.equal(hasLine(pages[1], secondPageYs[1], leftColumn), true);
+			assert.equal(hasLine(pages[1], secondPageYs[1], rightColumn), true);
+		});
+
+		it('does not draw the bottom border of a cell without borders when a row too tall for a page starts on the next page', function () {
+			var pages = testHelper.renderPages('A6', {
+				content: [{
+					table: {
+						widths: ['*', '*'],
+						dontBreakRows: true,
+						body: [[big('b0'), noBorder()], [big('b1'), noBorder()], [{ text: 'line\n'.repeat(60) }, 'z']]
+					}
+				}]
+			});
+
+			assert.ok(pages.length > 2);
+			var bottomY = lineYs(pages[0]).pop();
+			assert.equal(hasLine(pages[0], bottomY, leftColumn), true);
+			assert.equal(hasLine(pages[0], bottomY, rightColumn), false);
+		});
+
+		it('draws the line below a row in its own column when the next row moves from a snaking column to the next page', function () {
+			var pages = testHelper.renderPages('A5', {
+				content: [
+					{ text: ' ', fontSize: 58 },
+					{
+						snakingColumns: true,
+						columnGap: 10,
+						columns: [{
+							table: {
+								widths: ['*'],
+								dontBreakRows: true,
+								body: [[{ text: 'a', border: [true, true, true, false] }], [{ text: 'lorem ipsum '.repeat(70), rowSpan: 3 }], [{}], [{}], ['b']]
+							}
+						}, {}]
+					}
+				]
+			});
+
+			assert.equal(pages.length, 2);
+			var left = testHelper.MARGINS.left;
+			var columnWidth = (PAGE_SIZES.A5[0] - left - testHelper.MARGINS.right - 10) / 2;
+			// the row span fills the first column of the second page, the last row moves to the second column
+			var lines = horizontalLines(pages[1]);
+			var spanBottom = Math.max(...lines.filter(line => line.x1 < left + columnWidth).map(line => line.y1));
+			assert.ok(spanBottom > Math.max(...textYs(pages[1], left + columnWidth)));
+			assert.equal(lines.filter(line => line.y1 === spanBottom && line.x1 > left + columnWidth).length, 0);
+		});
+
+		it('does not draw the bottom border of a cell without borders at the end of a snaking column', function () {
+			var pages = testHelper.renderPages('A6', {
+				content: [{
+					snakingColumns: true,
+					columnGap: 10,
+					columns: [{ table: { widths: [50, 50], body: alternatingRows(24) } }, {}]
+				}]
+			});
+
+			var left = testHelper.MARGINS.left;
+			// the lowest line in the first column is below its last row, a row ending with a cell without borders
+			var firstColumnLines = horizontalLines(pages[0]).filter(line => line.x1 < left + 100);
+			var bottomY = Math.max(...firstColumnLines.map(line => line.y1));
+			assert.equal(hasLine(pages[0], bottomY, left + 25), true);
+			assert.equal(hasLine(pages[0], bottomY, left + 75), false);
+		});
+
+		it('draws the line between rows in its own column when a table flows into the next snaking column', function () {
+			var pages = testHelper.renderPages('A6', {
+				content: [{
+					snakingColumns: true,
+					columnGap: 10,
+					columns: [{ table: { widths: [60], body: rows(20, index => ['R' + index]) } }, {}]
+				}]
+			});
+
+			assert.equal(pages.length, 1);
+			var left = testHelper.MARGINS.left;
+			var lines = horizontalLines(pages[0]);
+			var texts = pages[0].items.filter(entry => entry.type === 'line').map(entry => entry.item);
+			var firstColumnBottom = Math.max(...lines.filter(line => line.x1 === left).map(line => line.y1));
+			var secondColumnBottom = Math.max(...lines.filter(line => line.x1 > left).map(line => line.y1));
+			var lastTextInFirstColumn = Math.max(...texts.filter(line => line.x < left + 60).map(line => line.y));
+			var lastTextInSecondColumn = Math.max(...texts.filter(line => line.x > left + 60).map(line => line.y));
+
+			assert.ok(firstColumnBottom > lastTextInFirstColumn, 'the last row in the first column keeps its bottom border');
+			assert.ok(secondColumnBottom > lastTextInSecondColumn);
+			assert.ok(secondColumnBottom < firstColumnBottom, 'the second column has no line at the bottom of the first column');
+		});
+
+		[false, true].forEach(function (rowSpan) {
+			it('does not draw the bottom border of a cell without borders when its row breaks across pages, rowSpan=' + rowSpan, function () {
+				// with rowSpan, the long cell spans the breaking row and the row below it
+				var longCell = { text: 'line\n'.repeat(23), rowSpan: rowSpan ? 2 : 1 };
+				var body = rowSpan
+					? [['a', 'b'], [longCell, noBorder()], [{}, noBorder()], ['x', 'y']]
+					: [['a', 'b'], [longCell, noBorder()], ['x', 'y']];
+				var pages = testHelper.renderPages('A6', { content: [{ table: { widths: ['*', '*'], body: body } }] });
+
+				assert.ok(pages.length > 1);
+				// below the line under the first row, the cells without borders get no line on the first page
+				var rightColumnYs = horizontalLines(pages[0]).filter(line => line.x1 < rightColumn && line.x2 > rightColumn).map(line => line.y1);
+				assert.equal(Math.max(...rightColumnYs), lineYs(pages[0])[1]);
+				if (!rowSpan) {
+					// the breaking row still closes its own cell with a border at the bottom of the page
+					assert.equal(hasLine(pages[0], lineYs(pages[0]).pop(), leftColumn), true);
+				}
+			});
+		});
+
+		it('draws the top border of the next row when it starts on the page and breaks across pages', function () {
+			var pages = testHelper.renderPages('A6', {
+				content: [{ table: { widths: ['*', '*'], body: [['a', noBorder()], ['long', { text: 'line\n'.repeat(30) }], ['x', 'y']] } }]
+			});
+
+			assert.ok(pages.length > 1);
+			// the line between the first row and the second row, which starts on the first page
+			var lineY = lineYs(pages[0])[1];
+			assert.equal(hasLine(pages[0], lineY, rightColumn), true);
+		});
+
+		it('draws the top border of an empty row below a cell without a bottom border', function () {
+			var pages = testHelper.renderPages('A6', {
+				content: [{
+					table: {
+						widths: [50, 50],
+						body: [
+							[{ text: 'A', border: [true, true, true, false] }, 'B'],
+							[{ stack: [] }, { stack: [] }],
+							['C', 'D']
+						]
+					},
+					// without bottom padding the empty row is only as tall as its top padding
+					layout: { paddingBottom: () => 0 }
+				}]
+			});
+
+			var ys = lineYs(pages[0]);
+			assert.equal(ys.length, 4);
+			// the empty row stays on the page, so its top border is drawn below 'A'
+			assert.equal(hasLine(pages[0], ys[1], testHelper.MARGINS.left + 25), true);
+		});
+	});
+
 });
