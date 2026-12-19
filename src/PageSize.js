@@ -59,7 +59,9 @@ export function calculatePageHeight(page, margins) {
 		} else if (item.item._height) {
 			return item.item._height;
 		} else if (item.type === 'vector') {
-			if (typeof item.item.y1 !== 'undefined') {
+			if (item.item.type === 'ellipse') {
+				return item.item.r2;
+			} else if (typeof item.item.y1 !== 'undefined') {
 				return item.item.y1 > item.item.y2 ? item.item.y1 : item.item.y2;
 			} else {
 				return item.item.h;

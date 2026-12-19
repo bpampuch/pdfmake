@@ -50,6 +50,19 @@ describe('Integration test: basics', function () {
 		assert.deepEqual(pages.map(page => page.items[page.items.length - 1].item.y), bodyEnds);
 	});
 
+	it('includes the full ellipse on an auto-height page', function () {
+		var pages = testHelper.renderPages('A6', {
+			content: [{
+				section: [{ canvas: [{ type: 'ellipse', x: 25, y: 80, r1: 15, r2: 60, color: 'red' }] }],
+				pageSize: { width: 300, height: 'auto' },
+				pageMargins: [20, 30, 25, 40]
+			}]
+		});
+
+		assert.equal(pages.length, 1);
+		assert.equal(pages[0].pageSize.height, 30 + 80 + 60 + 40);
+	});
+
 	it('renders text with margin', function () {
 		var customMargin = 10;
 		var anotherCustomMargin = 13;
