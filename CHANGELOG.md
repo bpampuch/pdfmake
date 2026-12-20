@@ -11,6 +11,7 @@
 - Fixed underestimated canvas bounds for quadratic paths
 - Fixed header and footer layout on auto-height pages
 - Fixed clipped ellipses on auto-height pages
+- Fixed incorrect margins after a table inside a nested list or stack spans multiple pages
 
 ## 0.3.16 - 2026-12-04
 
