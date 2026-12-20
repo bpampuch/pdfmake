@@ -410,8 +410,10 @@ class DocumentContext extends EventEmitter {
 		const { pageCtx, isSnapshot } = this.pageSnapshot();
 		pageCtx.availableWidth = this.getCurrentPage().pageSize.width - this.pageMargins.left - this.pageMargins.right;
 		if (isSnapshot && this.marginXTopParent) {
-			pageCtx.availableWidth -= this.marginXTopParent[0];
-			pageCtx.availableWidth -= this.marginXTopParent[1];
+			// The outer column group also includes enclosing stack margins and list indents.
+			// Detached blocks do not save active margins.
+			pageCtx.availableWidth -= pageCtx.activeMarginLeft ?? this.marginXTopParent[0];
+			pageCtx.availableWidth -= pageCtx.activeMarginRight ?? this.marginXTopParent[1];
 		}
 	}
 

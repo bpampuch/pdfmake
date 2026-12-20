@@ -6,6 +6,46 @@ describe('Integration test: tables', function () {
 
 	var testHelper = new integrationTestHelper();
 
+	it('keeps the right margin after a table spans pages inside a nested list', function () {
+		var table = { widths: ['*'], body: Array.from({ length: 24 }, (_, i) => ['Row ' + i]) };
+		var pages = testHelper.renderPages('A6', {
+			content: [
+				{ margin: [20, 0, 15, 0], ol: [{ ol: [{ columns: [{ table }] }] }] },
+				{ text: 'Total', alignment: 'right' }
+			]
+		});
+
+		assert.equal(pages.length, 2);
+		var total = pages[1].items.find(item => item.type === 'line' && item.item.inlines[0].text === 'Total').item;
+		assert.ok(Math.abs(total.x + total.getWidth() - (PAGE_SIZES.A6[0] - testHelper.MARGINS.right)) < 0.000001);
+	});
+
+	it('preserves stack margins when pageBreakBefore moves a table cell', function () {
+		var pages = testHelper.renderPages('A6', {
+			content: [
+				{
+					margin: [20, 0, 15, 0],
+					stack: [
+						{
+							margin: [7, 0, 3, 0],
+							table: { widths: ['*'], body: [['First'], [{ id: 'next', text: 'Second', margin: [3, 0, 5, 0] }]] }
+						},
+						{ text: 'Inside' }
+					]
+				},
+				{ text: 'Outside' }
+			],
+			pageBreakBefore: node => node.id === 'next'
+		});
+
+		assert.equal(pages.length, 2);
+		var lines = pages[1].items.filter(item => item.type === 'line').map(item => item.item);
+		assert.deepEqual(lines.map(line => line.inlines[0].text), ['Second', 'Inside', 'Outside']);
+		var width = PAGE_SIZES.A6[0] - testHelper.MARGINS.left - testHelper.MARGINS.right;
+		assert.ok(Math.abs(lines[1].maxWidth - (width - 20 - 15)) < 0.000001);
+		assert.ok(Math.abs(lines[2].maxWidth - width) < 0.000001);
+	});
+
 	['middle', 'bottom'].forEach(function (verticalAlignment) {
 		[false, true].forEach(function (rowSpan) {
 			[[15, 12], [20, 6], [20, 12]].forEach(function ([precedingLines, cellLines]) {

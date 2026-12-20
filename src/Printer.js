@@ -93,14 +93,6 @@ class PdfPrinter {
 			pages = pages.slice(0, maxNumberPages);
 		}
 
-		// if pageSize.height is set to Infinity, calculate the actual height of the page that
-		// was laid out using the height of each of the items in the page.
-		pages.forEach(page => {
-			if (page.pageSize.height === Infinity) {
-				page.pageSize.height = calculatePageHeight(page, page.pageMargins);
-			}
-		});
-
 		const renderer = new Renderer(this.pdfKitDoc, options.progressCallback);
 		renderer.renderPages(pages);
 
@@ -244,45 +236,6 @@ function embedFiles(docDefinition, pdfKitDoc) {
 			pdfKitDoc.file(file.src, file);
 		}
 	}
-}
-
-function calculatePageHeight(page, margins) {
-	function getItemHeight(item) {
-		if (typeof item.item.getHeight === 'function') {
-			return item.item.getHeight();
-		} else if (item.item._height) {
-			return item.item._height;
-		} else if (item.type === 'vector') {
-			if (typeof item.item.y1 !== 'undefined') {
-				return item.item.y1 > item.item.y2 ? item.item.y1 : item.item.y2;
-			} else {
-				return item.item.h;
-			}
-		} else {
-			// TODO: add support for next item types
-			return 0;
-		}
-	}
-
-	function getBottomPosition(item) {
-		let top = item.item.y || 0;
-		let height = getItemHeight(item);
-		return top + height;
-	}
-
-	let fixedMargins = normalizePageMargin(margins || 40);
-	let height = fixedMargins.top;
-
-	page.items.forEach(item => {
-		let bottomPosition = getBottomPosition(item);
-		if (bottomPosition > height) {
-			height = bottomPosition;
-		}
-	});
-
-	height += fixedMargins.bottom;
-
-	return height;
 }
 
 export default PdfPrinter;

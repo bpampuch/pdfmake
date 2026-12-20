@@ -287,6 +287,17 @@ describe('Printer', function () {
 		assert.deepEqual(PDFDocument.prototype.addPage.mock.calls[1][0].size, [300, 230]);
 	});
 
+	it('should print an auto-height page with a multi-column footer', async function () {
+		printer = new Printer(fontDescriptors, virtualfs, new URLResolver(virtualfs, undefined, 5, defaultUrlProtocols));
+		await printer.createPdfKitDocument({
+			pageSize: { width: 300, height: 'auto' },
+			content: [{ canvas: [{ type: 'rect', x: 0, y: 0, w: 100, h: 30 }] }],
+			footer: { columns: ['Left', { text: 'Right', alignment: 'right' }] }
+		});
+
+		assert.deepEqual(PDFDocument.prototype.addPage.mock.calls[0][0].size, [300, 110]);
+	});
+
 	it('should print only the require number of pages', async function () {
 		printer = new Printer(fontDescriptors, virtualfs, new URLResolver(virtualfs, undefined, 5, defaultUrlProtocols));
 
