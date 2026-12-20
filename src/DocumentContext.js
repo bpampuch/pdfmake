@@ -166,7 +166,7 @@ class DocumentContext extends EventEmitter {
 		};
 	}
 
-	completeColumnGroup(height, endingCell) {
+	completeColumnGroup(height, endingCell, movedTop) {
 		let saved = this.snapshots.pop();
 
 		// Track the maximum bottom position across all columns (including overflowed).
@@ -221,10 +221,11 @@ class DocumentContext extends EventEmitter {
 
 		let y = saved.bottomMost.y;
 		if (height) {
+			const previousBottom = saved.bottomByPage[saved.page] ?? saved.y;
 			if (saved.page === saved.bottomMost.page) {
-				if ((saved.y + height) > y) {
-					y = saved.y + height;
-				}
+				y = Math.max(y, saved.y + height);
+			} else if (movedTop !== undefined && previousBottom <= saved.y) {
+				y = Math.max(y, movedTop + height);
 			} else {
 				y += height;
 			}
