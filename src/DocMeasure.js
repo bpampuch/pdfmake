@@ -194,8 +194,9 @@ class DocMeasure {
 			let textMargin = node.toc.textMargin || [0, 0, 0, 0];
 
 			if (node.toc.sortBy === 'title') {
+				const getTitle = item => Array.isArray(item.text) ? item.text.map(getTitle).join('') : item.text;
 				node.toc._items.sort((a, b) => {
-					return a._textNodeRef.text.localeCompare(b._textNodeRef.text, node.toc.sortLocale);
+					return getTitle(a._textNodeRef).localeCompare(getTitle(b._textNodeRef), node.toc.sortLocale);
 				});
 			}
 

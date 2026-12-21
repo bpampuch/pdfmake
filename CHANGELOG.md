@@ -14,6 +14,7 @@
 - Fixed incorrect margins after a table inside a nested list or stack spans multiple pages
 - Fixed extra height when a table row with a configured height moves to the next page
 - Fixed fragmented clickable areas in multi-word external links
+- Fixed table of contents sorting by title when headings contain styled text
 
 ## 0.3.16 - 2026-12-04
 
