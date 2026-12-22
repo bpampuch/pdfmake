@@ -1,3 +1,4 @@
+import { getSVGDimensions } from '@pdfmake/svg-to-pdfkit';
 import TextInlines from './TextInlines.js';
 import StyleContextStack from './StyleContextStack.js';
 import ColumnCalculator from './columnCalculator.js';
@@ -13,13 +14,11 @@ class DocMeasure {
 		pdfDocument,
 		styleDictionary,
 		defaultStyle,
-		svgMeasure,
 		tableLayouts
 	) {
 		this.pdfDocument = pdfDocument;
 		this.textInlines = new TextInlines(pdfDocument);
 		this.styleStack = new StyleContextStack(styleDictionary, defaultStyle);
-		this.svgMeasure = svgMeasure;
 		this.tableLayouts = tableLayouts;
 	}
 
@@ -142,9 +141,12 @@ class DocMeasure {
 	}
 
 	measureSVG(node) {
-		let dimensions = this.svgMeasure.measureSVG(node.svg);
+		const { width, height } = getSVGDimensions(node.svg);
 
-		this.measureImageWithDimensions(node, dimensions);
+		this.measureImageWithDimensions(node, {
+			width: width === undefined ? undefined : parseFloat(width),
+			height: height === undefined ? undefined : parseFloat(height)
+		});
 
 		node._font = this.styleStack.getProperty('font');
 
@@ -156,9 +158,6 @@ class DocMeasure {
 		} else if (!isNumber(node._height)) {
 			throw new Error('SVG is missing defined height.');
 		}
-
-		// scale SVG based on final dimension
-		node.svg = this.svgMeasure.writeDimensions(node.svg, { width: node._width, height: node._height });
 
 		return node;
 	}
@@ -195,8 +194,9 @@ class DocMeasure {
 			let textMargin = node.toc.textMargin || [0, 0, 0, 0];
 
 			if (node.toc.sortBy === 'title') {
+				const getTitle = item => Array.isArray(item.text) ? item.text.map(getTitle).join('') : item.text;
 				node.toc._items.sort((a, b) => {
-					return a._textNodeRef.text.localeCompare(b._textNodeRef.text, node.toc.sortLocale);
+					return getTitle(a._textNodeRef).localeCompare(getTitle(b._textNodeRef), node.toc.sortLocale);
 				});
 			}
 

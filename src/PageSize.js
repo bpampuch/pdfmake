@@ -1,4 +1,4 @@
-import sizes from './standardPageSizes.js';
+import { PAGE_SIZES } from 'pdfkit';
 import { isString, isNumber } from './helpers/variableType.js';
 
 export function normalizePageSize(pageSize, pageOrientation) {
@@ -13,7 +13,7 @@ export function normalizePageSize(pageSize, pageOrientation) {
 
 	function pageSizeToWidthAndHeight(pageSize) {
 		if (isString(pageSize)) {
-			let size = sizes[pageSize.toUpperCase()];
+			let size = PAGE_SIZES[pageSize.toUpperCase()];
 			if (!size) {
 				throw new Error(`Page size ${pageSize} not recognized`);
 			}
@@ -50,4 +50,45 @@ export function normalizePageMargin(margin) {
 	}
 
 	return margin;
+}
+
+export function calculatePageHeight(page, margins) {
+	function getItemHeight(item) {
+		if (typeof item.item.getHeight === 'function') {
+			return item.item.getHeight();
+		} else if (item.item._height) {
+			return item.item._height;
+		} else if (item.type === 'vector') {
+			if (item.item.type === 'ellipse') {
+				return item.item.r2;
+			} else if (typeof item.item.y1 !== 'undefined') {
+				return item.item.y1 > item.item.y2 ? item.item.y1 : item.item.y2;
+			} else {
+				return item.item.h;
+			}
+		} else {
+			// TODO: add support for next item types
+			return 0;
+		}
+	}
+
+	function getBottomPosition(item) {
+		let top = item.item.y || 0;
+		let height = getItemHeight(item);
+		return top + height;
+	}
+
+	let fixedMargins = normalizePageMargin(margins || 40);
+	let height = fixedMargins.top;
+
+	page.items.forEach(item => {
+		let bottomPosition = getBottomPosition(item);
+		if (bottomPosition > height) {
+			height = bottomPosition;
+		}
+	});
+
+	height += fixedMargins.bottom;
+
+	return height;
 }

@@ -109,7 +109,7 @@ describe('PDFDocument', function () {
 			var image = pdfDocument.provideImage('logo');
 			assert.equal(image.width, 12);
 			assert.equal(image.height, 6);
-			assert(image.obj, 'The image should be embedded as a PDF object');
+			assert.ok(image.obj, 'The image should be embedded as a PDF object');
 			assert.strictEqual(pdfDocument._imageRegistry.logo, image);
 		});
 
@@ -128,7 +128,7 @@ describe('PDFDocument', function () {
 				var image = pdfDocument.provideImage('logo');
 				assert.equal(image.width, 12);
 				assert.equal(image.height, 6);
-				assert(image.obj, 'The image should be embedded as a PDF object');
+				assert.ok(image.obj, 'The image should be embedded as a PDF object');
 				assert.strictEqual(pdfDocument._imageRegistry.logo, image);
 				assert.strictEqual(pdfDocument.images.logo, data);
 			});

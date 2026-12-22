@@ -67,10 +67,10 @@ describe('DocMeasure', function () {
 
 			docPreprocessor.preprocessText(node);
 			var result = dm.measureLeaf(node);
-			assert(called);
-			assert(node._inlines);
-			assert(node._minWidth);
-			assert(node._maxWidth);
+			assert.ok(called);
+			assert.ok(node._inlines);
+			assert.ok(node._minWidth);
+			assert.ok(node._maxWidth);
 
 			assert.equal(node._inlines.length, 1);
 			assert.equal(node._minWidth, 1);
@@ -86,8 +86,8 @@ describe('DocMeasure', function () {
 			docPreprocessor.preprocessColumns(node);
 			var result = docMeasure.measureColumns(node);
 
-			assert(result.columns[0]._minWidth);
-			assert(result.columns[0]._maxWidth);
+			assert.ok(result.columns[0]._minWidth);
+			assert.ok(result.columns[0]._maxWidth);
 		});
 
 		it('should calculate _minWidth and _maxWidth of all columns', function () {
@@ -127,8 +127,8 @@ describe('DocMeasure', function () {
 			docPreprocessor.preprocessVerticalContainer(node);
 			var result = docMeasure.measureVerticalContainer(node);
 
-			assert(result.stack[0]._minWidth);
-			assert(result.stack[0]._maxWidth);
+			assert.ok(result.stack[0]._minWidth);
+			assert.ok(result.stack[0]._maxWidth);
 		});
 
 		it('should calculate _minWidth and _maxWidth of all elements', function () {
@@ -158,10 +158,10 @@ describe('DocMeasure', function () {
 			docPreprocessor.preprocessList(node);
 			var result = docMeasure.measureUnorderedList(node);
 
-			assert(result.ul[0]._minWidth);
-			assert(result.ul[0]._maxWidth);
+			assert.ok(result.ul[0]._minWidth);
+			assert.ok(result.ul[0]._maxWidth);
 
-			assert(result._gapSize);
+			assert.ok(result._gapSize);
 		});
 	});
 
@@ -171,10 +171,10 @@ describe('DocMeasure', function () {
 			docPreprocessor.preprocessList(node);
 			var result = docMeasure.measureOrderedList(node);
 
-			assert(result.ol[0]._minWidth);
-			assert(result.ol[0]._maxWidth);
+			assert.ok(result.ol[0]._minWidth);
+			assert.ok(result.ol[0]._maxWidth);
 
-			assert(result._gapSize);
+			assert.ok(result._gapSize);
 		});
 
 		it('should not increase listMarker when list item is a nested list', function () {
@@ -211,8 +211,8 @@ describe('DocMeasure', function () {
 			docPreprocessor.preprocessList(node);
 			var result = docMeasure.measureOrderedList(node);
 
-			assert(node, result);
-			assert(node._gapSize.width > 0);
+			assert.ok(node, result);
+			assert.ok(node._gapSize.width > 0);
 			assert.equal(node._minWidth, 7 * 12 + node._gapSize.width);
 			assert.equal(node._maxWidth, 14 * 12 + node._gapSize.width);
 		});
@@ -254,13 +254,13 @@ describe('DocMeasure', function () {
 			docPreprocessor.preprocessTable(tableNode);
 			var result = docMeasure.measureTable(tableNode);
 
-			assert(result.table.body[0][0]._minWidth);
-			assert(result.table.body[0][0]._maxWidth);
-			assert(result.table.body[0][3]._minWidth);
-			assert(result.table.body[0][3]._maxWidth);
-			assert(result.table.widths[0]._maxWidth);
-			assert(result.table.widths[0]._minWidth);
-			assert(result.table.widths[0].width);
+			assert.ok(result.table.body[0][0]._minWidth);
+			assert.ok(result.table.body[0][0]._maxWidth);
+			assert.ok(result.table.body[0][3]._minWidth);
+			assert.ok(result.table.body[0][3]._maxWidth);
+			assert.ok(result.table.widths[0]._maxWidth);
+			assert.ok(result.table.widths[0]._minWidth);
+			assert.ok(result.table.widths[0].width);
 		});
 
 		it('should not spoil widths if measureTable has been called before', function () {
@@ -268,9 +268,9 @@ describe('DocMeasure', function () {
 			var result = docMeasure.measureTable(tableNode);
 			result = docMeasure.measureTable(result);
 
-			assert(result.table.widths[0]._maxWidth);
-			assert(result.table.widths[0]._minWidth);
-			assert(result.table.widths[0].width);
+			assert.ok(result.table.widths[0]._maxWidth);
+			assert.ok(result.table.widths[0]._minWidth);
+			assert.ok(result.table.widths[0].width);
 			assert.equal(result.table.widths[0].width, '*');
 		});
 
@@ -279,9 +279,9 @@ describe('DocMeasure', function () {
 			var result = docMeasure.measureTable(tableNode);
 
 			result.table.widths.forEach(function (width) {
-				assert(width._maxWidth);
-				assert(width._minWidth);
-				assert(width.width);
+				assert.ok(width._maxWidth);
+				assert.ok(width._minWidth);
+				assert.ok(width.width);
 			});
 		});
 
@@ -310,7 +310,7 @@ describe('DocMeasure', function () {
 			docPreprocessor.preprocessTable(node);
 			docMeasure.measureTable(node);
 
-			assert(node.table.widths instanceof Array);
+			assert.ok(node.table.widths instanceof Array);
 			assert.equal(node.table.widths.length, 4);
 			node.table.widths.forEach(function (w) {
 				assert.equal(w.width, 'auto');
@@ -339,9 +339,9 @@ describe('DocMeasure', function () {
 			docMeasure.measureTable(tableNode);
 
 			var rows = tableNode.table.body.length;
-			assert(tableNode.table.body[rows - 1][1]._span !== undefined);
-			assert(tableNode.table.body[rows - 1][2]._span !== undefined);
-			assert(tableNode.table.body[rows - 1][3]._span === undefined);
+			assert.ok(tableNode.table.body[rows - 1][1]._span !== undefined);
+			assert.ok(tableNode.table.body[rows - 1][2]._span !== undefined);
+			assert.ok(tableNode.table.body[rows - 1][3]._span === undefined);
 			assert.equal(tableNode.table.body[rows - 1][1]._minWidth, 0);
 			assert.equal(tableNode.table.body[rows - 1][1]._maxWidth, 0);
 			assert.equal(tableNode.table.body[rows - 1][2]._minWidth, 0);
@@ -386,8 +386,8 @@ describe('DocMeasure', function () {
 			docPreprocessor.preprocessTable(tableNode);
 			docMeasure.measureTable(tableNode);
 
-			assert(tableNode.table.widths[0]._minWidth > col0min);
-			assert(tableNode.table.widths[1]._minWidth > col1min);
+			assert.ok(tableNode.table.widths[0]._minWidth > col0min);
+			assert.ok(tableNode.table.widths[1]._minWidth > col1min);
 
 			assert.equal(tableNode.table.widths[0]._minWidth, col1min + 1 * 12 / 2);
 			assert.equal(tableNode.table.widths[1]._minWidth, col1min + 1 * 12 / 2);
@@ -452,16 +452,16 @@ describe('DocMeasure', function () {
 			docMeasure.measureTable(tableNode);
 
 			var rows = tableNode.table.body.length;
-			assert(tableNode.table.body[rows - 3][0]._span !== undefined);
-			assert(tableNode.table.body[rows - 2][0]._span !== undefined);
-			assert(tableNode.table.body[rows - 1][0]._span === undefined);
+			assert.ok(tableNode.table.body[rows - 3][0]._span !== undefined);
+			assert.ok(tableNode.table.body[rows - 2][0]._span !== undefined);
+			assert.ok(tableNode.table.body[rows - 1][0]._span === undefined);
 
 			assert.equal(tableNode.table.body[rows - 3][0]._minWidth, 0);
 			assert.equal(tableNode.table.body[rows - 3][0]._maxWidth, 0);
 			assert.equal(tableNode.table.body[rows - 2][0]._minWidth, 0);
 			assert.equal(tableNode.table.body[rows - 2][0]._maxWidth, 0);
-			assert(tableNode.table.body[rows - 1][0]._minWidth !== 0);
-			assert(tableNode.table.body[rows - 1][0]._maxWidth !== 0);
+			assert.ok(tableNode.table.body[rows - 1][0]._minWidth !== 0);
+			assert.ok(tableNode.table.body[rows - 1][0]._maxWidth !== 0);
 		});
 	});
 
@@ -508,9 +508,9 @@ describe('DocMeasure', function () {
 			[{ width: 200, height: 80 }, { width: 80, height: 200 }].forEach(function (dimensions) {
 				var node = { fit: [100, 60] };
 				docMeasure.measureImageWithDimensions(node, dimensions);
-				assert(node._width <= 100);
-				assert(node._height <= 60);
-				assert(node._width === 100 || node._height === 60);
+				assert.ok(node._width <= 100);
+				assert.ok(node._height <= 60);
+				assert.ok(node._width === 100 || node._height === 60);
 				assert.equal(node._width / node._height, dimensions.width / dimensions.height);
 			});
 		});

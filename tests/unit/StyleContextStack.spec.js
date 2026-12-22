@@ -65,11 +65,11 @@ describe('StyleContextStack', function () {
 
 	describe('getProperty', function () {
 		it('should return null for an empty stack', function () {
-			assert(!(new StyleContextStack().getProperty('fontSize')));
+			assert.ok(!(new StyleContextStack().getProperty('fontSize')));
 		});
 
 		it('should return null if default style has been provided, but does not define the property', function () {
-			assert(!stackWithDefaultStyle.getProperty('unknownProperty'));
+			assert.ok(!stackWithDefaultStyle.getProperty('unknownProperty'));
 		});
 
 		it('should return property value from default style if found', function () {

@@ -1,5 +1,5 @@
 import assert from 'node:assert';
-import sizes from '../../src/standardPageSizes.js';
+import { PAGE_SIZES } from 'pdfkit';
 import integrationTestHelper from './integrationTestHelper.js';
 
 describe('Integration test: columns', function () {
@@ -24,7 +24,7 @@ describe('Integration test: columns', function () {
 		var pages = testHelper.renderPages('A5', dd);
 
 		var columnCount = 2,
-			columnSpacing = (sizes.A5[0] + dd.defaultStyle.columnGap) / columnCount;
+			columnSpacing = (PAGE_SIZES.A5[0] + dd.defaultStyle.columnGap) / columnCount;
 
 		assert.equal(pages.length, 1);
 		assert.equal(pages[0].items.length, 4);
@@ -55,7 +55,7 @@ describe('Integration test: columns', function () {
 		var pages = testHelper.renderPages('A5', dd);
 
 		var columnCount = 3,
-			columnSpacing = (sizes.A5[0] - (testHelper.MARGINS.left + testHelper.MARGINS.right) + dd.defaultStyle.columnGap) / columnCount;
+			columnSpacing = (PAGE_SIZES.A5[0] - (testHelper.MARGINS.left + testHelper.MARGINS.right) + dd.defaultStyle.columnGap) / columnCount;
 
 
 		assert.equal(pages.length, 1);
@@ -93,7 +93,7 @@ describe('Integration test: columns', function () {
 		var leftColumnSpacing = testHelper.MARGINS.left,
 			definedWidth = dd.content[0].columns[0].width,
 			rightColumnSpacing = testHelper.MARGINS.left + definedWidth + dd.defaultStyle.columnGap,
-			starWidth = sizes.A5[0] - (testHelper.MARGINS.left + testHelper.MARGINS.right) - dd.defaultStyle.columnGap - definedWidth;
+			starWidth = PAGE_SIZES.A5[0] - (testHelper.MARGINS.left + testHelper.MARGINS.right) - dd.defaultStyle.columnGap - definedWidth;
 
 
 		assert.equal(pages.length, 1);
@@ -149,9 +149,9 @@ describe('Integration test: columns', function () {
 
 		var definedWidth = dd.content[0].columns[2].width,
 			autoColumnSpacing = testHelper.MARGINS.left,
-			fixedColumnSpacing = sizes.A5[0] - testHelper.MARGINS.right - definedWidth,
+			fixedColumnSpacing = PAGE_SIZES.A5[0] - testHelper.MARGINS.right - definedWidth,
 			autoWidth = Math.max(...items.slice(0, 2).map(node => node.maxWidth)),
-			starWidth = sizes.A5[0] - (testHelper.MARGINS.left + testHelper.MARGINS.right) - 2 * dd.defaultStyle.columnGap - definedWidth - autoWidth,
+			starWidth = PAGE_SIZES.A5[0] - (testHelper.MARGINS.left + testHelper.MARGINS.right) - 2 * dd.defaultStyle.columnGap - definedWidth - autoWidth,
 			starColumnSpacing = autoColumnSpacing + autoWidth + dd.defaultStyle.columnGap;
 
 

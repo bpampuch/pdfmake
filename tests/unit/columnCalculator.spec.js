@@ -121,9 +121,9 @@ describe('ColumnCalculator', function () {
 			];
 
 			ColumnCalculator.buildColumnWidths(columns, 320);
-			assert(columns[0]._calcWidth > 30);
-			assert(columns[1]._calcWidth > 31);
-			assert(columns[2]._calcWidth > 220);
+			assert.ok(columns[0]._calcWidth > 30);
+			assert.ok(columns[1]._calcWidth > 31);
+			assert.ok(columns[2]._calcWidth > 220);
 		});
 
 		it('should first take into account auto columns and then divide remaining space equally between all star if there is enough space for the table', function () {
@@ -134,7 +134,7 @@ describe('ColumnCalculator', function () {
 			];
 
 			ColumnCalculator.buildColumnWidths(columns, 320);
-			assert(columns[1]._calcWidth > 31);
+			assert.ok(columns[1]._calcWidth > 31);
 			assert.equal(columns[0]._calcWidth, columns[0]._calcWidth);
 			assert.equal(columns[0]._calcWidth + columns[1]._calcWidth + columns[2]._calcWidth, 320);
 		});

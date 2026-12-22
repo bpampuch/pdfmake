@@ -30,11 +30,11 @@ describe('Integration test: repeated table headers in snaking columns', function
 						if (kind === 'table') {
 							var headers = lines.filter(entry => text(entry) === 'H');
 							var dataColumns = Array.from(new Set(data.map(entry => entry.item.x)));
-							assert(dataColumns.length > 1);
+							assert.ok(dataColumns.length > 1);
 							assert.deepEqual(headers.map(entry => entry.item.x), dataColumns);
 						}
 						pages[0].items.filter(entry => entry.type === 'vector').forEach(function (entry) {
-							assert(Math.max(entry.item.x1 || 0, entry.item.x2 || 0) <= pages[0].pageSize.width);
+							assert.ok(Math.max(entry.item.x1 || 0, entry.item.x2 || 0) <= pages[0].pageSize.width);
 						});
 					});
 				});
@@ -65,13 +65,13 @@ describe('Integration test: repeated table headers in snaking columns', function
 				var pages = testHelper.renderPages('A6', {
 					content: [{ tableAlignment: alignment, table: { widths: [190], headerRows: 1, body: [['OUTER'], [snaking]] } }]
 				});
-				assert(pages.length >= 2);
+				assert.ok(pages.length >= 2);
 				var first = pages[0].items.find(entry => entry.type === 'line' && text(entry) === 'OUTER').item;
 				var rows = [];
 				pages.forEach(function (page) {
 					var lines = page.items.filter(entry => entry.type === 'line');
 					assert.equal(lines.filter(entry => text(entry) === 'OUTER').length, 1);
-					assert(lines.some(entry => text(entry) === 'OUTER' && Math.abs(entry.item.x - first.x) < 1e-8 && entry.item.y === first.y));
+					assert.ok(lines.some(entry => text(entry) === 'OUTER' && Math.abs(entry.item.x - first.x) < 1e-8 && entry.item.y === first.y));
 					rows.push(...lines.filter(entry => /^R\d+$/.test(text(entry))).map(text));
 				});
 				assert.deepEqual(rows, Array.from({ length: count }, (_, i) => 'R' + i));
@@ -106,7 +106,7 @@ describe('Integration test: repeated table headers in snaking columns', function
 			var pages = testHelper.renderPages('A6', {
 				content: [{ tableAlignment: alignment, table: { widths: [140], headerRows: 1, body: [['OUTER'], [inner]] } }]
 			});
-			assert(pages.length >= 2);
+			assert.ok(pages.length >= 2);
 			var positions = {};
 			var rows = [];
 			pages.forEach(function (page) {
@@ -143,7 +143,7 @@ describe('Integration test: repeated table headers in snaking columns', function
 								} : { width: width, text: '' })
 							}]
 						});
-						assert(pages.length >= 2);
+						assert.ok(pages.length >= 2);
 						var rows = [];
 						pages.forEach(function (page) {
 							var lines = page.items.filter(entry => entry.type === 'line');
@@ -155,7 +155,7 @@ describe('Integration test: repeated table headers in snaking columns', function
 							assert.deepEqual(headers.map(entry => round(entry.item.x)).sort((a, b) => a - b), dataColumns.sort((a, b) => a - b));
 							headers.forEach(function (header) {
 								var firstRow = data.find(entry => Math.abs(entry.item.x - header.item.x) < 1e-8);
-								assert(header.item.y < firstRow.item.y);
+								assert.ok(header.item.y < firstRow.item.y);
 							});
 						});
 						assert.deepEqual(rows, Array.from({ length: rowCount }, (_, i) => 'R' + i));

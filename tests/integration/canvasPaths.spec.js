@@ -33,7 +33,7 @@ describe('Integration test: canvas paths (#1290)', function () {
 		} finally {
 			document.moveTo = original;
 		}
-		assert(points.length > 0);
+		assert.ok(points.length > 0);
 		for (let i = 0; i < points.length; i += 2) {
 			assert.deepStrictEqual(points[i], points[i + 1]);
 		}
@@ -71,6 +71,8 @@ describe('Integration test: canvas paths (#1290)', function () {
 		{ d: 'M 10 10 L 210 10', width: 210, height: 10 },
 		{ d: 'M 0 0 C 0 100 100 100 100 0', width: 100, height: 75 },
 		{ d: 'M 0 0 C 100 0 100 100 0 100', width: 75, height: 100 },
+		{ d: 'M 0 0 Q 50 180 100 40', width: 100, height: 101.25 },
+		{ d: 'M 0 0 Q 180 50 40 100', width: 101.25, height: 100 },
 		{ d: 'M 0 0 C 10 20 20 40 30 60', width: 30, height: 60 },
 		{ d: 'M 0 50 A 50 50 0 0 0 100 50', width: 100, height: 100 },
 		{ d: 'M 10 20 l 20 20 z l 50 60', width: 60, height: 80 }
@@ -79,10 +81,10 @@ describe('Integration test: canvas paths (#1290)', function () {
 			var helper = new IntegrationTestHelper();
 			var node = { canvas: [{ type: 'path', d: testCase.d }] };
 			var pages = helper.renderPages('A4', { content: [node, { text: 'AFTER' }] });
-			assert(Math.abs(node._minWidth - testCase.width) < 1e-8);
-			assert(Math.abs(node._minHeight - testCase.height) < 1e-8);
+			assert.ok(Math.abs(node._minWidth - testCase.width) < 1e-8);
+			assert.ok(Math.abs(node._minHeight - testCase.height) < 1e-8);
 			var text = pages[0].items.find(item => item.type === 'line').item;
-			assert(Math.abs(text.y - (40 + testCase.height)) < 1e-8);
+			assert.ok(Math.abs(text.y - (40 + testCase.height)) < 1e-8);
 		});
 	});
 
@@ -105,7 +107,7 @@ describe('Integration test: canvas paths (#1290)', function () {
 			{ text: 'AFTER' }
 		] });
 		assert.equal(pages.length, 2);
-		assert(pages[1].items.some(item => item.type === 'vector' && item.item.type === 'path'));
+		assert.ok(pages[1].items.some(item => item.type === 'vector' && item.item.type === 'path'));
 		assert.equal(pages[1].items.find(item => item.type === 'line').item.y, 140);
 	});
 });

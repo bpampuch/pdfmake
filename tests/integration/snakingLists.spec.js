@@ -5,7 +5,7 @@ describe('Integration test: lists in snaking columns', function () {
 	var testHelper = new IntegrationTestHelper();
 
 	function near(actual, expected) {
-		assert(Math.abs(actual - expected) < 1e-8, actual + ' should equal ' + expected);
+		assert.ok(Math.abs(actual - expected) < 1e-8, actual + ' should equal ' + expected);
 	}
 
 	['ul', 'ol'].forEach(function (type) {
@@ -16,7 +16,7 @@ describe('Integration test: lists in snaking columns', function () {
 			var pages = testHelper.renderPages('A6', { content: [outer, { text: 'OUTSIDE' }] });
 			var columnWidth = (217.64 - outer._gapSize.width - 10) / 2;
 			var firstX = 40 + outer._gapSize.width + inner._gapSize.width;
-			assert(pages.length >= 2);
+			assert.ok(pages.length >= 2);
 			pages.forEach(function (page) {
 				page.items.filter(item => item.type === 'line').forEach(function (entry) {
 					var text = entry.item.inlines.map(inline => inline.text).join('');
@@ -45,7 +45,7 @@ describe('Integration test: lists in snaking columns', function () {
 								columns: [{ width: firstWidth, margin: [margin, 0, 5, 0], stack: [outer, { text: 'AFTER' }] }, { width: secondWidth, text: '' }]
 							}, { text: 'OUTSIDE' }]
 						});
-						assert(pages.length >= 2);
+						assert.ok(pages.length >= 2);
 						var outerIndent = nested ? outer._gapSize.width : 0;
 						var indent = list._gapSize.width + outerIndent;
 						var items = [];
@@ -71,7 +71,7 @@ describe('Integration test: lists in snaking columns', function () {
 									var marker = page.items.filter(item => item.item.x >= base - 1 && item.item.x < base + width).find(item => type === 'ul'
 										? item.type === 'vector' && item.item.y >= line.y && item.item.y < line.y + testHelper.LINE_HEIGHT
 										: item.type === 'line' && item.item !== line && item.item.y === line.y && /^\d+\.\s*$/.test(item.item.inlines.map(inline => inline.text).join('')));
-									assert(marker);
+									assert.ok(marker);
 									near(marker.item.x, line.x - list._gapSize.width + (type === 'ul' ? 2 : 0));
 								}
 							});

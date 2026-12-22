@@ -166,7 +166,7 @@ class DocumentContext extends EventEmitter {
 		};
 	}
 
-	completeColumnGroup(height, endingCell) {
+	completeColumnGroup(height, endingCell, movedTop) {
 		let saved = this.snapshots.pop();
 
 		// Track the maximum bottom position across all columns (including overflowed).
@@ -221,10 +221,11 @@ class DocumentContext extends EventEmitter {
 
 		let y = saved.bottomMost.y;
 		if (height) {
+			const previousBottom = saved.bottomByPage[saved.page] ?? saved.y;
 			if (saved.page === saved.bottomMost.page) {
-				if ((saved.y + height) > y) {
-					y = saved.y + height;
-				}
+				y = Math.max(y, saved.y + height);
+			} else if (movedTop !== undefined && previousBottom <= saved.y) {
+				y = Math.max(y, movedTop + height);
 			} else {
 				y += height;
 			}
@@ -409,8 +410,10 @@ class DocumentContext extends EventEmitter {
 		const { pageCtx, isSnapshot } = this.pageSnapshot();
 		pageCtx.availableWidth = this.getCurrentPage().pageSize.width - this.pageMargins.left - this.pageMargins.right;
 		if (isSnapshot && this.marginXTopParent) {
-			pageCtx.availableWidth -= this.marginXTopParent[0];
-			pageCtx.availableWidth -= this.marginXTopParent[1];
+			// The outer column group also includes enclosing stack margins and list indents.
+			// Detached blocks do not save active margins.
+			pageCtx.availableWidth -= pageCtx.activeMarginLeft ?? this.marginXTopParent[0];
+			pageCtx.availableWidth -= pageCtx.activeMarginRight ?? this.marginXTopParent[1];
 		}
 	}
 

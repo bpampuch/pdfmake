@@ -1,10 +1,50 @@
 import assert from 'node:assert';
-import sizes from '../../src/standardPageSizes.js';
+import { PAGE_SIZES } from 'pdfkit';
 import integrationTestHelper from './integrationTestHelper.js';
 
 describe('Integration test: tables', function () {
 
 	var testHelper = new integrationTestHelper();
+
+	it('keeps the right margin after a table spans pages inside a nested list', function () {
+		var table = { widths: ['*'], body: Array.from({ length: 24 }, (_, i) => ['Row ' + i]) };
+		var pages = testHelper.renderPages('A6', {
+			content: [
+				{ margin: [20, 0, 15, 0], ol: [{ ol: [{ columns: [{ table }] }] }] },
+				{ text: 'Total', alignment: 'right' }
+			]
+		});
+
+		assert.equal(pages.length, 2);
+		var total = pages[1].items.find(item => item.type === 'line' && item.item.inlines[0].text === 'Total').item;
+		assert.ok(Math.abs(total.x + total.getWidth() - (PAGE_SIZES.A6[0] - testHelper.MARGINS.right)) < 0.000001);
+	});
+
+	it('preserves stack margins when pageBreakBefore moves a table cell', function () {
+		var pages = testHelper.renderPages('A6', {
+			content: [
+				{
+					margin: [20, 0, 15, 0],
+					stack: [
+						{
+							margin: [7, 0, 3, 0],
+							table: { widths: ['*'], body: [['First'], [{ id: 'next', text: 'Second', margin: [3, 0, 5, 0] }]] }
+						},
+						{ text: 'Inside' }
+					]
+				},
+				{ text: 'Outside' }
+			],
+			pageBreakBefore: node => node.id === 'next'
+		});
+
+		assert.equal(pages.length, 2);
+		var lines = pages[1].items.filter(item => item.type === 'line').map(item => item.item);
+		assert.deepEqual(lines.map(line => line.inlines[0].text), ['Second', 'Inside', 'Outside']);
+		var width = PAGE_SIZES.A6[0] - testHelper.MARGINS.left - testHelper.MARGINS.right;
+		assert.ok(Math.abs(lines[1].maxWidth - (width - 20 - 15)) < 0.000001);
+		assert.ok(Math.abs(lines[2].maxWidth - width) < 0.000001);
+	});
 
 	['middle', 'bottom'].forEach(function (verticalAlignment) {
 		[false, true].forEach(function (rowSpan) {
@@ -85,9 +125,9 @@ describe('Integration test: tables', function () {
 					]
 				});
 				var tableWidth = 80 + 2 * TABLE_PADDING_X + 2 * TABLE_BORDER_STRENGTH;
-				var freeWidth = sizes.A6[0] - 80 - 13 - 27 - tableWidth;
+				var freeWidth = PAGE_SIZES.A6[0] - 80 - 13 - 27 - tableWidth;
 				var offset = alignment === 'center' ? freeWidth / 2 : (alignment === 'right' ? freeWidth : 0);
-				assert(pages.length > 1);
+				assert.ok(pages.length > 1);
 				pages.forEach(function (page) {
 					var lines = page.items.filter(node => node.type === 'line');
 					lines.forEach(function (node) {
@@ -96,8 +136,8 @@ describe('Integration test: tables', function () {
 					});
 					var borders = page.items.filter(node => node.type === 'vector' && node.item.type === 'line');
 					borders.forEach(function (node) {
-						assert(node.item.x1 >= 40 + 13 + offset);
-						assert(node.item.x2 <= 40 + 13 + offset + tableWidth);
+						assert.ok(node.item.x1 >= 40 + 13 + offset);
+						assert.ok(node.item.x2 <= 40 + 13 + offset + tableWidth);
 					});
 				});
 			});
@@ -137,15 +177,15 @@ describe('Integration test: tables', function () {
 		var centered = render('center');
 		var borders = left.filter(node => node.type === 'vector' && node.item.type === 'line');
 		var rightEdge = Math.max(...borders.map(node => Math.max(node.item.x1, node.item.x2))) + 1.5;
-		var offset = (sizes.A6[0] - 40 - rightEdge) / 2;
+		var offset = (PAGE_SIZES.A6[0] - 40 - rightEdge) / 2;
 		assert.equal(left.length, centered.length);
 		left.forEach(function (node, index) {
 			var item = centered[index].item;
 			if (node.type === 'line' || node.item.type === 'rect') {
-				assert(Math.abs(item.x - node.item.x - offset) < 0.000001);
+				assert.ok(Math.abs(item.x - node.item.x - offset) < 0.000001);
 			} else {
-				assert(Math.abs(item.x1 - node.item.x1 - offset) < 0.000001);
-				assert(Math.abs(item.x2 - node.item.x2 - offset) < 0.000001);
+				assert.ok(Math.abs(item.x1 - node.item.x1 - offset) < 0.000001);
+				assert.ok(Math.abs(item.x2 - node.item.x2 - offset) < 0.000001);
 			}
 		});
 	});
@@ -174,7 +214,7 @@ describe('Integration test: tables', function () {
 				snakingColumns: true
 			}
 		});
-		var columnWidth = (sizes.A6[0] - 80 - 10) / 2;
+		var columnWidth = (PAGE_SIZES.A6[0] - 80 - 10) / 2;
 		var offset = (columnWidth - 50) / 2;
 		var origins = [40, 40 + columnWidth + 10];
 		var foundSecondColumn = false;
@@ -182,13 +222,13 @@ describe('Integration test: tables', function () {
 			page.items.filter(node => node.type === 'line').forEach(function (node) {
 				var isAfter = node.item.inlines[0].text === 'After';
 				var expected = origins.map(x => x + (isAfter ? 0 : offset + 5));
-				assert(expected.some(x => Math.abs(x - node.item.x) < 0.000001), 'Unexpected x: ' + node.item.x);
+				assert.ok(expected.some(x => Math.abs(x - node.item.x) < 0.000001), 'Unexpected x: ' + node.item.x);
 				if (node.item.x > origins[1]) {
 					foundSecondColumn = true;
 				}
 			});
 		});
-		assert(foundSecondColumn);
+		assert.ok(foundSecondColumn);
 	});
 
 	it('renders a simple table', function () {
@@ -344,7 +384,7 @@ describe('Integration test: tables', function () {
 						};
 					}
 					var pages = testHelper.renderPages('A6', { content: [nested] });
-					assert(pages.length > 2);
+					assert.ok(pages.length > 2);
 					pages.forEach(function (page) {
 						var lines = page.items.filter(node => node.type === 'line');
 						var headers = lines.filter(node => /^Inner /.test(node.item.inlines.map(inline => inline.text).join('')));
@@ -356,7 +396,7 @@ describe('Integration test: tables', function () {
 							headers.forEach(function (header) {
 								assert.equal(borders.filter(node => node.item.y1 <= header.item.y &&
 									node.item.y2 >= header.item.y + header.item.getHeight()).length, 2);
-								assert(fills.some(node => node.item.y <= header.item.y &&
+								assert.ok(fills.some(node => node.item.y <= header.item.y &&
 									node.item.y + node.item.h >= header.item.y + header.item.getHeight()));
 							});
 						});
@@ -403,7 +443,7 @@ describe('Integration test: tables', function () {
 		assert.deepEqual(getColumnText(lines, { cell: 0 }), 'C1');
 		assert.deepEqual(getColumnText(lines, { cell: 1 }), 'C2');
 
-		var starWidth = sizes.A6[0] - (testHelper.MARGINS.left + testHelper.MARGINS.right) - definedWidth - 4 * TABLE_PADDING_X - 3 * TABLE_BORDER_STRENGTH;
+		var starWidth = PAGE_SIZES.A6[0] - (testHelper.MARGINS.left + testHelper.MARGINS.right) - definedWidth - 4 * TABLE_PADDING_X - 3 * TABLE_BORDER_STRENGTH;
 		assert.equal(lines[1].item.maxWidth, starWidth);
 	});
 
@@ -489,7 +529,7 @@ describe('Integration test: tables', function () {
 		var lines = render(true);
 		assert.equal(lines[1].item.x, baseline[1].item.x);
 		assert.equal(lines[1].item.maxWidth, baseline[1].item.maxWidth);
-		assert(lines.length > baseline.length + 1);
+		assert.ok(lines.length > baseline.length + 1);
 		assert.equal(lines.slice(baseline.length).map(line => line.item.inlines.map(inline => inline.text).join('')).join(''), comment);
 	});
 
@@ -515,8 +555,8 @@ describe('Integration test: tables', function () {
 
 		var lines = getCells(pages, { pageNumber: 0 });
 		var percentageCell = lines.find(line => line.item.inlines.map(inline => inline.text).join('') === 'Percent data');
-		assert(percentageCell);
-		assert(percentageCell.item.getWidth() <= percentageCell.item.maxWidth);
+		assert.ok(percentageCell);
+		assert.ok(percentageCell.item.getWidth() <= percentageCell.item.maxWidth);
 	});
 
 	it('renders a simple table with rowspan', function () {
@@ -583,7 +623,7 @@ describe('Integration test: tables', function () {
 					}
 				});
 
-				assert(pages.length > 1);
+				assert.ok(pages.length > 1);
 				assert.deepEqual(getPageItems(pages), getPageItems(testHelper.renderPages('A4', explicit)));
 				var texts = pages.flatMap(page => page.items.filter(node => node.type === 'line'))
 					.map(node => node.item.inlines.map(inline => inline.text).join(''));
@@ -593,7 +633,7 @@ describe('Integration test: tables', function () {
 					var lines = page.items.filter(node => node.type === 'line');
 					var bottom = Math.max(...lines.map(node => node.item.y + node.item.getHeight()));
 					page.items.filter(node => node.type === 'vector' && node.item.type === 'line').forEach(function (node) {
-						assert(Math.max(node.item.y1, node.item.y2) <= bottom + TABLE_PADDING_Y + TABLE_BORDER_STRENGTH);
+						assert.ok(Math.max(node.item.y1, node.item.y2) <= bottom + TABLE_PADDING_Y + TABLE_BORDER_STRENGTH);
 					});
 				});
 			});
@@ -809,6 +849,36 @@ describe('Integration test: tables', function () {
 		var linesByPage = pages.map(page => page.items.filter(item => item.type === 'line')
 			.map(item => item.item.inlines[0].text).filter(text => /^G[0-4]$/.test(text)));
 		assert.deepEqual(linesByPage, [[], ['G0', 'G1', 'G2', 'G3'], ['G4']]);
+	});
+
+	[[30, 0], [12, 1]].forEach(function ([height, headerRows]) {
+		it('does not add the content height to a row moved to the next page with headerRows=' + headerRows + ' (#1369)', function () {
+			var pages = testHelper.renderPages('A4', {
+				content: ['With same height:', {
+					table: {
+						headerRows: headerRows,
+						heights: height,
+						body: Array.from({ length: 45 }, (_, i) => ['Row ' + (i + 1), 'Column B'])
+					}
+				}]
+			});
+			var rows = getCells(pages, { pageNumber: 1 }).filter(line => line.item.x === startX);
+			var spacing = rows[headerRows + 1].item.y - rows[headerRows].item.y;
+			assert.equal(spacing, Math.max(height, testHelper.LINE_HEIGHT) + 2 * TABLE_PADDING_Y + TABLE_BORDER_STRENGTH);
+		});
+	});
+
+	it('keeps the same spacing when only one cell fits before a page break, in either column (#1369)', function () {
+		function spacing(firstRow) {
+			var pages = testHelper.renderPages('A4', {
+				content: [{ margin: [0, 745, 0, 0], table: { heights: 30, body: [firstRow, ['C', 'D']] } }]
+			});
+			var lines = getCells(pages, { pageNumber: 1 });
+			assert.equal(lines.length, 3);
+			return lines[1].item.y - lines[0].item.y;
+		}
+
+		assert.equal(spacing([{ text: 'A', fontSize: 6 }, 'B']), spacing(['B', { text: 'A', fontSize: 6 }]));
 	});
 
 	it('keeps row heights stable when rowSpan crosses pages with dontBreakRows (#2895)', function () {

@@ -7,6 +7,7 @@
   "exports": {
     ".": {
       "browser": "./build/pdfmake.js",
+      "react-native": "./build/pdfmake.js",
       "node": {
         "import": "./js/pdfmake.node.mjs",
         "require": "./js/pdfmake.node.cjs"
@@ -35,21 +36,20 @@
     "test": "tests"
   },
   "dependencies": {
-    "@noble/hashes": "^2.4.0",
-    "@pdfmake/svg-to-pdfkit": "~0.2.0",
+    "@noble/hashes": "^2.5.1",
+    "@pdfmake/svg-to-pdfkit": "github:pdfmake/svg-to-pdfkit#a9ac0d80520924b8198fa9c8643b3925d115d4c3",
     "linebreak": "^2.2.0",
-    "pdfkit": "^0.21.0",
-    "xmldoc": "^2.0.3"
+    "pdfkit": "^0.21.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "buffer": "^6.0.3",
-    "es-check": "^9.9.1",
-    "eslint": "^10.16.0",
-    "eslint-plugin-jsdoc": "^62.9.0 || ^65.7.2",
+    "es-check": "^9.9.2",
+    "eslint": "^10.17.0",
+    "eslint-plugin-jsdoc": "^62.9.0 || ^65.8.8",
     "globals": "^17.15.0",
     "npm-run-all": "^4.1.5",
-    "rolldown": "^1.4.0",
+    "rolldown": "^1.5.1",
     "vitest": "^4.1.12 || ^5.1.2"
   },
   "engines": {

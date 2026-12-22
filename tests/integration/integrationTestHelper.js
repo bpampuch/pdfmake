@@ -1,7 +1,6 @@
 import PDFDocument from '../../src/PDFDocument.js';
-import sizes from '../../src/standardPageSizes.js';
+import { PAGE_SIZES } from 'pdfkit';
 import LayoutBuilder from '../../src/LayoutBuilder.js';
-import SVGMeasure from '../../src/SVGMeasure.js';
 
 export default class IntegrationTestHelper {
 	constructor() {
@@ -11,7 +10,7 @@ export default class IntegrationTestHelper {
 	}
 
 	renderPages(sizeName, docDefinition, options = {}) {
-		var size = sizes[sizeName];
+		var size = PAGE_SIZES[sizeName];
 		docDefinition.images = docDefinition.images || {};
 		docDefinition.attachments = docDefinition.attachments || {};
 		var fontDescriptors = {
@@ -30,7 +29,7 @@ export default class IntegrationTestHelper {
 		}
 
 		this.pdfDocument = new PDFDocument(fontDescriptors, docDefinition.images, docDefinition.patterns || {}, docDefinition.attachments, { size: [pageSize.width, pageSize.height], compress: false });
-		var builder = new LayoutBuilder(pageSize, { left: this.MARGINS.left, right: this.MARGINS.right, top: this.MARGINS.top, bottom: this.MARGINS.bottom }, new SVGMeasure(), options.unbreakableOverflow);
+		var builder = new LayoutBuilder(pageSize, { left: this.MARGINS.left, right: this.MARGINS.right, top: this.MARGINS.top, bottom: this.MARGINS.bottom }, options.unbreakableOverflow);
 
 		return builder.layoutDocument(
 			docDefinition.content,

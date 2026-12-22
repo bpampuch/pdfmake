@@ -30,7 +30,7 @@ describe('TextDecorator', function () {
 	function assertRectangle(callIndex, expected) {
 		var args = pdfDocument.rect.mock.calls[callIndex];
 		assert.equal(args.length, expected.length);
-		args.forEach((value, index) => assert(Math.abs(value - expected[index]) < 1e-10,
+		args.forEach((value, index) => assert.ok(Math.abs(value - expected[index]) < 1e-10,
 			'Rectangle coordinate ' + index + ': expected ' + expected[index] + ', received ' + value));
 	}
 
@@ -182,7 +182,7 @@ describe('TextDecorator', function () {
 		it('should clip wavy decorations to their width and wave height', function () {
 			decorator.drawDecorations(createLine([{ width: 7, decorationStyle: 'wavy' }]), 10, 20);
 			assertRectangle(0, [10, 38.6, 7, 2]);
-			assert(pdfDocument.bezierCurveTo.mock.calls.length > 0);
+			assert.ok(pdfDocument.bezierCurveTo.mock.calls.length > 0);
 			expect(pdfDocument.stroke).toHaveBeenCalledExactlyOnceWith('black');
 			expect(pdfDocument.save).toHaveBeenCalledBefore(pdfDocument.clip);
 			expect(pdfDocument.clip).toHaveBeenCalledBefore(pdfDocument.moveTo);

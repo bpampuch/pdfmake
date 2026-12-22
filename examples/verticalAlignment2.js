@@ -173,7 +173,7 @@ var docDefinition = {
 						'',
 						{
 							table: {
-								heights: [20, "*", 20],
+								heights: [20, 'auto', 20],
 								body: [
 									['ColG', 'ColH'],
 									['vstretsh', '9'],

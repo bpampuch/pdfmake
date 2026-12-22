@@ -22,10 +22,10 @@ describe('Integration test: character spacing', function () {
 				assert.deepEqual(inlines.map(inline => inline.text), Array.from(sample.text));
 				var x = 0;
 				inlines.forEach(function (inline) {
-					assert(Math.abs(inline.x - x) < 1e-10);
+					assert.ok(Math.abs(inline.x - x) < 1e-10);
 					x += testHelper.getWidthOfString(inline.text) + spacing;
 				});
-				assert(Math.abs(pages[0].items[0].item.getWidth() - x) < 1e-10);
+				assert.ok(Math.abs(pages[0].items[0].item.getWidth() - x) < 1e-10);
 			});
 		});
 	});

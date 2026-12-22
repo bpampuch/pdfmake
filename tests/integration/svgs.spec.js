@@ -1,8 +1,6 @@
 import assert from 'node:assert';
 import integrationTestHelper from './integrationTestHelper.js';
-import SVGMeasure from '../../src/SVGMeasure.js';
-
-// NOTE: more tests for SVGMeasure in ../SVGMeasure.js
+import Renderer from '../../src/Renderer.js';
 
 describe('Integration Test: svg\'s', function () {
 
@@ -65,8 +63,22 @@ describe('Integration Test: svg\'s', function () {
 	});
 
 	describe('dimensions', function () {
+		[
+			{ label: 'an XML declaration and doctype' },
+			{ label: 'a multi-line SVG tag', attributes: '\n\t' },
+			{ label: 'a comment containing an opening tag', comment: '<!-- <svg -->\n' },
+			{ label: 'a comment containing other dimensions', comment: '<!-- <svg width="123" height="456"> -->\n' }
+		].forEach(({ label, attributes = ' ', comment = '' }) => {
+			it('reads dimensions in points with ' + label, function () {
+				var svg = '<?xml version="1.0" encoding="UTF-8"?>\n' +
+					'<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">\n' +
+					comment + '<svg width="105pt"' + attributes + 'height="222pt" viewBox="0 0 105.43 222"></svg>';
+				var pages = testHelper.renderPages('A6', { content: [{ svg }] });
+				var item = pages[0].items[0].item;
+				assert.deepStrictEqual([item._width, item._height], [105, 222]);
+			});
+		});
 
-		var svgMeasure = new SVGMeasure();
 
 		it('reads height and width from svg', function () {
 			var dd = {
@@ -136,7 +148,7 @@ describe('Integration Test: svg\'s', function () {
 			assert.equal(Number(svgNode._height).toFixed(2), 300.20);
 		});
 
-		it('writes width and height from definition to svg', function () {
+		it('uses width and height from the definition while keeping the SVG dimensions', function () {
 			var dd = {
 				content: [
 					{
@@ -150,13 +162,12 @@ describe('Integration Test: svg\'s', function () {
 			var pages = testHelper.renderPages('A6', dd);
 
 			var svgNode = pages[0].items[0].item;
-			var svgDimensions = svgMeasure.measureSVG(svgNode.svg);
-
-			assert.equal(svgDimensions.width, 400);
-			assert.equal(svgDimensions.height, 800);
+			assert.equal(svgNode._width, 400);
+			assert.equal(svgNode._height, 800);
+			assert.match(svgNode.svg, /width="200" height="100"/);
 		});
 
-		it('writes width and height from definition to svg (decimals)', function () {
+		it('keeps decimal width and height from the definition', function () {
 			var dd = {
 				content: [
 					{
@@ -170,10 +181,83 @@ describe('Integration Test: svg\'s', function () {
 			var pages = testHelper.renderPages('A6', dd);
 
 			var svgNode = pages[0].items[0].item;
-			var svgDimensions = svgMeasure.measureSVG(svgNode.svg);
+			assert.equal(svgNode._width, 400.15);
+			assert.equal(svgNode._height, 800.35);
+		});
 
-			assert.equal(svgDimensions.width, 400.15);
-			assert.equal(svgDimensions.height, 800.35);
+		[
+			{ label: 'an explicit viewBox', attributes: 'viewBox="0 0 100 50"', bounds: [20, 10] },
+			{ label: 'pixel dimensions', attributes: 'width="100px" height="50px"', bounds: [20, 10] },
+			{ label: 'absolute units without a viewBox', attributes: 'width="10cm" height="5cm"', bounds: [5.291667, 2.645833] },
+			{ label: 'percentages without a viewBox', attributes: 'width="100%" height="50%"', bounds: [10, 5] },
+			{ label: 'an invalid viewBox', attributes: 'width="100" height="50" viewBox="0,,0,100,50"', bounds: [20, 10] },
+			{ label: 'SVG pixels converted to points', attributes: 'viewBox="0 0 100 50"', options: { assumePt: false }, bounds: [20, 10] },
+			{
+				label: 'an explicit preserveAspectRatio viewport',
+				attributes: 'viewBox="0 0 100 50"',
+				options: { preserveAspectRatio: 'none', width: 120, height: 60 },
+				bounds: [20, 10]
+			},
+			{
+				label: 'a caller-supplied viewport override',
+				attributes: 'width="100" height="50"',
+				options: { viewportOverride: { width: 80, height: 40 } },
+				bounds: [20, 10]
+			},
+			{
+				label: 'an undefined viewport override',
+				attributes: 'viewBox="0 0 100 50"',
+				options: { viewportOverride: undefined },
+				bounds: [20, 10]
+			}
+		].forEach(({ label, attributes, options, bounds }) => {
+			it('renders the scaled SVG with ' + label, function () {
+				var svg = '<svg ' + attributes + '><a href="https://example.com"><rect width="10" height="5"/></a></svg>';
+				var pages = testHelper.renderPages('A4', { content: [{ svg, width: 200, height: 100, options }] });
+				var doc = testHelper.pdfDocument;
+				new Renderer(doc).renderPages(pages);
+				var [{ data: { Rect: [x1, y1, x2, y2] } }] = doc.page.annotations;
+				assert.deepStrictEqual([x2 - x1, y2 - y1].map(length => Number(length.toFixed(6))), bounds);
+				assert.strictEqual(pages[0].items[0].item.svg, svg);
+			});
+		});
+
+		it('accepts an SVG whose final dimensions are zero', function () {
+			var pages = testHelper.renderPages('A4', { content: [{ svg: INLINE_TEST_SVG, fit: [0, 0] }] });
+			var svgNode = pages[0].items[0].item;
+			assert.deepStrictEqual([svgNode._width, svgNode._height], [0, 0]);
+			new Renderer(testHelper.pdfDocument).renderPages(pages);
+		});
+
+		it('keeps the original dimensions when the same SVG element is used at two sizes', function () {
+			class TestSVGElement {
+				constructor() {
+					this.nodeName = 'svg';
+					this.nodeType = 1;
+					this.childNodes = [];
+					this.attributes = { width: '100px', height: '50px' };
+				}
+
+				getAttribute(name) {
+					return this.attributes[name] ?? null;
+				}
+
+				getElementsByTagName() {
+					return [];
+				}
+			}
+
+			vi.stubGlobal('SVGElement', TestSVGElement);
+			vi.stubGlobal('getComputedStyle', () => ({}));
+			try {
+				var svg = new TestSVGElement();
+				var pages = testHelper.renderPages('A4', { content: [{ svg, width: 200 }, { svg, height: 25 }] });
+				new Renderer(testHelper.pdfDocument).renderPages(pages);
+				assert.deepStrictEqual(pages[0].items.map(({ item }) => [item._width, item._height]), [[200, 100], [50, 25]]);
+				assert.deepStrictEqual(svg.attributes, { width: '100px', height: '50px' });
+			} finally {
+				vi.unstubAllGlobals();
+			}
 		});
 
 		it('writes svg in header', function () {

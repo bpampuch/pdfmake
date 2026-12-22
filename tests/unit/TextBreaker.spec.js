@@ -238,7 +238,7 @@ describe('TextBreaker', function () {
 
 		it('should support plain strings with new-lines', function () {
 			var result = textBreaker.getBreaks(plainText);
-			assert(result[3].lineEnd);
+			assert.ok(result[3].lineEnd);
 		});
 
 		it('should support an array of plain strings', function () {
@@ -264,7 +264,7 @@ describe('TextBreaker', function () {
 				assert.equal(result[i].bold, true);
 			});
 
-			assert(!result[1].bold);
+			assert.ok(!result[1].bold);
 		});
 
 		it('should keep unknown style fields after splitting new-lines', function () {

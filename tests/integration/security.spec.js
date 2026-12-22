@@ -22,8 +22,8 @@ describe('PDF security', function () {
 		assert.match(pdf, /\/Filter \/Standard/);
 		assert.match(pdf, /\/O <[0-9a-f]+>/);
 		assert.match(pdf, /\/U <[0-9a-f]+>/);
-		assert(!pdf.includes('reader-password'));
-		assert(!pdf.includes('owner-password'));
+		assert.ok(!pdf.includes('reader-password'));
+		assert.ok(!pdf.includes('owner-password'));
 	});
 
 	it('should leave PDFs without passwords unencrypted', async function () {
@@ -35,7 +35,7 @@ describe('PDF security', function () {
 		it('should encode printing=' + permissions.printing + ' and copying=' + permissions.copying + ' in PDF permissions', async function () {
 			var pdf = await renderPdf({ version: '1.3', ownerPassword: 'owner-password', permissions: permissions });
 			var match = pdf.match(/\/P (-?\d+)/);
-			assert(match, 'Encrypted PDF should contain permission flags');
+			assert.ok(match, 'Encrypted PDF should contain permission flags');
 			var flags = Number(match[1]);
 			assert.equal(Boolean(flags & 4), permissions.printing);
 			assert.equal(Boolean(flags & 16), permissions.copying);

@@ -110,7 +110,7 @@ describe('ElementWriter', function () {
 		it('should not add line and return false if there\'s not enough space', function () {
 			var line = buildLine(120);
 
-			assert(!ew.addLine(line));
+			assert.ok(!ew.addLine(line));
 			assert.equal(page.items.length, 0);
 		});
 
@@ -188,17 +188,17 @@ describe('ElementWriter', function () {
 					for (var i = 1; i < line.inlines.length; i++) {
 						var previous = line.inlines[i - 1];
 						var gap = line.inlines[i].x - previous.x - previous.width;
-						assert(Number.isFinite(line.inlines[i].x));
+						assert.ok(Number.isFinite(line.inlines[i].x));
 						if (previous.noNewLine) {
-							assert(Math.abs(gap) < 1e-8);
+							assert.ok(Math.abs(gap) < 1e-8);
 							assert.equal(line.inlines[i].justifyShift, 0);
 						} else {
 							gaps.push(gap);
 						}
 					}
-					gaps.forEach(gap => assert(Math.abs(gap - gaps[0]) < 1e-8));
+					gaps.forEach(gap => assert.ok(Math.abs(gap - gaps[0]) < 1e-8));
 					var end = line.inlines[5].x + line.inlines[5].width;
-					assert(Math.abs(end - (gaps.length ? 100 : 60)) < 1e-8);
+					assert.ok(Math.abs(end - (gaps.length ? 100 : 60)) < 1e-8);
 				}
 			});
 
@@ -300,7 +300,7 @@ describe('ElementWriter', function () {
 		it('should return false if fragment height is larger than available space', function () {
 			fragment.height = 120;
 
-			assert(!ew.addFragment(fragment));
+			assert.ok(!ew.addFragment(fragment));
 		});
 
 		it('should update current position', function () {

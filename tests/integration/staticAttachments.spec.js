@@ -31,10 +31,10 @@ describe('Integration test: attachments in static headers and footers', function
 					assert.equal((pdf.match(/\/Type \/Page\b/g) || []).length, 3);
 					assert.equal((pdf.match(/\/Subtype \/FileAttachment\b/g) || []).length, 3);
 					var embedded = Array.from(pdf.matchAll(/<<(?:(?!>>)[\s\S])*\/Type \/EmbeddedFile\b(?:(?!>>\s*stream)[\s\S])*?>>\s*stream\r?\n([\s\S]*?)\r?\nendstream/g), match => Buffer.from(match[1], 'latin1'));
-					assert(embedded.length > 0);
+					assert.ok(embedded.length > 0);
 					embedded.forEach(data => assert.deepEqual(data, payload));
 					if (mode === 'static-buffer') {
-						assert(Buffer.isBuffer(repeatable.attachment.src));
+						assert.ok(Buffer.isBuffer(repeatable.attachment.src));
 						assert.deepEqual(repeatable.attachment.src, payload);
 						assert.equal(repeatable.x, undefined);
 						assert.equal(repeatable.y, undefined);

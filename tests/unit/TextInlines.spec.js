@@ -195,9 +195,9 @@ describe('TextInlines', function () {
 		describe('minWidth and maxWidth', function () {
 			it('should return an object containing a collection of inlines and calculated minWidth/maxWidth', function () {
 				var inlines = textInlines.buildInlines(plainTextArrayWithoutNewLines);
-				assert(inlines.items);
-				assert(inlines.minWidth);
-				assert(inlines.maxWidth);
+				assert.ok(inlines.items);
+				assert.ok(inlines.minWidth);
+				assert.ok(inlines.maxWidth);
 			});
 
 			it('should set minWidth to the largest inline width', function () {
@@ -311,7 +311,7 @@ describe('TextInlines', function () {
 		it('should apply font style, line height and character spacing from the style stack', function () {
 			var stack = new StyleContextStack({}, { fontSize: 10, bold: true, italics: true, lineHeight: 1.5, characterSpacing: 2 });
 			var size = textInlines.sizeOfText('abcd', stack);
-			assert(Math.abs(size.width - 74) < 1e-10);
+			assert.ok(Math.abs(size.width - 74) < 1e-10);
 			assert.deepEqual({ ...size, width: 74 }, {
 				width: 74, height: 15, fontSize: 10, lineHeight: 1.5, ascender: 8, descender: -2
 			});

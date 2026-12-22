@@ -1,7 +1,7 @@
 import TextDecorator from './TextDecorator.js';
 import TextInlines from './TextInlines.js';
 import { isNumber, isString } from './helpers/variableType.js';
-import SVGtoPDF from '@pdfmake/svg-to-pdfkit';
+import { SVGtoPDF } from '@pdfmake/svg-to-pdfkit';
 
 const findFont = (fonts, requiredFonts, defaultFont) => {
 	for (let i = 0; i < requiredFonts.length; i++) {
@@ -35,6 +35,17 @@ const offsetText = (y, inline) => {
 		newY += inline.fontSize * 0.35;
 	}
 	return newY;
+};
+
+// PDFKit creates one annotation per text call. Only join rectangles that
+// touch on the same baseline; character spacing and justification can leave gaps.
+const canJoinLinks = (inline, next) => {
+	return next && inline.link === next.link && inline.text && next.text &&
+		!inline.linkToPage && !next.linkToPage && !inline.linkToDestination && !next.linkToDestination &&
+		!inline.characterSpacing && !next.characterSpacing && !next._pageNodeRef &&
+		inline.font === next.font && inline.fontSize === next.fontSize &&
+		inline.sup === next.sup && inline.sub === next.sub &&
+		Math.abs(inline.x + inline.width - next.x) < 1e-6;
 };
 
 class Renderer {
@@ -158,6 +169,7 @@ class Renderer {
 
 		//TODO: line.optimizeInlines();
 		//TODO: lines without differently styled inlines should be written to pdf as one stream
+		let linkStart = null;
 		for (let i = 0, l = line.inlines.length; i < l; i++) {
 			let inline = line.inlines[i];
 			let shiftToBaseline = lineHeight - ((inline.font.ascender / 1000) * inline.fontSize) - descent;
@@ -194,7 +206,18 @@ class Renderer {
 			this.pdfDocument.fontSize(inline.fontSize);
 
 			let shiftedY = offsetText(y + shiftToBaseline, inline);
+			const joinsNext = inline.link && isString(inline.link) && !this.pdfDocument.options.tagged &&
+				canJoinLinks(inline, line.inlines[i + 1]);
+			if (joinsNext || linkStart !== null) {
+				linkStart = linkStart ?? inline.x;
+				options.link = null;
+			}
 			this.pdfDocument.text(inline.text, x + inline.x, shiftedY, options);
+
+			if (!joinsNext && linkStart !== null) {
+				this.pdfDocument.link(x + linkStart, shiftedY, inline.x + inline.width - linkStart, this.pdfDocument.currentLineHeight(), inline.link);
+				linkStart = null;
+			}
 
 			if (inline.linkToPage) {
 				this.pdfDocument.ref({ Type: 'Action', S: 'GoTo', D: [inline.linkToPage, 0, 0] }).end();
@@ -356,12 +379,15 @@ class Renderer {
 	}
 
 	renderSVG(svg) {
+		const width = Number(svg._width);
+		const height = Number(svg._height);
 		let options = {
-			width: svg._width,
-			height: svg._height,
+			width,
+			height,
 			assumePt: true,
 			useCSS: !isString(svg.svg),
-			...svg.options
+			...svg.options,
+			viewportOverride: { width, height }
 		};
 		options.fontCallback = (family, bold, italic) => {
 			let fontsFamily = family.split(',').map(f => f.trim().replace(/('|")/g, ''));
@@ -379,7 +405,9 @@ class Renderer {
 			return src;
 		};
 
-		SVGtoPDF(this.pdfDocument, svg.svg, svg.x, svg.y, options);
+		if (width !== 0 && height !== 0) {
+			SVGtoPDF(this.pdfDocument, svg.svg, svg.x, svg.y, options);
+		}
 
 		if (svg.link) {
 			this.pdfDocument.link(svg.x, svg.y, svg._width, svg._height, svg.link);
