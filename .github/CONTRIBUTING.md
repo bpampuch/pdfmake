@@ -29,6 +29,10 @@ publicly, please contact the maintainer privately using the e-mail address liste
 Keep each pull request focused on a single fix or improvement,
 and explain what it changes and why.
 
+If you use AI to write or modify code, you must review that code yourself
+before submitting the pull request. You must understand every code change in
+your pull request and be able to explain why it was made.
+
 - Only modify `package.json` when necessary for your changes.
 - Use an editor with [EditorConfig](https://editorconfig.org/) support
   to follow the project's code style.

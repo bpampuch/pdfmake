@@ -8,6 +8,15 @@
 - `download()` now uses native browser APIs available in all supported browsers, so FileSaver was removed
 - Fixed table borders at the bottom of a page or snaking column being drawn for cells without a bottom border when the next row starts on the next page or column, including split rows, `dontBreakRows`, header rows and `keepWithHeaderRows`
 - SVG dimensions are now determined directly by `@pdfmake/svg-to-pdfkit`
+- Fixed cross-origin redirects for HTTP(S) resource downloads in Node.js so `Authorization` and `Cookie` are sent only to the original origin
+- Fixed underestimated canvas bounds for quadratic paths
+- Fixed header and footer layout on auto-height pages
+- Fixed clipped ellipses on auto-height pages
+- Fixed incorrect margins after a table inside a nested list or stack spans multiple pages
+- Fixed extra height when a table row with a configured height moves to the next page
+- Fixed fragmented clickable areas in multi-word external links
+- Fixed table of contents sorting by title when headings contain styled text
+- Fixed an error and extra row height when a row with a `rowSpan` contains an explicit page break in a table with `dontBreakRows`
 
 ## 0.3.16 - 2026-12-04
 

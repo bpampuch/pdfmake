@@ -3,7 +3,7 @@ import IntegrationTestHelper from './integrationTestHelper.js';
 import LayoutBuilder from '../../src/LayoutBuilder.js';
 import Renderer from '../../src/Renderer.js';
 
-describe('Integration test: oversized table of contents entries', function () {
+describe('Integration test: table of contents', function () {
 	var originalTryLayout;
 	var passes;
 
@@ -69,6 +69,24 @@ describe('Integration test: oversized table of contents entries', function () {
 		}
 		assert.deepEqual(coloredEntries('red'), ['A-entry'].concat(expected));
 		assert.deepEqual(coloredEntries('blue'), expected.concat(['A-entry']));
+	});
+
+	it('sorts styled titles by their full text while keeping their links and formatting', function () {
+		var helper = new IntegrationTestHelper();
+		var pages = helper.renderPages('A6', { content: [
+			{ toc: { sortBy: 'title', sortLocale: 'sv' } },
+			{ text: 'Åland', tocItem: true, pageBreak: 'before' },
+			{ text: ['A', { text: ['l', { text: 'pha', color: 'red' }] }], id: 'alpha', tocItem: true, pageBreak: 'before' },
+			{ text: 'Abc', tocItem: true, pageBreak: 'before' },
+			{ text: 'Zebra', tocItem: true, pageBreak: 'before' }
+		] });
+
+		new Renderer(helper.pdfDocument).renderPages(pages);
+		assert.deepEqual(allTexts([pages[0]]), ['Abc', '4', 'Alpha', '3', 'Zebra', '5', 'Åland', '2']);
+		var inline = pages[0].items.flatMap(entry => entry.item.inlines || []).find(item => item.text === 'pha');
+		assert.equal(inline.color, 'red');
+		assert.equal(inline.linkToDestination, 'alpha');
+		helper.pdfDocument.end();
 	});
 
 	it('preserves separate occurrences of the same source entry', function () {
