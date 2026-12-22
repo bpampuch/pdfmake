@@ -206,7 +206,8 @@ class TableProcessor {
 			writer.checkUnbreakableOverflow(true);
 		}
 		this._isCurrentRowUnbreakable = this.dontBreakRows && rowIndex > 0 && !rowHasPageBreak &&
-			(!this.unbreakableRowSpanGroup || rowIndex === this.unbreakableRowSpanGroup.firstRow);
+			(!this.unbreakableRowSpanGroup || rowIndex === this.unbreakableRowSpanGroup.firstRow) &&
+			!this.endsSpanBelow(row, writer);
 
 		if (this._isCurrentRowUnbreakable) {
 			writer.beginUnbreakableBlock();
@@ -217,6 +218,23 @@ class TableProcessor {
 		writer.context().availableHeight -= this.reservedAtBottom;
 
 		writer.context().moveDown(this.rowPaddingTop);
+	}
+
+	/**
+	 * Checks if a row span that ends in this row was laid out directly on the pages
+	 * (its first row has an explicit page break) and reaches below the current position.
+	 * An unbreakable block has its own coordinates, so such a row cannot use one.
+	 *
+	 * @param {Array<object>} row
+	 * @param {object} writer
+	 * @returns {boolean}
+	 */
+	endsSpanBelow(row, writer) {
+		const context = writer.context();
+		return !writer.transactionLevel && row.some(({ _columnEndingContext: end }) =>
+			end && end.documentContext === context &&
+			(end.page > context.page || (end.page === context.page && end.y > context.y))
+		);
 	}
 
 	drawHorizontalLine(lineIndex, writer, overrideY, moveDown = true, forcePage) {
