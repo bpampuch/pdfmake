@@ -15,6 +15,7 @@
 - Fixed extra height when a table row with a configured height moves to the next page
 - Fixed fragmented clickable areas in multi-word external links
 - Fixed table of contents sorting by title when headings contain styled text
+- Fixed an error and extra row height when a row with a `rowSpan` contains an explicit page break in a table with `dontBreakRows`
 - Fixed `colSpan` cells over fixed-width columns giving `auto` columns too much or too little width
 
 ## 0.3.16 - 2026-12-04

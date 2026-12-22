@@ -157,6 +157,7 @@ class DocumentContext extends EventEmitter {
 
 	saveContextInEndingCell(endingCell) {
 		endingCell._columnEndingContext = {
+			documentContext: this,
 			page: this.page,
 			x: this.x,
 			y: this.y,
