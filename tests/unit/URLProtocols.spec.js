@@ -154,6 +154,28 @@ describe('URL protocol registration', function () {
 		expect(fetchStub).toHaveBeenCalledTimes(1);
 	});
 
+	it.each([
+		'https://other.example/image',
+		'https://example.com:8443/image',
+		'http://example.com/image'
+	])('should send Authorization and Cookie only to the initial origin when redirected through %s', async function (target) {
+		const headers = Object.freeze({ aUtHoRiZaTiOn: 'Bearer test', cOoKiE: 'session=test', 'X-Api-Key': 'test-key' });
+		const finalUrl = 'https://example.com/final';
+		fetchStub.mockResolvedValueOnce({ status: 302, headers: new Headers({ Location: '/same-origin' }) });
+		fetchStub.mockResolvedValueOnce({ status: 302, headers: new Headers({ Location: target }) });
+		fetchStub.mockResolvedValueOnce({ status: 302, headers: new Headers({ Location: finalUrl }) });
+
+		await createDocument({ url, headers });
+
+		expect(fetchStub).toHaveBeenCalledTimes(4);
+		expect(fetchStub).toHaveBeenNthCalledWith(1, url, { headers, redirect: 'manual' });
+		expect(fetchStub).toHaveBeenNthCalledWith(2, 'https://example.com/same-origin', { headers, redirect: 'manual' });
+		const [redirectUrl, options] = fetchStub.mock.calls[2];
+		assert.strictEqual(redirectUrl, target);
+		assert.deepStrictEqual([...new Headers(options.headers)], [['x-api-key', 'test-key']]);
+		expect(fetchStub).toHaveBeenNthCalledWith(4, finalUrl, { headers, redirect: 'manual' });
+	});
+
 	it('should validate browser redirect targets before reading their bodies', async function () {
 		var readBody = vi.fn().mockResolvedValue(buffer);
 		fetchStub.mockResolvedValueOnce({ type: 'opaqueredirect' });

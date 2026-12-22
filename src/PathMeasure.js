@@ -54,7 +54,12 @@ function cubicMax(p0, p1, p2, p3) {
 		const discriminant = b * b - 4 * a * c;
 		if (discriminant >= 0) {
 			const sqrt = Math.sqrt(discriminant);
-			roots.push((-b + sqrt) / (2 * a), (-b - sqrt) / (2 * a));
+			// Avoid subtracting nearly equal numbers when PDFKit converts a quadratic to a cubic.
+			const q = -0.5 * (b + (b < 0 ? -sqrt : sqrt));
+			roots.push(q / a);
+			if (q !== 0) {
+				roots.push(c / q);
+			}
 		}
 	}
 	let max = Math.max(p0, p3);

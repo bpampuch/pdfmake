@@ -24,6 +24,45 @@ describe('Integration test: basics', function () {
 		assert.deepEqual(testHelper.getInlineTexts(pages, { page: 0, item: 3 }), ['longer']);
 	});
 
+	it('places footers in the bottom margin of each auto-height page (#2212)', function () {
+		var headerHeights = [];
+		var footerHeights = [];
+		var pages = testHelper.renderPages('A6', {
+			content: [
+				{ section: ['First'], pageSize: { width: 300, height: 'auto' }, pageMargins: [20, 30, 20, 40] },
+				{ section: ['Second', 'Third'], pageSize: 'inherit', pageMargins: 'inherit' }
+			],
+			header: (page, count, size) => {
+				headerHeights.push(size.height);
+				return 'Header';
+			},
+			footer: (page, count, size) => {
+				footerHeights.push(size.height);
+				return 'Footer';
+			}
+		});
+
+		var bodyEnds = [30 + testHelper.LINE_HEIGHT, 30 + 2 * testHelper.LINE_HEIGHT];
+		var heights = bodyEnds.map(y => y + 40);
+		assert.deepEqual(headerHeights, heights);
+		assert.deepEqual(footerHeights, heights);
+		assert.deepEqual(pages.map(page => page.pageSize.height), heights);
+		assert.deepEqual(pages.map(page => page.items[page.items.length - 1].item.y), bodyEnds);
+	});
+
+	it('includes the full ellipse on an auto-height page', function () {
+		var pages = testHelper.renderPages('A6', {
+			content: [{
+				section: [{ canvas: [{ type: 'ellipse', x: 25, y: 80, r1: 15, r2: 60, color: 'red' }] }],
+				pageSize: { width: 300, height: 'auto' },
+				pageMargins: [20, 30, 25, 40]
+			}]
+		});
+
+		assert.equal(pages.length, 1);
+		assert.equal(pages[0].pageSize.height, 30 + 80 + 60 + 40);
+	});
+
 	it('renders text with margin', function () {
 		var customMargin = 10;
 		var anotherCustomMargin = 13;

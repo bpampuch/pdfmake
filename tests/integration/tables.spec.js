@@ -6,6 +6,46 @@ describe('Integration test: tables', function () {
 
 	var testHelper = new integrationTestHelper();
 
+	it('keeps the right margin after a table spans pages inside a nested list', function () {
+		var table = { widths: ['*'], body: Array.from({ length: 24 }, (_, i) => ['Row ' + i]) };
+		var pages = testHelper.renderPages('A6', {
+			content: [
+				{ margin: [20, 0, 15, 0], ol: [{ ol: [{ columns: [{ table }] }] }] },
+				{ text: 'Total', alignment: 'right' }
+			]
+		});
+
+		assert.equal(pages.length, 2);
+		var total = pages[1].items.find(item => item.type === 'line' && item.item.inlines[0].text === 'Total').item;
+		assert.ok(Math.abs(total.x + total.getWidth() - (PAGE_SIZES.A6[0] - testHelper.MARGINS.right)) < 0.000001);
+	});
+
+	it('preserves stack margins when pageBreakBefore moves a table cell', function () {
+		var pages = testHelper.renderPages('A6', {
+			content: [
+				{
+					margin: [20, 0, 15, 0],
+					stack: [
+						{
+							margin: [7, 0, 3, 0],
+							table: { widths: ['*'], body: [['First'], [{ id: 'next', text: 'Second', margin: [3, 0, 5, 0] }]] }
+						},
+						{ text: 'Inside' }
+					]
+				},
+				{ text: 'Outside' }
+			],
+			pageBreakBefore: node => node.id === 'next'
+		});
+
+		assert.equal(pages.length, 2);
+		var lines = pages[1].items.filter(item => item.type === 'line').map(item => item.item);
+		assert.deepEqual(lines.map(line => line.inlines[0].text), ['Second', 'Inside', 'Outside']);
+		var width = PAGE_SIZES.A6[0] - testHelper.MARGINS.left - testHelper.MARGINS.right;
+		assert.ok(Math.abs(lines[1].maxWidth - (width - 20 - 15)) < 0.000001);
+		assert.ok(Math.abs(lines[2].maxWidth - width) < 0.000001);
+	});
+
 	['middle', 'bottom'].forEach(function (verticalAlignment) {
 		[false, true].forEach(function (rowSpan) {
 			[[15, 12], [20, 6], [20, 12]].forEach(function ([precedingLines, cellLines]) {
@@ -857,6 +897,36 @@ describe('Integration test: tables', function () {
 		var linesByPage = pages.map(page => page.items.filter(item => item.type === 'line')
 			.map(item => item.item.inlines[0].text).filter(text => /^G[0-4]$/.test(text)));
 		assert.deepEqual(linesByPage, [[], ['G0', 'G1', 'G2', 'G3'], ['G4']]);
+	});
+
+	[[30, 0], [12, 1]].forEach(function ([height, headerRows]) {
+		it('does not add the content height to a row moved to the next page with headerRows=' + headerRows + ' (#1369)', function () {
+			var pages = testHelper.renderPages('A4', {
+				content: ['With same height:', {
+					table: {
+						headerRows: headerRows,
+						heights: height,
+						body: Array.from({ length: 45 }, (_, i) => ['Row ' + (i + 1), 'Column B'])
+					}
+				}]
+			});
+			var rows = getCells(pages, { pageNumber: 1 }).filter(line => line.item.x === startX);
+			var spacing = rows[headerRows + 1].item.y - rows[headerRows].item.y;
+			assert.equal(spacing, Math.max(height, testHelper.LINE_HEIGHT) + 2 * TABLE_PADDING_Y + TABLE_BORDER_STRENGTH);
+		});
+	});
+
+	it('keeps the same spacing when only one cell fits before a page break, in either column (#1369)', function () {
+		function spacing(firstRow) {
+			var pages = testHelper.renderPages('A4', {
+				content: [{ margin: [0, 745, 0, 0], table: { heights: 30, body: [firstRow, ['C', 'D']] } }]
+			});
+			var lines = getCells(pages, { pageNumber: 1 });
+			assert.equal(lines.length, 3);
+			return lines[1].item.y - lines[0].item.y;
+		}
+
+		assert.equal(spacing([{ text: 'A', fontSize: 6 }, 'B']), spacing(['B', { text: 'A', fontSize: 6 }]));
 	});
 
 	it('keeps row heights stable when rowSpan crosses pages with dontBreakRows (#2895)', function () {
