@@ -107,6 +107,28 @@ describe('TextBreaker', function () {
 			assert.deepEqual(result.map(item => item.text), ['A', '\u{1f600}', '\u{10400}', 'B']);
 		});
 
+		// each case is one visible character that must stay on a single line
+		[
+			['Arabic letter with fatha and shadda', '\u0645\u064E\u0651'],
+			['Persian word with kasra', '\u0633\u0650'],
+			['Latin letter with combining diaeresis (NFD)', 'u\u0308'],
+			['ZWJ family emoji', '\u{1F468}\u200D\u{1F469}\u200D\u{1F467}'],
+			['emoji with skin tone', '\u{1F44D}\u{1F3FD}'],
+			['regional indicator flag', '\u{1F1EE}\u{1F1F6}'],
+			['emoji with variation selector', '\u2764\uFE0F']
+		].forEach(function ([name, cluster]) {
+			it('should not split a grapheme cluster with break-all: ' + name, function () {
+				var result = textBreaker.getBreaks('A' + cluster + 'B', styleStackWordBreakBreakAll);
+				assert.deepEqual(result.map(item => item.text), ['A', cluster, 'B']);
+			});
+		});
+
+		it('should not split a grapheme cluster across fragments with break-all', function () {
+			var result = textBreaker.getBreaks([{ text: 'A\u0645', bold: true }, { text: '\u064EB', italics: true }], styleStackWordBreakBreakAll);
+			assert.equal(result.map(item => item.text).join(''), 'A\u0645\u064EB');
+			assert.equal(result.find(item => item.text === '\u0645').noNewLine, true);
+		});
+
 		['\u{1f600}', '\u{10400}'].forEach(function (character) {
 			[false, true].forEach(function (emptyFragment) {
 				it('should preserve a split supplementary character with break-all, character=' + character + ', emptyFragment=' + emptyFragment, function () {

@@ -24,10 +24,21 @@ const splitWords = text => {
 
 /**
  * @param {string} text
+ * @returns {Set<number>} end offsets of the grapheme clusters
+ */
+const splitGraphemes = text => {
+	const segmenter = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
+	return new Set(Array.from(segmenter.segment(text), part => part.index + part.segment.length));
+};
+
+/**
+ * @param {string} text
  * @param {Array} fragments
  */
 const prepareBreaks = (text, fragments) => {
 	const words = splitWords(text);
+	// break-all must not split a grapheme cluster (Arabic marks, ZWJ emoji, combining accents)
+	const clusterEnds = fragments.some(fragment => fragment.breakAll && !fragment.noWrap) ? splitGraphemes(text) : null;
 	const naturalBreaks = new Map(words.map(word => [word.end, word]));
 	let wordIndex = 0;
 
@@ -53,10 +64,10 @@ const prepareBreaks = (text, fragments) => {
 				}
 			}
 		} else if (fragment.breakAll) {
-			for (let position = fragment.start; position < fragment.end;) {
-				const character = String.fromCodePoint(text.codePointAt(position));
-				position += character.length;
-				ends.push(position);
+			for (const position of clusterEnds) {
+				if (position > fragment.start && position <= fragment.end) {
+					ends.push(position);
+				}
 			}
 		} else {
 			for (let i = firstWordIndex; i < wordIndex; i++) {
@@ -76,7 +87,7 @@ const prepareBreaks = (text, fragments) => {
 			const hasText = end > start;
 			const word = naturalBreaks.get(end);
 			const continuesNoWrap = end === fragment.end && fragment.noWrap && fragments[index + 1]?.noWrap;
-			const canBreak = !continuesNoWrap && (word || !fragment.noWrap && fragment.breakAll && hasText);
+			const canBreak = !continuesNoWrap && (word || !fragment.noWrap && fragment.breakAll && hasText && clusterEnds.has(end));
 			const boundary = { end: end };
 
 			if (hasText && word?.lineEnd) {
