@@ -562,6 +562,10 @@ class DocMeasure {
 		}
 
 		let widths = node.table.widths;
+		// The width of percentage and elastic columns is only known when the table is laid out, so spans over them
+		// cannot tell how much width is missing. No column counts as fixed then and all spanned columns share it.
+		let spansUnknownWidth = colSpans.some(({ col, span }) => widths.slice(col, col + span)
+			.some(column => ColumnCalculator.isPercentageColumn(column) || column.elasticWidth));
 		let preserveAutoWidths = colSpans.some(span => span.span === widths.length) &&
 			widths.some(ColumnCalculator.isStarColumn) && widths.some(ColumnCalculator.isAutoColumn);
 		let widthsBeforeSpans = preserveAutoWidths
@@ -651,7 +655,7 @@ class DocMeasure {
 		}
 
 		function isFixedWidth(column) {
-			return isNumber(column.width) && !column.elasticWidth;
+			return isNumber(column.width) && !spansUnknownWidth;
 		}
 
 		function getMinMax(col, span, offsets) {

@@ -562,10 +562,10 @@ describe('Integration test: tables', function () {
 	describe('colspan over fixed and auto columns', function () {
 		var heading = 'A heading that is wider than most of the columns below it';
 
-		function render(widths, withHeading) {
+		function render(widths, withHeading, colSpan = 2) {
 			var body = [['a', 'b', 'c']];
 			if (withHeading) {
-				body.push([{ text: heading, colSpan: 2 }, '', 'd']);
+				body.push([{ text: heading, colSpan: colSpan }, '', 'd']);
 			}
 
 			var pages = testHelper.renderPages('A4', {
@@ -604,6 +604,41 @@ describe('Integration test: tables', function () {
 
 			assert.equal(lines.length, 5);
 			assert(Math.abs(lines[0].item.maxWidth - lines[1].item.maxWidth) < 1);
+		});
+
+		[
+			[170, '9%', 'auto'],
+			['9%', 170, 'auto'],
+			[170, 'auto', '9%'],
+			[170, { width: 40, elasticWidth: true }, 'auto']
+		].forEach(function (widths) {
+			it('keeps the content on one line when it also spans a percentage or elastic column, widths=' + JSON.stringify(widths), function () {
+				var lines = render(widths, true, 3);
+
+				assert.equal(lines.length, 4);
+				assert.equal(lines[3].item.inlines.map(inline => inline.text).join(''), heading);
+				assert(lines[3].item.getWidth() <= lines[3].item.maxWidth);
+				assert.equal(lines[widths.indexOf(170)].item.maxWidth, 170);
+			});
+		});
+
+		it('keeps the content over a percentage column on one line when another cell spans the fixed and auto columns', function () {
+			var pages = testHelper.renderPages('A4', {
+				content: {
+					table: {
+						widths: [300, 'auto', '9%'],
+						body: [
+							['a', 'b', 'c'],
+							[{ text: heading, colSpan: 2 }, '', 'd'],
+							['e', { text: 'A shorter heading, 150 wide', colSpan: 2 }, '']
+						]
+					}
+				}
+			});
+			var lines = getCells(pages, { pageNumber: 0 });
+
+			assert.equal(lines.length, 7);
+			assert.equal(lines[6].item.inlines.map(inline => inline.text).join(''), 'A shorter heading, 150 wide');
 		});
 	});
 
