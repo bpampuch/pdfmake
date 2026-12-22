@@ -1130,7 +1130,8 @@ class LayoutBuilder {
 				}
 
 				addAll(positions, cell.positions);
-			} else if (cell._columnEndingContext) {
+			} else if (cell._columnEndingContext && cell._columnEndingContext.documentContext !== this.writer.contextStack[this.writer.contextStack.length - 1]) {
+				// A span laid out outside this row's unbreakable block has already ended above the row.
 				let discountY = 0;
 				if (dontBreakRows && !keepRowSpanTogether) {
 					// Only rows laid out in separate blocks need a coordinate adjustment.
