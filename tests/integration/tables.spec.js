@@ -559,6 +559,89 @@ describe('Integration test: tables', function () {
 		assert.ok(percentageCell.item.getWidth() <= percentageCell.item.maxWidth);
 	});
 
+	describe('colspan over fixed and auto columns', function () {
+		var heading = 'A heading that is wider than most of the columns below it';
+
+		function render(widths, withHeading, colSpan = 2) {
+			var body = [['a', 'b', 'c']];
+			if (withHeading) {
+				body.push([{ text: heading, colSpan: colSpan }, '', 'd']);
+			}
+
+			var pages = testHelper.renderPages('A4', {
+				content: { table: { widths: widths.slice(), body: body } }
+			});
+			assert.equal(pages.length, 1);
+			return getCells(pages, { pageNumber: 0 });
+		}
+
+		it('keeps the auto column width when the content fits in the fixed column', function () {
+			var baseline = render([350, 'auto', 'auto'], false);
+			var lines = render([350, 'auto', 'auto'], true);
+
+			assert.equal(lines.length, 5);
+			assert.equal(lines[1].item.maxWidth, baseline[1].item.maxWidth);
+			assert.equal(lines[2].item.x, baseline[2].item.x);
+		});
+
+		[
+			[100, 'auto', 'auto'],
+			['auto', 100, 'auto'],
+			[100, 'auto', '*']
+		].forEach(function (widths) {
+			it('widens the auto column so that the content fits on one line, widths=' + JSON.stringify(widths), function () {
+				var lines = render(widths, true);
+
+				assert.equal(lines.length, 5);
+				assert.equal(lines[3].item.inlines.map(inline => inline.text).join(''), heading);
+				assert(lines[3].item.getWidth() <= lines[3].item.maxWidth + 0.001);
+				assert.equal(lines[widths.indexOf(100)].item.maxWidth, 100);
+			});
+		});
+
+		it('shares the missing width between the columns that are not fixed', function () {
+			var lines = render(['auto', 'auto', 100], true);
+
+			assert.equal(lines.length, 5);
+			assert(Math.abs(lines[0].item.maxWidth - lines[1].item.maxWidth) < 1);
+		});
+
+		[
+			[170, '9%', 'auto'],
+			['9%', 170, 'auto'],
+			[170, 'auto', '9%'],
+			[170, { width: 40, elasticWidth: true }, 'auto']
+		].forEach(function (widths) {
+			it('keeps the content on one line when it also spans a percentage or elastic column, widths=' + JSON.stringify(widths), function () {
+				var lines = render(widths, true, 3);
+
+				assert.equal(lines.length, 4);
+				assert.equal(lines[3].item.inlines.map(inline => inline.text).join(''), heading);
+				assert(lines[3].item.getWidth() <= lines[3].item.maxWidth);
+				assert.equal(lines[widths.indexOf(170)].item.maxWidth, 170);
+			});
+		});
+
+		it('keeps the content over a percentage column on one line when another cell spans the fixed and auto columns', function () {
+			var pages = testHelper.renderPages('A4', {
+				content: {
+					table: {
+						widths: [300, 'auto', '9%'],
+						body: [
+							['a', 'b', 'c'],
+							[{ text: heading, colSpan: 2 }, '', 'd'],
+							['e', { text: 'A shorter heading, 150 wide', colSpan: 2 }, '']
+						]
+					}
+				}
+			});
+			var lines = getCells(pages, { pageNumber: 0 });
+
+			assert.equal(lines.length, 7);
+			assert.equal(lines[6].item.inlines.map(inline => inline.text).join(''), 'A shorter heading, 150 wide');
+		});
+	});
+
 	it('renders a simple table with rowspan', function () {
 		var dd = {
 			content: {

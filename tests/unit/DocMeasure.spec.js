@@ -371,6 +371,7 @@ describe('DocMeasure', function () {
 
 		it('spanning cells, having min-width larger than the sum of min-widths of the columns they span over, should update column min-widths equally', function () {
 			tableNode.layout = emptyTableLayout;
+			tableNode.table.widths = ['*', 'auto', 'auto', 'auto'];
 
 			docPreprocessor.preprocessTable(tableNode);
 			docMeasure.measureTable(tableNode);
@@ -395,6 +396,7 @@ describe('DocMeasure', function () {
 
 		it('spanning cells, having max-width larger than the sum of max-widths of the columns they span over, should update column max-widths equally', function () {
 			tableNode.layout = emptyTableLayout;
+			tableNode.table.widths = ['*', 'auto', 'auto', 'auto'];
 
 			docPreprocessor.preprocessTable(tableNode);
 			docMeasure.measureTable(tableNode);
@@ -410,6 +412,22 @@ describe('DocMeasure', function () {
 
 			assert.equal(tableNode.table.widths[0]._maxWidth, col0max + 1 * 12 / 2);
 			assert.equal(tableNode.table.widths[1]._maxWidth, col1max + 1 * 12 / 2);
+		});
+
+		['auto', '*', 150].forEach(function (width) {
+			it('spanning cells over a fixed and a percentage column should update min-widths and max-widths of all columns equally, third column width=' + width, function () {
+				tableNode.layout = emptyTableLayout;
+				tableNode.table.widths = [150, '10%', width, 'auto'];
+
+				// the longest word has 30 characters and the whole text 80, both are 12 characters more than the columns have
+				tableNode.table.body.push([{ text: 'x'.repeat(30) + ' word'.repeat(10), colSpan: 3 }, {}, {}, 'Column 4']);
+				docPreprocessor.preprocessTable(tableNode);
+				docMeasure.measureTable(tableNode);
+
+				var columns = tableNode.table.widths.slice(0, 3);
+				assert.deepEqual(columns.map(column => column._minWidth), [6 + 4, 6 + 4, 6 + 4].map(length => length * 12));
+				assert.deepEqual(columns.map(column => column._maxWidth), [26 + 4, 22 + 4, 20 + 4].map(length => length * 12));
+			});
 		});
 
 		it('calculating widths (when colSpan are used) should take into account cell padding and borders', function () {
