@@ -123,7 +123,10 @@ describe('TableProcessor', function () {
 		addVectorCallCount = 0;
 
 		contextFake = {
-			moveDown: function () { }
+			moveDown: function () { },
+			getCurrentPage: function () {
+				return { items: [] };
+			}
 		};
 
 		writerFake = {
@@ -202,7 +205,7 @@ describe('TableProcessor', function () {
 	});
 
 	describe('line between rows at a page break (issue #2869)', function () {
-		var context, vectors, writer, processor;
+		var context, writer, processor;
 
 		beforeEach(function () {
 			context = {
@@ -214,33 +217,26 @@ describe('TableProcessor', function () {
 					this.y += offset;
 					this.availableHeight -= offset;
 				},
-				inSnakingColumns: function () {
-					return false;
+				pages: [{ items: [] }, { items: [] }],
+				backgroundLength: [0, 0],
+				getCurrentPage: function () {
+					return this.pages[this.page];
 				}
 			};
-			vectors = [];
 			writer = {
 				transactionLevel: 0,
 				context: function () {
 					return context;
 				},
 				addVector: function (vector, ignoreContextX, ignoreContextY, index, forcePage) {
-					vectors.push({
+					context.pages[typeof forcePage === 'number' ? forcePage : context.page].items.push({
 						vector: vector,
-						page: typeof forcePage === 'number' ? forcePage : context.page,
+						x: ignoreContextX ? 0 : context.x,
 						y: vector.y1 + (ignoreContextY ? 0 : context.y)
 					});
 				},
-				listeners: [],
-				addListener: function (event, callback) {
-					this.listeners.push({ event: event, callback: callback });
-				},
-				removeListener: function (event, callback) {
-					this.listeners = this.listeners.filter(listener => listener.event !== event || listener.callback !== callback);
-				},
-				emit: function (event) {
-					this.listeners.filter(listener => listener.event === event).forEach(listener => listener.callback());
-				},
+				addListener: function () { },
+				removeListener: function () { },
 				beginUnbreakableBlock: function () {
 					this.transactionLevel++;
 				},
@@ -262,12 +258,11 @@ describe('TableProcessor', function () {
 			processor.rowSpanData = [{ left: 0, width: 50, rowSpan: 0 }, { left: 50, width: 50, rowSpan: 0 }, { left: 100, width: 0, rowSpan: 0 }];
 			processor.headerRows = 0;
 			processor.rowsWithoutPageBreak = 0;
-			processor.flowTransactionLevel = 0;
 		});
 
 		function horizontalLinesOnPage(page, y) {
-			return vectors.filter(entry => entry.page === page && entry.y === y && entry.vector.y1 === entry.vector.y2)
-				.map(entry => [entry.vector.x1, entry.vector.x2]);
+			return context.pages[page].items.filter(item => item.y === y && item.vector.y1 === item.vector.y2)
+				.map(item => [item.x + item.vector.x1, item.x + item.vector.x2]);
 		}
 
 		function processFirstRow() {
@@ -310,11 +305,12 @@ describe('TableProcessor', function () {
 
 			processor.beginRow(1, writer);
 			context.moveDown(20);
+			// a row span that starts below the line does not hide it
+			processor.rowSpanData[0].rowSpan = 2;
 			writer.commitUnbreakableBlock = function () {
 				// the block of the row does not fit and moves to the next column
 				context.x = 200;
 				context.y = 40;
-				this.emit('columnChanged');
 				this.transactionLevel--;
 				return false;
 			};
@@ -323,18 +319,31 @@ describe('TableProcessor', function () {
 			assert.deepStrictEqual(horizontalLinesOnPage(0, lineY), [[0, 50]]);
 		});
 
-		it('should draw the line with the row spans of the row above it', function () {
-			processor.tableNode.table.dontBreakRows = true;
-			writer.transactionLevel = 1;
-			var lineY = processFirstRow();
+		[{ headerRows: 0 }, { headerRows: 1 }].forEach(function (options) {
+			it('should not draw a line on the page when the block of the row above did not fit, ' + JSON.stringify(options), function () {
+				processor.tableNode.table.dontBreakRows = !options.headerRows;
+				processor.headerRows = options.headerRows;
+				processor.rowsWithoutPageBreak = options.headerRows * 2;
+				processor.tableNode.table.body.push([{ text: 'C1' }, { text: 'C2' }]);
+				writer.transactionLevel = 1;
+				writer.currentBlockToRepeatable = () => ({});
+				writer.pushToRepeatables = () => { };
+				writer.commitUnbreakableBlock = function () {
+					context.pages[0].items = [];
+					this.transactionLevel--;
+					return true;
+				};
+				processFirstRow();
+				if (options.headerRows) {
+					processor.beginRow(1, writer);
+					processor.endRow(1, writer, []);
+				}
 
-			processor.beginRow(1, writer);
-			context.moveDown(20);
-			// a row span that starts below the line does not hide it
-			processor.rowSpanData[0].rowSpan = 2;
-			processor.endRow(1, writer, []);
+				context.page = 1;
+				processor.beginRow(options.headerRows + 1, writer);
 
-			assert.deepStrictEqual(horizontalLinesOnPage(0, lineY), [[0, 50], [50, 100]]);
+				assert.deepStrictEqual(context.pages[0].items, []);
+			});
 		});
 	});
 
@@ -390,7 +399,6 @@ describe('TableProcessor', function () {
 				repeatables: [],
 				removeListener: function () { },
 				addVector: function () { },
-				removePageItemsFrom: function () { },
 				popFromRepeatables: vi.fn(),
 				pushToRepeatables: function (repeatable) {
 					assert.equal(repeatable, header);

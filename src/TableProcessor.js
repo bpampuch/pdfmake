@@ -139,8 +139,6 @@ class TableProcessor {
 
 		this.dontBreakRows = !!tableNode.table.dontBreakRows && !this.breakableBlocks.has(tableNode.table.body[0]);
 		this.headerInUnbreakableBlock = writer.transactionLevel > 0;
-		// transaction level of the table flow, outside the blocks of the table itself
-		this.flowTransactionLevel = writer.transactionLevel;
 
 		if (this.rowsWithoutPageBreak || this.dontBreakRows) {
 			writer.beginUnbreakableBlock();
@@ -180,6 +178,8 @@ class TableProcessor {
 	}
 
 	beginRow(rowIndex, writer) {
+		this.redrawLineAboveMovedRow(writer);
+
 		const row = this.tableNode.table.body[rowIndex];
 		this.dontBreakRows = !!this.tableNode.table.dontBreakRows && !this.breakableBlocks.has(row);
 		this.unbreakableRowSpanGroup = null;
@@ -240,7 +240,7 @@ class TableProcessor {
 		);
 	}
 
-	drawHorizontalLine(lineIndex, writer, overrideY, moveDown = true, forcePage, { ignoreRowBelow = false, overrideX, rowSpanData = this.rowSpanData } = {}) {
+	drawHorizontalLine(lineIndex, writer, overrideY, moveDown = true, forcePage, ignoreRowBelow = false) {
 		let lineWidth = this.layout.hLineWidth(lineIndex, this.tableNode);
 		if (lineWidth) {
 			let style = this.layout.hLineStyle(lineIndex, this.tableNode);
@@ -256,8 +256,8 @@ class TableProcessor {
 			let currentCell;
 			let rowCellAbove;
 
-			for (let i = 0, l = rowSpanData.length; i < l; i++) {
-				let data = rowSpanData[i];
+			for (let i = 0, l = this.rowSpanData.length; i < l; i++) {
+				let data = this.rowSpanData[i];
 				let shouldDrawLine = !data.rowSpan;
 				let borderColor = null;
 
@@ -307,39 +307,38 @@ class TableProcessor {
 					let colSpanIndex = 0;
 					if (rowCellAbove && rowCellAbove.colSpan && rowBottomBorder) {
 						while (rowCellAbove.colSpan > colSpanIndex) {
-							currentLine.width += (rowSpanData[i + colSpanIndex++].width || 0);
+							currentLine.width += (this.rowSpanData[i + colSpanIndex++].width || 0);
 						}
 						i += colSpanIndex - 1;
 					} else if (cellAbove && cellAbove.colSpan && bottomBorder) {
 						while (cellAbove.colSpan > colSpanIndex) {
-							currentLine.width += (rowSpanData[i + colSpanIndex++].width || 0);
+							currentLine.width += (this.rowSpanData[i + colSpanIndex++].width || 0);
 						}
 						i += colSpanIndex - 1;
 					} else if (currentCell && currentCell.colSpan && topBorder) {
 						while (currentCell.colSpan > colSpanIndex) {
-							currentLine.width += (rowSpanData[i + colSpanIndex++].width || 0);
+							currentLine.width += (this.rowSpanData[i + colSpanIndex++].width || 0);
 						}
 						i += colSpanIndex - 1;
 					} else {
-						currentLine.width += (rowSpanData[i].width || 0);
+						currentLine.width += (this.rowSpanData[i].width || 0);
 					}
 				}
 
-				let x = overrideX || 0;
 				let y = (overrideY || 0) + offset;
 
 				if (shouldDrawLine) {
 					if (currentLine && currentLine.width) {
 						writer.addVector({
 							type: 'line',
-							x1: x + currentLine.left,
-							x2: x + currentLine.left + currentLine.width,
+							x1: currentLine.left,
+							x2: currentLine.left + currentLine.width,
 							y1: y,
 							y2: y,
 							lineWidth: lineWidth,
 							dash: dash,
 							lineColor: borderColor
-						}, isNumber(overrideX), isNumber(overrideY), null, forcePage);
+						}, false, isNumber(overrideY), null, forcePage);
 						currentLine = null;
 						cellAbove = null;
 						currentCell = null;
@@ -355,23 +354,41 @@ class TableProcessor {
 	}
 
 	/**
-	 * Draws the line below a row, which is drawn once it is known whether the next row
-	 * starts on the same page. If the next row starts on another page (or column), only
-	 * the row above decides the line at the bottom of the page.
+	 * The line above a row is drawn before the row is placed, so it includes the top borders
+	 * of the row. If the row has moved to another page or column since then, draws the line
+	 * again from the row above only.
 	 *
 	 * @param {object} writer
-	 * @param {boolean} nextRowMoved
 	 */
-	drawPendingHorizontalLine(writer, nextRowMoved) {
-		let line = this._pendingHorizontalLine;
-		if (line) {
-			this._pendingHorizontalLine = null;
-			this.drawHorizontalLine(line.lineIndex, writer, line.y, false, line.page, {
-				ignoreRowBelow: nextRowMoved,
-				overrideX: line.x,
-				rowSpanData: line.rowSpanData
-			});
+	redrawLineAboveMovedRow(writer) {
+		const line = this.lineAbove;
+		const context = writer.context();
+		// With another context, the row is in an unbreakable block that is not placed on a page yet.
+		if (!line || line.context !== context || (line.page === context.page && line.x === context.x)) {
+			return;
 		}
+
+		const { items } = context.pages[line.page];
+		const itemsLength = items.length;
+
+		// Use the column position and row spans the line was drawn with.
+		const { x } = context;
+		const { rowSpanData } = this;
+		context.x = line.x;
+		this.rowSpanData = line.rowSpanData;
+		this.drawHorizontalLine(line.lineIndex, writer, line.y, false, line.page, true);
+		context.x = x;
+		this.rowSpanData = rowSpanData;
+
+		// Put the new line in the place of the old one, so the painting order stays the same.
+		// Keep the old line if the page would be left empty, because content that does not fit
+		// moves to the next page only if the page has items.
+		const newItems = items.splice(itemsLength);
+		const backgroundLength = context.backgroundLength[line.page] || 0;
+		if (newItems.length > 0 || itemsLength - line.items.length > backgroundLength) {
+			items.splice(items.indexOf(line.items[0]), line.items.length, ...newItems);
+		}
+		this.lineAbove = null;
 	}
 
 	drawVerticalLine(x, y0, y1, vLineColIndex, writer, vLineRowIndex, beforeVLineColIndex) {
@@ -571,10 +588,9 @@ class TableProcessor {
 			}
 			this.drawHorizontalLine(0, writer, this._tableTopBorderY, false, pageTableStartedAt);
 		}
-		if (writer.transactionLevel <= this.flowTransactionLevel) {
-			// This row was laid out in the table flow: it moved to the next page
-			// if only its top padding is on the page of the line above it.
-			this.drawPendingHorizontalLine(writer, skipOrphanePadding && hasBreaks);
+		if (skipOrphanePadding && hasBreaks) {
+			// Only the top padding of the row fit on the first page, its content starts on the next page.
+			this.redrawLineAboveMovedRow(writer);
 		}
 		for (let yi = (skipOrphanePadding ? 1 : 0), yl = ys.length; yi < yl; yi++) {
 			let willBreak = yi < ys.length - 1;
@@ -598,8 +614,8 @@ class TableProcessor {
 			// Draw horizontal lines before the vertical lines so they are not overridden
 			// A height break has already accounted for the borders on both pages.
 			if (willBreak && this.layout.hLineWhenBroken !== false) {
-				// The line closes this row at the bottom of the page, so the next row does not decide it
-				this.drawHorizontalLine(rowIndex + 1, writer, y2, !pageBreaks[yi].byHeight, undefined, { ignoreRowBelow: true });
+				// The next row is not on this page, so it does not decide this line.
+				this.drawHorizontalLine(rowIndex + 1, writer, y2, !pageBreaks[yi].byHeight, undefined, true);
 			}
 			if (rowBreakWithoutHeader && this.layout.hLineWhenBroken !== false) {
 				this.drawHorizontalLine(rowIndex, writer, y1, !pageBreaks[yi - 1].byHeight);
@@ -750,24 +766,13 @@ class TableProcessor {
 			}
 		}
 
-		// The line below this row is drawn once it is known whether the next row starts on this page
-		let deferLine = rowIndex < body.length - 1;
-		let lineY = writer.context().y;
+		const pageItems = writer.context().getCurrentPage().items;
+		const itemsBeforeLine = pageItems.length;
+		this.drawHorizontalLine(rowIndex + 1, writer);
+		let lineItemsCount = pageItems.length - itemsBeforeLine;
+
 		if (this.headerRows && rowIndex === this.headerRows - 1) {
-			// The repeated header contains its bottom line
-			let page = writer.context().getCurrentPage();
-			let itemsLength = page.items.length;
-			this.drawHorizontalLine(rowIndex + 1, writer);
 			this.headerRepeatable = writer.currentBlockToRepeatable();
-			if (deferLine) {
-				// On this page, the line is drawn like the lines below other rows
-				writer.removePageItemsFrom(page, itemsLength);
-			}
-		} else if (deferLine) {
-			// Reserve the space of the line
-			writer.context().moveDown(this.bottomLineWidth);
-		} else {
-			this.drawHorizontalLine(rowIndex + 1, writer);
 		}
 
 		const shouldCommitCurrentRowUnbreakable = this.dontBreakRows &&
@@ -775,8 +780,6 @@ class TableProcessor {
 
 		if (shouldCommitCurrentRowUnbreakable) {
 			const firstRow = group ? group.firstRow : rowIndex;
-			// The row moved to the next page or column, so the line above it is at the bottom of the previous one
-			const rowMovedCallback = () => this.drawPendingHorizontalLine(writer, true);
 			const pageChangedCallback = () => {
 				if (firstRow > 0 && !this.headerRows && this.layout.hLineWhenBroken !== false) {
 					// Draw the top border of the row after a page break
@@ -784,11 +787,11 @@ class TableProcessor {
 				}
 			};
 
-			writer.addListener('pageChanged', rowMovedCallback);
-			writer.addListener('columnChanged', rowMovedCallback);
 			writer.addListener('pageChanged', pageChangedCallback);
 
 			if (writer.commitUnbreakableBlock()) {
+				// The layout is repeated, the line may not be on the page.
+				lineItemsCount = 0;
 				if (group) {
 					this.retryRowSpanGroup(group);
 				} else {
@@ -798,8 +801,7 @@ class TableProcessor {
 			}
 
 			writer.removeListener('pageChanged', pageChangedCallback);
-			writer.removeListener('columnChanged', rowMovedCallback);
-			writer.removeListener('pageChanged', rowMovedCallback);
+			this.redrawLineAboveMovedRow(writer);
 		}
 
 		this._isCurrentRowUnbreakable = false;
@@ -807,6 +809,7 @@ class TableProcessor {
 		const headerEndRow = Math.min(this.rowsWithoutPageBreak, body.length) - 1;
 		if (this.headerRepeatable && rowIndex >= headerEndRow && (!group || rowIndex === group.lastRow)) {
 			if (writer.commitUnbreakableBlock()) {
+				lineItemsCount = 0;
 				if (rowIndex > headerEndRow) {
 					// Retry the span separately from the mandatory header and its kept rows.
 					this.retryRowSpanGroup(group);
@@ -826,22 +829,21 @@ class TableProcessor {
 			this.headerRepeatable = null;
 		}
 
-		if (writer.transactionLevel <= this.flowTransactionLevel) {
-			// The blocks of this row are committed to the table flow
-			this.drawPendingHorizontalLine(writer, false);
-			if (deferLine) {
-				let context = writer.context();
-				this._pendingHorizontalLine = {
-					lineIndex: rowIndex + 1,
-					x: context.x,
-					y: context.y - this.bottomLineWidth,
-					page: context.page,
-					rowSpanData: this.rowSpanData.map(data => ({ ...data }))
-				};
-			}
-		} else if (deferLine) {
-			// The line is inside a block that continues with the next row
-			this.drawHorizontalLine(rowIndex + 1, writer, lineY, false);
+		// Remember the line in case the next row moves. Rows of a row span group kept in one block
+		// move together, so only the line below their last row is needed.
+		if (!group || rowIndex === group.lastRow) {
+			const context = writer.context();
+			const { items } = context.getCurrentPage();
+			this.lineAbove = lineItemsCount === 0 ? null : {
+				lineIndex: rowIndex + 1,
+				context,
+				page: context.page,
+				x: context.x,
+				y: context.y - this.bottomLineWidth,
+				// Committing a block copies its items, but the line stays last on the page.
+				items: items.slice(items.length - lineItemsCount),
+				rowSpanData: this.rowSpanData.map(data => ({ ...data }))
+			};
 		}
 	}
 }

@@ -1340,6 +1340,121 @@ describe('Integration test: tables', function () {
 			// the empty row stays on the page, so its top border is drawn below 'A'
 			assert.equal(hasLine(pages[0], ys[1], testHelper.MARGINS.left + 25), true);
 		});
+
+		// The second row moves after it is laid out or, below a taller row, before that.
+		// Only then the second column starts with the top border of the row.
+		[{ heights: [100, 250, 250], linesInSecondColumn: 1 }, { heights: [250, 250], linesInSecondColumn: 2 }].forEach(function (options) {
+			it('draws each line once when the rows move to the next snaking columns, heights=' + options.heights, function () {
+				var pages = testHelper.renderPages('A6', {
+					content: [{
+						snakingColumns: true,
+						columnGap: 10,
+						columns: [{ table: { widths: [60], dontBreakRows: true, heights: options.heights, body: rows(options.heights.length, index => ['R' + index]) } }, {}]
+					}]
+				});
+
+				var isInFirstColumn = line => line.x1 === testHelper.MARGINS.left;
+				var secondColumnLines = horizontalLines(pages[0]).filter(line => !isInFirstColumn(line));
+				assert.equal(horizontalLines(pages[0]).filter(isInFirstColumn).length, 2);
+				assert.equal(secondColumnLines.length, options.linesInSecondColumn);
+				// the line below the second row
+				assert.ok(Math.max(...secondColumnLines.map(line => line.y1)) > testHelper.MARGINS.top + 250);
+			});
+		});
+
+		it('moves an image that does not fit below the line to the next page', function () {
+			var bottomBorder = [false, false, false, true];
+			var cell = content => Object.assign({ border: bottomBorder }, content);
+			var pages = testHelper.renderPages('A4', {
+				content: [{
+					table: {
+						widths: ['*', '*'],
+						heights: index => index < 3 ? 300 : 'auto',
+						body: [
+							[cell({ text: 'a', rowSpan: 3 }), cell({ text: 'b', rowSpan: 3 })],
+							[{}, {}],
+							[{}, {}],
+							[cell({ image: 'examples/images/sampleImage.jpg', width: 200, height: 700 }), cell({ text: 'x' })],
+							[cell({ text: 'e' }), cell({ text: 'f' })]
+						]
+					}
+				}]
+			});
+
+			// the line is the only item on the second page when the image is placed
+			var imagePage = pages.findIndex(page => page.items.some(entry => entry.type === 'image'));
+			var image = pages[imagePage].items.find(entry => entry.type === 'image').item;
+			assert.equal(imagePage, 2);
+			assert.ok(image.y + image._height <= PAGE_SIZES.A4[1] - testHelper.MARGINS.bottom);
+			assert.ok(horizontalLines(pages[1]).length > 0);
+		});
+
+		[undefined, () => ({ canvas: [{ type: 'rect', x: 0, y: 0, w: 10, h: 10 }] })].forEach(function (background) {
+			it('keeps the line when it is the only content of a page, background=' + !!background, function () {
+				var pages = testHelper.renderPages('A6', {
+					background: background,
+					content: [{
+						margin: [0, 50, 0, 0],
+						snakingColumns: true,
+						columnGap: 10,
+						columns: [{
+							table: {
+								widths: [60],
+								heights: [200, 20, 'auto'],
+								dontBreakRows: true,
+								body: [
+									[{ stack: [], border: [false, false, false, false] }],
+									[{ stack: [], border: [false, true, false, false] }],
+									[{ text: 'line\n'.repeat(30), border: [false, false, false, false] }]
+								]
+							},
+							layout: { hLineWhenBroken: false }
+						}, {}]
+					}]
+				});
+
+				// the second row moves to the next column, the row too tall for a page still moves to the next page
+				assert.equal(horizontalLines(pages[0]).length, 1);
+				assert.equal(textYs(pages[0], PAGE_SIZES.A6[0]).length, 0);
+				assert.ok(textYs(pages[1], PAGE_SIZES.A6[0]).length > 0);
+			});
+		});
+
+		it('does not draw the bottom border of a cell without borders when a group of rows with a row span starts on the next page', function () {
+			var pages = testHelper.renderPages('A6', {
+				content: [{
+					table: {
+						widths: ['*', '*'],
+						dontBreakRows: true,
+						heights: [250, 60, 60],
+						body: [['a', noBorder()], [{ text: 'b', rowSpan: 2 }, 'c'], ['', 'd']]
+					}
+				}]
+			});
+
+			assert.equal(pages.length, 2);
+			var bottomY = lineYs(pages[0]).pop();
+			assert.equal(hasLine(pages[0], bottomY, leftColumn), true);
+			assert.equal(hasLine(pages[0], bottomY, rightColumn), false);
+		});
+
+		it('moves a row too tall for a page to the next page when only the line is above it', function () {
+			var pages = testHelper.renderPages('A6', {
+				content: [{
+					table: {
+						widths: ['*', '*'],
+						dontBreakRows: true,
+						body: [['a', 'b'], [{ text: 'c', pageBreak: 'after' }, 'd'], [{ text: 'line\n'.repeat(30) }, 'x'], ['e', 'f']]
+					},
+					layout: { vLineWidth: () => 0, hLineWhenBroken: false }
+				}]
+			});
+
+			var pageOfText = text => pages.findIndex(page => page.items.some(entry => entry.type === 'line' && entry.item.inlines[0].text.trim() === text));
+			// the row with the page break ends on the second page, the tall row starts on the third page
+			assert.equal(pageOfText('line'), 2);
+			assert.equal(lineYs(pages[1]).length, 1);
+		});
 	});
 
 });
