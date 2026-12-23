@@ -17,6 +17,7 @@
 - Fixed fragmented clickable areas in multi-word external links
 - Fixed table of contents sorting by title when headings contain styled text
 - Fixed an error and extra row height when a row with a `rowSpan` contains an explicit page break in a table with `dontBreakRows`
+- Fixed default borders drawn on cells covered by a `colSpan`/`rowSpan` cell whose `border` array leaves sides out
 
 ## 0.3.16 - 2026-12-04
 
