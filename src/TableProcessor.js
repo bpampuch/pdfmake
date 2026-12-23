@@ -139,6 +139,9 @@ class TableProcessor {
 		this.dontBreakRows = !!tableNode.table.dontBreakRows && !this.breakableBlocks.has(tableNode.table.body[0]);
 		this.headerInUnbreakableBlock = writer.transactionLevel > 0;
 
+		// update the border properties of all cells before drawing any lines
+		prepareCellBorders(this.tableNode.table.body);
+
 		if (this.rowsWithoutPageBreak || this.dontBreakRows) {
 			writer.beginUnbreakableBlock();
 			// Draw the top border of the table
@@ -148,9 +151,6 @@ class TableProcessor {
 				writer.beginUnbreakableBlock();
 			}
 		}
-
-		// update the border properties of all cells before drawing any lines
-		prepareCellBorders(this.tableNode.table.body);
 	}
 
 	alignTable(context) {

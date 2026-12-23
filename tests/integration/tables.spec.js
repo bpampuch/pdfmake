@@ -1133,4 +1133,18 @@ describe('Integration test: tables', function () {
 		assert.strictEqual(horizontalBorders.length, 2);
 	});
 
+	[{ headerRows: 1 }, { dontBreakRows: true }].forEach(function (options) {
+		it('omits the disabled top border of a spanning cell with ' + Object.keys(options)[0] + ' (#2817)', function () {
+			var pages = testHelper.renderPages('A6', { content: [{ table: {
+				...options,
+				body: [[{ text: 'Header', colSpan: 3, border: [false, false, false, true] }, {}, {}]]
+			} }] });
+			var items = pages[0].items;
+			var header = items.find(entry => entry.type === 'line');
+			var horizontalBorders = items.filter(entry => entry.type === 'vector' && entry.item.type === 'line' && entry.item.y1 === entry.item.y2);
+			assert.strictEqual(horizontalBorders.length, 1);
+			assert.ok(horizontalBorders[0].item.y1 > header.item.y);
+		});
+	});
+
 });
