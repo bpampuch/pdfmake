@@ -1112,4 +1112,25 @@ describe('Integration test: tables', function () {
 		});
 	});
 
+	it('preserves the bottom border of a cell spanning rows and columns in a custom layout', function () {
+		var pages = testHelper.renderPages('A6', { content: [{
+			layout: {
+				hLineWidth: function (index, node) {
+					if (index === node.table.body.length) {
+						return node.table.body[index - 1][1].border[3] ? 1 : 0;
+					}
+					return 1;
+				}
+			},
+			table: {
+				body: [
+					[{ text: 'Spanning cell', colSpan: 2, rowSpan: 2, border: [true, true, true, true] }, {}],
+					[{}, {}]
+				]
+			}
+		}] });
+		var horizontalBorders = pages[0].items.filter(entry => entry.type === 'vector' && entry.item.type === 'line' && entry.item.y1 === entry.item.y2);
+		assert.strictEqual(horizontalBorders.length, 2);
+	});
+
 });

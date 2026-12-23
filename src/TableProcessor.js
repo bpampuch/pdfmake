@@ -61,7 +61,7 @@ class TableProcessor {
 				for (let colIndex = 0; colIndex < row.length; colIndex++) {
 					let cell = row[colIndex];
 
-					if (cell.border) {
+					if (!cell._span && cell.border) {
 						let rowSpan = cell.rowSpan || 1;
 						let colSpan = cell.colSpan || 1;
 						// a side left out of the border array is not drawn for this cell,
