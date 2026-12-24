@@ -410,3 +410,68 @@ describe('Integration test: oversized row spans', function () {
 		});
 	});
 });
+
+describe('Integration test: row spans continuing below the rows kept with the header', function () {
+	var testHelper = new IntegrationTestHelper();
+
+	function render(keepWithHeaderRows, { before = 0, rowSpan = 2, spanLines = 3, column = 0 } = {}) {
+		function row(cell, index) {
+			var cells = ['row-' + index, 'row-' + index];
+			cells[column] = cell;
+			return cells;
+		}
+
+		return testHelper.renderPages('A6', {
+			content: [
+				{ stack: Array.from({ length: before }, (_, index) => ({ text: 'before-' + index })) },
+				{ table: {
+					headerRows: 1,
+					keepWithHeaderRows,
+					widths: ['*', '*'],
+					body: [
+						['header', 'header'],
+						row({ rowSpan, stack: Array.from({ length: spanLines }, (_, index) => ({ text: 'span-' + index })) }, 0),
+						...Array.from({ length: rowSpan - 1 }, (_, index) => row('', index + 1)),
+						['next', 'next']
+					]
+				} },
+				'after'
+			]
+		}).map(page => page.items.map(({ type, item }) => type === 'line' ?
+			{ text: item.inlines.map(inline => inline.text).join(''), x: item.x, y: item.y, height: item.getHeight() } :
+			{ x1: item.x1, y1: item.y1, x2: item.x2, y2: item.y2 }
+		).map(item => Object.fromEntries(Object.entries(item).map(([key, value]) => [key, typeof value === 'number' ? Math.round(value * 1000) / 1000 : value]))));
+	}
+
+	[0, 1].forEach(function (column) {
+		[2, 3].forEach(function (rowSpan) {
+			[0, 5].forEach(function (before) {
+				it('places the following rows below the span, column=' + column + ', rowSpan=' + rowSpan + ', lines before=' + before, function () {
+					var options = { before, column, rowSpan, spanLines: 5 };
+					var pages = render(1, options);
+
+					assert.equal(pages.length, 1);
+					assert.deepEqual(pages, render(0, options));
+
+					var last = pages[0].find(item => item.text === 'span-4');
+					var next = pages[0].find(item => item.text === 'next');
+					assert.ok(next.y >= last.y + last.height);
+				});
+			});
+		});
+	});
+
+	it('moves the header to the next page when the span does not fit below it', function () {
+		// The kept row fits below 20 lines, but the last line of the span does not.
+		var pages = render(1, { before: 20 });
+
+		assert.equal(pages.length, 2);
+		assert.ok(pages[0].every(item => item.text && item.text.startsWith('before-')));
+		assert.deepEqual(pages[1].filter(item => item.text).map(item => item.text),
+			['header', 'header', 'span-0', 'span-1', 'span-2', 'row-0', 'row-1', 'next', 'next', 'after']);
+	});
+
+	it('releases the kept row when the span does not fit on a page', function () {
+		assert.deepEqual(render(1, { spanLines: 60 }), render(0, { spanLines: 60 }));
+	});
+});
