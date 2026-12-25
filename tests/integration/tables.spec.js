@@ -111,6 +111,64 @@ describe('Integration test: tables', function () {
 	var startX = testHelper.MARGINS.left + TABLE_PADDING_X + TABLE_BORDER_STRENGTH;
 	var startY = testHelper.MARGINS.top + TABLE_PADDING_Y + TABLE_BORDER_STRENGTH;
 
+	it('rejects a star height before the last row', function () {
+		assert.throws(() => testHelper.renderPages('A6', {
+			content: [{ table: { heights: ['*', 'auto'], body: [['First'], ['Last']] } }]
+		}), /Only the last table row/);
+	});
+
+	[false, true].forEach(function (dontBreakRows) {
+		it('fills the remaining page height with the last row, dontBreakRows=' + dontBreakRows, function () {
+			var pages = testHelper.renderPages('A6', {
+				content: ['Before', {
+					table: {
+						heights: ['auto', '*'],
+						dontBreakRows,
+						body: [['First'], [{ text: 'Last', verticalAlignment: 'bottom' }]]
+					}
+				}, 'After']
+			});
+
+			assert.equal(pages.length, 2);
+			var marker = pages[0].items.find(entry => entry.type === 'beginVerticalAlignment').item;
+			var line = getCells(pages, { pageNumber: 0 }).find(entry => entry.item.inlines[0].text === 'Last').item;
+			var bottom = PAGE_SIZES.A6[1] - testHelper.MARGINS.bottom - TABLE_PADDING_Y - TABLE_BORDER_STRENGTH;
+			assert.ok(Math.abs(line.y + marker.getViewHeight() - bottom) < 0.000001);
+			assert.equal(getCells(pages, { pageNumber: 1 })[0].item.inlines[0].text, 'After');
+		});
+	});
+
+	it('keeps an unbreakable star row on the page with fractional margins', function () {
+		var pages = testHelper.renderPages('A4', {
+			content: [{ text: 'Before', marginBottom: 321.3 }, {
+				table: {
+					heights: ['*'],
+					dontBreakRows: true,
+					body: [[{ text: 'Last', marginTop: 0.3, verticalAlignment: 'bottom' }]]
+				}
+			}]
+		});
+
+		assert.equal(pages.length, 1);
+	});
+
+	it('fills the new page when an unbreakable star row does not fit', function () {
+		var pages = testHelper.renderPages('A6', {
+			content: [{ text: 'Before', marginBottom: 310 }, {
+				table: {
+					heights: '*',
+					dontBreakRows: true,
+					body: [[{ text: 'Line 1\nLine 2', verticalAlignment: 'bottom' }]]
+				}
+			}]
+		});
+
+		assert.equal(pages.length, 2);
+		var marker = pages[1].items.find(entry => entry.type === 'beginVerticalAlignment').item;
+		var innerHeight = PAGE_SIZES.A6[1] - testHelper.MARGINS.top - testHelper.MARGINS.bottom;
+		assert.equal(marker.getViewHeight(), innerHeight - 2 * (TABLE_PADDING_Y + TABLE_BORDER_STRENGTH));
+	});
+
 	['left', 'center', 'right'].forEach(function (alignment) {
 		[false, true].forEach(function (dontBreakRows) {
 			it('aligns a multipage table ' + alignment + ' with dontBreakRows=' + dontBreakRows, function () {
