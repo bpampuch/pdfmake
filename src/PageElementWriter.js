@@ -72,6 +72,22 @@ class PageElementWriter extends ElementWriter {
 		return this._fitOnPage(() => super.addFragment(fragment, useBlockXOffset, useBlockYOffset, dontUpdateContextPosition), true);
 	}
 
+	_insertRepeatable(rep, snakingColumnGroup) {
+		if (rep.insertedOnPages[this.context().page] === undefined) {
+			rep.insertedOnPages[this.context().page] = true;
+			// Ancestor headers keep their original X; only this group's headers move.
+			let useCurrentX = snakingColumnGroup && rep.snakingColumnGroup === snakingColumnGroup;
+			this.addFragment(rep, !useCurrentX);
+		} else {
+			this.context().moveDown(rep.height);
+		}
+		if (snakingColumnGroup && rep.snakingColumnGroup !== snakingColumnGroup) {
+			// Every inner column starts below ancestor headers, which repeat only on pages.
+			snakingColumnGroup.y += rep.height;
+			snakingColumnGroup.availableHeight -= rep.height;
+		}
+	}
+
 	moveToNextPage(pageOrientation, updateContext) {
 		let snakingColumnGroup = updateContext && this.context().snapshots.filter(snapshot => snapshot.snakingColumns && !snapshot.overflowed).pop();
 		let nextPage = this.context().moveToNextPage(pageOrientation);
@@ -79,33 +95,25 @@ class PageElementWriter extends ElementWriter {
 			updateContext(this.context());
 		}
 
-		// moveToNextPage is called multiple times for table, because is called for each column
-		// and repeatables are inserted only in the first time. If columns are used, is needed
-		// call for table in first column and then for table in the second column (is other repeatables).
-		this.repeatables.forEach(function (rep) {
-			if (rep.insertedOnPages[this.context().page] === undefined) {
-				rep.insertedOnPages[this.context().page] = true;
-				// Ancestor headers keep their original X; only this group's headers move.
-				let useCurrentX = snakingColumnGroup && rep.snakingColumnGroup === snakingColumnGroup;
-				this.addFragment(rep, !useCurrentX);
-			} else {
-				this.context().moveDown(rep.height);
+		// Repeatables pushed directly to this.repeatables (without pushToRepeatables)
+		// are inserted before pageChanged listeners.
+		this.repeatables.forEach(rep => {
+			if (!rep._onPageChanged) {
+				this._insertRepeatable(rep, snakingColumnGroup);
 			}
-		}, this);
-
-		if (snakingColumnGroup) {
-			// Every inner column starts below ancestor headers, which repeat only on pages.
-			const ancestorHeight = this.repeatables.reduce((height, rep) =>
-				height + (rep.snakingColumnGroup !== snakingColumnGroup ? rep.height : 0), 0);
-			snakingColumnGroup.y += ancestorHeight;
-			snakingColumnGroup.availableHeight -= ancestorHeight;
-		}
-
-		this.emit('pageChanged', {
-			prevPage: nextPage.prevPage,
-			prevY: nextPage.prevY,
-			y: this.context().y
 		});
+
+		const prevPageBreakState = this._pageBreakState;
+		this._pageBreakState = { snakingColumnGroup };
+		try {
+			this.emit('pageChanged', {
+				prevPage: nextPage.prevPage,
+				prevY: nextPage.prevY,
+				y: this.context().y
+			});
+		} finally {
+			this._pageBreakState = prevPageBreakState;
+		}
 	}
 
 	addPage(pageSize, pageOrientation, pageMargin, customProperties = {}) {
@@ -207,11 +215,27 @@ class PageElementWriter extends ElementWriter {
 
 	pushToRepeatables(rep) {
 		rep.snakingColumnGroup = this.context().snapshots.filter(snapshot => snapshot.snakingColumns && !snapshot.overflowed).pop();
+		// Insert repeatables in registration order with pageChanged listeners so nested
+		// table headers are placed after enclosing table row offsets on the new page.
+		rep._onPageChanged = data => {
+			if (!this._pageBreakState || !this.repeatables.includes(rep)) {
+				return;
+			}
+			this._insertRepeatable(rep, this._pageBreakState.snakingColumnGroup);
+			if (data) {
+				data.y = this.context().y;
+			}
+		};
 		this.repeatables.push(rep);
+		this.addListener('pageChanged', rep._onPageChanged);
 	}
 
 	popFromRepeatables() {
-		this.repeatables.pop();
+		let rep = this.repeatables.pop();
+		if (rep && rep._onPageChanged) {
+			this.removeListener('pageChanged', rep._onPageChanged);
+			delete rep._onPageChanged;
+		}
 	}
 
 	/**

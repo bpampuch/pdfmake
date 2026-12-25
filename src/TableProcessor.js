@@ -166,13 +166,22 @@ class TableProcessor {
 
 	onRowBreak(rowIndex, writer) {
 		const detachedBlock = writer.context().detachedBlock;
-		return () => {
+		const snakingSnapshot = writer.context().getSnakingSnapshot?.();
+		return data => {
 			if (writer.context().detachedBlock !== detachedBlock) {
 				return;
+			}
+			if (data) {
+				data.y = writer.context().y;
 			}
 			let offset = this.rowPaddingTop + (!this.headerRows ? this.topLineWidth : 0);
 			writer.context().availableHeight -= this.reservedAtBottom;
 			writer.context().moveDown(offset);
+			const activeSnaking = writer._pageBreakState?.snakingColumnGroup;
+			if (activeSnaking && activeSnaking !== snakingSnapshot) {
+				activeSnaking.y += offset;
+				activeSnaking.availableHeight -= offset + this.reservedAtBottom;
+			}
 		};
 	}
 
