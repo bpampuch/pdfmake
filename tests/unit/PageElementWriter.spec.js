@@ -401,6 +401,29 @@ describe('PageElementWriter', function () {
 			assert.equal(ctx.pages[1].items[2].item.y, MARGINS.top + 50 + 60);
 		});
 
+		it('should interleave repeatables pushed via pushToRepeatables with pageChanged listeners in registration order', function () {
+			var outerOffset = () => ctx.moveDown(20);
+			pew.addListener('pageChanged', outerOffset);
+			var innerRep = createRepeatable('inner', 30);
+			pew.pushToRepeatables(innerRep);
+
+			pew.moveToNextPage();
+
+			assert.equal(ctx.pages.length, 2);
+			assert.equal(ctx.pages[1].items.length, 1);
+			assert.equal(ctx.pages[1].items[0].item.marker, 'inner');
+			assert.equal(ctx.pages[1].items[0].item.y, MARGINS.top + 20);
+			assert.equal(ctx.y, MARGINS.top + 20 + 30);
+
+			pew.popFromRepeatables();
+			pew.removeListener('pageChanged', outerOffset);
+			pew.moveToNextPage();
+
+			assert.equal(ctx.pages.length, 3);
+			assert.equal(ctx.pages[2].items.length, 0);
+			assert.equal(ctx.y, MARGINS.top);
+		});
+
 		it('should switch width and height if page changes from portrait to landscape', function () {
 			addOneTenthLines(6);
 			assert.equal(ctx.getCurrentPage().pageSize.width, DOCUMENT_WIDTH);

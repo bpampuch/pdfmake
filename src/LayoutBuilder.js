@@ -1009,7 +1009,6 @@ class LayoutBuilder {
 		const rowContext = this.writer.context();
 		const rowTop = rowContext.y;
 		const detachedBlock = rowContext.detachedBlock;
-		const repeatablesAtRowStart = this.writer.repeatables.length;
 		let pageBreaks = [];
 		let pageBreaksByRowSpan = [];
 		let positions = [];
@@ -1048,14 +1047,9 @@ class LayoutBuilder {
 				if (this.writer.context() !== rowContext || rowContext.detachedBlock !== detachedBlock) {
 					return;
 				}
-				// Each row needs its own break position. Headers belonging to nested
-				// tables are inside this row's borders, unlike its own/ancestor headers.
+				// Nested table headers are inserted after this listener runs, so data.y
+				// already reflects this row's own top position on the new page.
 				data = { ...data, contentY: rowContext.y };
-				if (tableNode) {
-					for (let j = repeatablesAtRowStart; j < this.writer.repeatables.length; j++) {
-						data.y -= this.writer.repeatables[j].height;
-					}
-				}
 				const startsRowSpan = cell.rowSpan && cell.rowSpan > 1;
 				if (startsRowSpan) {
 					data.rowSpan = cell.rowSpan;
