@@ -15,11 +15,61 @@ const convertValueToString = value => {
 	return value;
 };
 
+function isPlainObject(value) {
+	if (value === null || typeof value !== 'object') {
+		return false;
+	}
+	let prototype = Object.getPrototypeOf(value);
+	return prototype === Object.prototype || prototype === null;
+}
+
+// Copy a node that is used more than once in a document. Measuring and
+// layout mutate nodes (for example, text inlines are consumed while a
+// paragraph is laid out), so a second occurrence of the same object would
+// otherwise render as empty. Internal properties and ids from the first
+// occurrence are not carried over to the copy.
+function cloneNode(node, seen = new WeakMap()) {
+	if (Array.isArray(node)) {
+		if (seen.has(node)) {
+			return seen.get(node);
+		}
+		let copy = [];
+		seen.set(node, copy);
+		for (let item of node) {
+			copy.push(cloneNode(item, seen));
+		}
+		return copy;
+	}
+
+	if (!isPlainObject(node)) {
+		return node;
+	}
+
+	if (seen.has(node)) {
+		return seen.get(node);
+	}
+
+	let copy = {};
+	seen.set(node, copy);
+	for (let key of Object.keys(node)) {
+		if (key === 'id' || key.startsWith('_')) {
+			continue;
+		}
+		copy[key] = cloneNode(node[key], seen);
+	}
+	return copy;
+}
+
 class DocPreprocessor {
+	constructor() {
+		this.seenNodes = new WeakSet();
+	}
+
 	preprocessDocument(docStructure) {
 		this.parentNode = null;
 		this.tocs = [];
 		this.nodeReferences = [];
+		this.seenNodes = new WeakSet();
 		return this.preprocessNode(docStructure, true);
 	}
 
@@ -27,10 +77,28 @@ class DocPreprocessor {
 		this.parentNode = null;
 		this.tocs = [];
 		this.nodeReferences = [];
+		this.seenNodes = new WeakSet();
 		return this.preprocessNode(node);
 	}
 
+	// Return a copy of a container array that has already been processed,
+	// so that replacing its items does not also change the first container.
+	_copySeenArray(array) {
+		if (this.seenNodes.has(array)) {
+			return array.slice();
+		}
+		this.seenNodes.add(array);
+		return array;
+	}
+
 	preprocessNode(node, isSectionAllowed = false) {
+		if (node !== null && typeof node === 'object') {
+			if (this.seenNodes.has(node)) {
+				node = cloneNode(node);
+			}
+			this.seenNodes.add(node);
+		}
+
 		// expand shortcuts and casting values
 		if (Array.isArray(node)) {
 			node = { stack: node };
@@ -84,6 +152,7 @@ class DocPreprocessor {
 	}
 
 	preprocessColumns(node) {
+		node.columns = this._copySeenArray(node.columns);
 		let columns = node.columns;
 
 		for (let i = 0, l = columns.length; i < l; i++) {
@@ -94,6 +163,7 @@ class DocPreprocessor {
 	}
 
 	preprocessVerticalContainer(node, isSectionAllowed) {
+		node.stack = this._copySeenArray(node.stack);
 		let items = node.stack;
 
 		for (let i = 0, l = items.length; i < l; i++) {
@@ -104,6 +174,11 @@ class DocPreprocessor {
 	}
 
 	preprocessList(node) {
+		if (node.ul) {
+			node.ul = this._copySeenArray(node.ul);
+		} else {
+			node.ol = this._copySeenArray(node.ol);
+		}
 		let items = node.ul || node.ol;
 
 		for (let i = 0, l = items.length; i < l; i++) {
@@ -114,6 +189,15 @@ class DocPreprocessor {
 	}
 
 	preprocessTable(node) {
+		if (this.seenNodes.has(node.table)) {
+			node.table = { ...node.table };
+		}
+		this.seenNodes.add(node.table);
+		node.table.body = this._copySeenArray(node.table.body);
+		for (let i = 0, l = node.table.body.length; i < l; i++) {
+			node.table.body[i] = this._copySeenArray(node.table.body[i]);
+		}
+
 		let col;
 		let row;
 		let cols;
@@ -209,6 +293,7 @@ class DocPreprocessor {
 		if (node.text && node.text.text) {
 			node.text = [this.preprocessNode(node.text)];
 		} else if (Array.isArray(node.text)) {
+			node.text = this._copySeenArray(node.text);
 			let isSetParentNode = false;
 			if (this.parentNode === null) {
 				this.parentNode = node;
