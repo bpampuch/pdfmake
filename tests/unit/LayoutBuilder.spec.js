@@ -1829,6 +1829,14 @@ describe('LayoutBuilder', function () {
 			assert.deepEqual(pages[0].items[1].item.inlines.map(inline => inline.text), ['First line', ' Second line']);
 		});
 
+		it('should wrap and cut words made of several inlines', function () {
+			var pages = builder.layoutDocument([{ columns: [{ width: 60, fontSize: 10, text: [
+				'a be', { text: 'st ', color: 'red' }, 'won', { text: 'derfu', color: 'red' }, 'l day'
+			] }] }], sampleTestProvider);
+			var lines = pages[0].items.map(item => item.item.inlines.map(inline => inline.text).join(''));
+			assert.deepEqual(lines, ['a best ', 'wonder', 'ful ', 'day']);
+		});
+
 		it('should continue inline text across pages without losing content', function () {
 			var texts = Array.from({ length: 100 }, (_, index) => 'line ' + index);
 			var pages = builder.layoutDocument([{ text: texts.map((text, index) => ({ text: text + (index < 99 ? '\n' : ''), color: index % 2 ? 'red' : 'blue' })) }], sampleTestProvider);
@@ -1861,6 +1869,27 @@ describe('LayoutBuilder', function () {
 		// 	it.skip('should support uppercase text transforms');
 		// 	it.skip('should support lowercase text transforms');
 		// });
+	});
+
+	describe('buildNextLine', function () {
+		it('should not visit all following inlines for every inline of a line', function () {
+			var count = 1000;
+			var reads = 0;
+			var inlines = new Proxy(Array.from({ length: count }, () => ({ text: 'a ', width: 10 })), {
+				get(target, key) {
+					if (typeof key === 'string' && /^\d+$/.test(key)) {
+						reads++;
+					}
+					return Reflect.get(target, key);
+				}
+			});
+			builder.writer = { context: () => ({ availableWidth: 100 }) };
+
+			var line = builder.buildNextLine({ _inlines: inlines });
+
+			assert.equal(line.inlines.length, 10);
+			assert.ok(reads <= count * 2, 'Following inlines must not be read for every inline');
+		});
 	});
 
 	describe('processRow', function () {
