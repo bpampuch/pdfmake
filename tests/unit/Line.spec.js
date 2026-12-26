@@ -238,6 +238,13 @@ describe('Line', function () {
 			]), true);
 		});
 
+		it('should start measuring the continuation at the given index', function () {
+			var line = new Line(100);
+			line.addInline({ width: 40 });
+			var inlines = [{ width: 100 }, { width: 20, noNewLine: true }, { width: 40 }];
+			assert.equal(line.hasEnoughSpaceForInline(inlines[1], inlines, 2), true);
+		});
+
 		it('should account for trimming when an unbreakable continuation exactly fits', function () {
 			var line = new Line(100);
 			line.addInline({ width: 50, leadingCut: 10 });

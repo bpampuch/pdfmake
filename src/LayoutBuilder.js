@@ -1611,11 +1611,12 @@ class LayoutBuilder {
 		let line = new Line(this.writer.context().availableWidth);
 		const textInlines = new TextInlines(null);
 
+		let index = 0;
 		let isForceContinue = false;
-		while (textNode._inlines && textNode._inlines.length > 0 &&
-			(line.hasEnoughSpaceForInline(textNode._inlines[0], textNode._inlines.slice(1)) || isForceContinue)) {
+		while (index < textNode._inlines.length &&
+			(line.hasEnoughSpaceForInline(textNode._inlines[index], textNode._inlines, index + 1) || isForceContinue)) {
 			let isHardWrap = false;
-			let inline = textNode._inlines.shift();
+			let inline = textNode._inlines[index++];
 
 			if (!inline.noWrap && inline.text.length > 1 && inline.width > line.getAvailableWidth()) {
 				const characters = Array.from(inline.text);
@@ -1631,7 +1632,7 @@ class LayoutBuilder {
 					newInline.width = textInlines.widthOfText(newInline.text, newInline);
 					inline.width = textInlines.widthOfText(inline.text, inline);
 
-					textNode._inlines.unshift(newInline);
+					textNode._inlines[--index] = newInline;
 					isHardWrap = true;
 				}
 			}
@@ -1641,6 +1642,8 @@ class LayoutBuilder {
 			isForceContinue = inline.noNewLine && !isHardWrap;
 		}
 
+		// Remove the used inlines at once, because shifting a long array for every inline is slow.
+		textNode._inlines.splice(0, index);
 		line.lastLineInParagraph = textNode._inlines.length === 0;
 
 		return line;
