@@ -1831,10 +1831,10 @@ describe('LayoutBuilder', function () {
 
 		it('should wrap and cut words made of several inlines', function () {
 			var pages = builder.layoutDocument([{ columns: [{ width: 60, fontSize: 10, text: [
-				'a be', { text: 'st ', color: 'red' }, 'won', { text: 'derfu', color: 'red' }, 'l day'
+				'a be', { text: 'st ', color: 'red' }, 'won', { text: 'derl', color: 'red' }, 'and day'
 			] }] }], sampleTestProvider);
 			var lines = pages[0].items.map(item => item.item.inlines.map(inline => inline.text).join(''));
-			assert.deepEqual(lines, ['a best ', 'wonder', 'ful ', 'day']);
+			assert.deepEqual(lines, ['a best ', 'wonder', 'land ', 'day']);
 		});
 
 		it('should continue inline text across pages without losing content', function () {
