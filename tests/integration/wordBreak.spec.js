@@ -176,6 +176,22 @@ describe('Integration test: word breaking', function () {
 		assert.deepEqual(testHelper.getInlineTexts(pages, { page: 0, item: 0 }), ['A', '\u{1f600}', 'B']);
 	});
 
+	it('continues a split long word on the next page without dropping or duplicating text', function () {
+		var pages = testHelper.renderPages('A6', {
+			content: [
+				Array(23).fill('PRE').join('\n'),
+				{ columns: [{ width: 28, text: 'ABCDEFGHIJKLMNO end' }] }
+			]
+		});
+
+		assert.equal(pages.length, 2);
+		assert.equal(pages[0].items.length, 24);
+		assert.deepEqual(testHelper.getInlineTexts(pages, { page: 0, item: 23 }), ['ABC']);
+		assert.deepEqual(pages[1].items.map(({ item }) => item.inlines.map(inline => inline.text).join('')), [
+			'DEF', 'GHIJ', 'KLM', 'NO ', 'end'
+		]);
+	});
+
 	it('splits a long word only between complete supplementary characters', function () {
 		var character = '\u{10400}';
 		testHelper.renderPages('A5', { content: [character] });
