@@ -63,6 +63,53 @@ describe('Integration test: basics', function () {
 		assert.equal(pages[0].pageSize.height, 30 + 80 + 60 + 40);
 	});
 
+	it('includes the full polyline on an auto-height page', function () {
+		var pages = testHelper.renderPages('A6', {
+			content: [{
+				section: [{
+					canvas: [
+						{ type: 'polyline', points: [] },
+						{ type: 'polyline', points: [{ x: 0, y: 10 }, { x: 50, y: 120 }, { x: 100, y: 30 }], lineColor: 'black' }
+					]
+				}],
+				pageSize: { width: 300, height: 'auto' },
+				pageMargins: [20, 30, 25, 40]
+			}],
+			footer: () => 'Footer'
+		});
+
+		assert.equal(pages.length, 1);
+		assert.equal(pages[0].pageSize.height, 30 + 120 + 40);
+		assert.equal(pages[0].items[pages[0].items.length - 1].item.y, 30 + 120);
+	});
+
+	it('includes the full path on an auto-height page', function () {
+		var pages = testHelper.renderPages('A6', {
+			content: [
+				{
+					section: [{ canvas: [{ type: 'path', d: 'M 0 0 L 100 120', y: 20, lineColor: 'black' }] }],
+					pageSize: { width: 300, height: 'auto' },
+					pageMargins: [20, 30, 25, 40]
+				},
+				{
+					section: [
+						'Heading',
+						{
+							unbreakable: true,
+							stack: [{ canvas: [{ type: 'path', d: 'M 0 0 Q 50 160 100 0', lineColor: 'black' }] }]
+						}
+					],
+					pageSize: { width: 300, height: 'auto' },
+					pageMargins: [20, 30, 25, 40]
+				}
+			]
+		});
+
+		assert.equal(pages.length, 2);
+		assert.equal(pages[0].pageSize.height, 30 + 20 + 120 + 40);
+		assert.equal(pages[1].pageSize.height, 30 + testHelper.LINE_HEIGHT + 80 + 40);
+	});
+
 	it('renders text with margin', function () {
 		var customMargin = 10;
 		var anotherCustomMargin = 13;

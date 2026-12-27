@@ -1,5 +1,6 @@
 import { PAGE_SIZES } from 'pdfkit';
 import { isString, isNumber } from './helpers/variableType.js';
+import measurePath from './PathMeasure.js';
 
 export function normalizePageSize(pageSize, pageOrientation) {
 	function isNeedSwapPageSizes(pageOrientation) {
@@ -61,6 +62,12 @@ export function calculatePageHeight(page, margins) {
 		} else if (item.type === 'vector') {
 			if (item.item.type === 'ellipse') {
 				return item.item.r2;
+			} else if (item.item.type === 'polyline') {
+				return item.item.points.length > 0
+					? item.item.points.reduce((max, point) => Math.max(max, point.y), -Infinity)
+					: 0;
+			} else if (item.item.type === 'path') {
+				return measurePath(item.item.d).height;
 			} else if (typeof item.item.y1 !== 'undefined') {
 				return item.item.y1 > item.item.y2 ? item.item.y1 : item.item.y2;
 			} else {
