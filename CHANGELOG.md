@@ -8,6 +8,7 @@
 - `download()` now uses native browser APIs available in all supported browsers, so FileSaver was removed
 - SVG dimensions are now determined directly by `@pdfmake/svg-to-pdfkit`
 - Improved performance for long texts
+- Improved performance of text measurement
 - Fixed cross-origin redirects for HTTP(S) resource downloads in Node.js so `Authorization` and `Cookie` are sent only to the original origin
 - Fixed underestimated canvas bounds for quadratic paths
 - Fixed header and footer layout on auto-height pages

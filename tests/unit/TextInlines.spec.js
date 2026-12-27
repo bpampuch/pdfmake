@@ -190,6 +190,21 @@ describe('TextInlines', function () {
 				assert.equal(result.items[0].width, 4 * 123);
 			});
 
+			it('should look up the styles only once for all words of a text', function () {
+				var stack = new StyleContextStack({}, {});
+				var getProperty = vi.spyOn(stack, 'getProperty');
+				textInlines.buildInlines('Imię', stack);
+				var lookups = getProperty.mock.calls.length;
+				textInlines.buildInlines('Imię Jan Nazwisko Nowak', stack);
+				assert.equal(getProperty.mock.calls.length, 2 * lookups);
+			});
+
+			it('should apply the style of a fragment to all its words and only to them', function () {
+				var result = textInlines.buildInlines(['a b ', { text: 'c d ', bold: true, sup: true }, 'e f'], styleStack);
+				assert.deepEqual(result.items.map(item => item.fontSize), [15, 15, 15 * 0.58, 15 * 0.58, 15, 15]);
+				assert.deepEqual(result.items.map(item => item.width), [2 * 15, 2 * 15, 2 * 15 * 0.58 * 1.5, 2 * 15 * 0.58 * 1.5, 2 * 15, 15]);
+			});
+
 		});
 
 		describe('minWidth and maxWidth', function () {
@@ -256,6 +271,13 @@ describe('TextInlines', function () {
 					countLeadingCut += item.leadingCut;
 				});
 				assert.equal(countLeadingCut, -10);
+			});
+
+			it('should set the leading indent only to the first word of several fragments', function () {
+				var stack = new StyleContextStack({}, { leadingIndent: 10 });
+				var inlines = textInlines.buildInlines(['a b', { text: 'c d' }], stack);
+				assert.deepEqual(inlines.items.map(item => item.leadingIndent), [10, undefined, undefined, undefined]);
+				assert.deepEqual(inlines.items.map(item => item.leadingCut), [-10, 0, 0, 0]);
 			});
 
 			it('should preserve leading whitespaces when preserveLeadingSpaces is set', function () {

@@ -99,6 +99,15 @@ class TextBreaker {
 	 * @returns {Array}
 	 */
 	getBreaks(texts, styleContextStack) {
+		return this.getBreaksByFragment(texts, styleContextStack).flat();
+	}
+
+	/**
+	 * @param {string|Array} texts
+	 * @param {StyleContextStack} styleContextStack
+	 * @returns {Array} for each fragment an array of its words (at least one, possibly empty)
+	 */
+	getBreaksByFragment(texts, styleContextStack) {
 		if (!Array.isArray(texts)) {
 			texts = [texts];
 		}
@@ -140,8 +149,8 @@ class TextBreaker {
 
 		prepareBreaks(text, fragments);
 
-		const results = [];
-		for (const fragment of fragments) {
+		return fragments.map(fragment => {
+			const results = [];
 			let start = fragment.start;
 			for (const { end, ...flags } of fragment.breaks) {
 				const result = { text: text.slice(start, end), ...flags };
@@ -152,9 +161,9 @@ class TextBreaker {
 				results.push(result);
 				start = end;
 			}
-		}
 
-		return results;
+			return results;
+		});
 	}
 }
 
