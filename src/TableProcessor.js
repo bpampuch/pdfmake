@@ -477,6 +477,43 @@ class TableProcessor {
 		}
 	}
 
+	/**
+	 * Commits the block with the header and the rows kept with it. A span that continues below
+	 * the block needs space for its whole content, and its end has to follow the block to the page.
+	 *
+	 * @param {number} rowIndex Last row in the block
+	 * @param {object} writer
+	 * @returns {boolean} true if the block does not fit on a page
+	 */
+	commitKeptRows(rowIndex, writer) {
+		const block = writer.context();
+		const { y: blockY, availableHeight: blockAvailableHeight } = block;
+		const spanEnds = [];
+		this.tableNode.table.body.slice(0, rowIndex + 1).forEach((row, index) => row.forEach(cell => {
+			const end = cell._endingCell?._columnEndingContext;
+			if (end && end.documentContext === block && index + cell.rowSpan - 1 > rowIndex) {
+				spanEnds.push(end);
+			}
+		}));
+
+		const reserved = Math.max(0, ...spanEnds.map(end => end.y - blockY));
+		block.moveDown(reserved);
+		const overflowed = writer.commitUnbreakableBlock();
+		const context = writer.context();
+		context.moveDown(-reserved);
+
+		if (context !== block) {
+			spanEnds.forEach(end => {
+				end.documentContext = context;
+				end.page = context.page;
+				end.y += context.y - blockY;
+				end.availableHeight += context.availableHeight - blockAvailableHeight;
+			});
+		}
+
+		return overflowed;
+	}
+
 	endRow(rowIndex, writer, pageBreaks) {
 		const getLineXs = () => {
 			let result = [];
@@ -756,7 +793,7 @@ class TableProcessor {
 
 		const headerEndRow = Math.min(this.rowsWithoutPageBreak, body.length) - 1;
 		if (this.headerRepeatable && rowIndex >= headerEndRow && (!group || rowIndex === group.lastRow)) {
-			if (writer.commitUnbreakableBlock()) {
+			if (this.commitKeptRows(rowIndex, writer)) {
 				if (rowIndex > headerEndRow) {
 					// Retry the span separately from the mandatory header and its kept rows.
 					this.retryRowSpanGroup(group);

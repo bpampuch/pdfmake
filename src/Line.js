@@ -72,9 +72,10 @@ class Line {
 	/**
 	 * @param {object} inline
 	 * @param {Array} nextInlines
+	 * @param {number} nextIndex Index of the first following inline in nextInlines
 	 * @returns {boolean}
 	 */
-	hasEnoughSpaceForInline(inline, nextInlines = []) {
+	hasEnoughSpaceForInline(inline, nextInlines = [], nextIndex = 0) {
 		if (this.inlines.length === 0) {
 			return true;
 		}
@@ -85,7 +86,7 @@ class Line {
 		let inlineWidth = inline.width;
 		let inlineTrailingCut = inline.trailingCut || 0;
 		if (inline.noNewLine) {
-			for (let i = 0, l = nextInlines.length; i < l; i++) {
+			for (let i = nextIndex, l = nextInlines.length; i < l; i++) {
 				let nextInline = nextInlines[i];
 				inlineWidth += nextInline.width;
 				inlineTrailingCut += nextInline.trailingCut || 0;

@@ -7,6 +7,8 @@
 - Updated linebreak to 2.2.0 for faster line breaking
 - `download()` now uses native browser APIs available in all supported browsers, so FileSaver was removed
 - SVG dimensions are now determined directly by `@pdfmake/svg-to-pdfkit`
+- Improved performance for long texts
+- Improved performance of text measurement
 - Fixed cross-origin redirects for HTTP(S) resource downloads in Node.js so `Authorization` and `Cookie` are sent only to the original origin
 - Fixed underestimated canvas bounds for quadratic paths
 - Fixed header and footer layout on auto-height pages
@@ -18,7 +20,7 @@
 - Fixed an error and extra row height when a row with a `rowSpan` contains an explicit page break in a table with `dontBreakRows`
 - Fixed default borders drawn on cells covered by a `colSpan`/`rowSpan` cell whose `border` array leaves sides out
 - Fixed unwanted top borders above `colSpan` cells in the first row of tables using `headerRows` or `dontBreakRows`
-- Improved performance of text measurement
+- Fixed rows overlapping a `rowSpan` cell that starts in a row kept with the header by `keepWithHeaderRows`
 
 ## 0.3.16 - 2026-12-04
 
