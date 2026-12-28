@@ -10,6 +10,7 @@
 - Improved performance for long texts
 - Improved performance of text measurement
 - Fixed cross-origin redirects for HTTP(S) resource downloads in Node.js so `Authorization` and `Cookie` are sent only to the original origin
+- Fixed local resource validation in Node.js to reject unsupported source types when `setLocalAccessPolicy()` is configured
 - Fixed underestimated canvas bounds for quadratic paths
 - Fixed header and footer layout on auto-height pages
 - Fixed clipped ellipses on auto-height pages

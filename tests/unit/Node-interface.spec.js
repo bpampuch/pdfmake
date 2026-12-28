@@ -2,6 +2,7 @@ import assert from 'node:assert';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
+import { PDFDocument as PDFKitDocument } from 'pdfkit';
 import pdfmake from '../../src/pdfmake.js';
 
 pdfmake.addFonts({
@@ -124,6 +125,44 @@ describe('Node interface', function () {
 			await fs.rm(tmpDir, { recursive: true, force: true });
 		});
 
+	});
+
+	describe('setLocalAccessPolicy', function () {
+		const definitions = {
+			attachment: file => ({ content: [{ attachment: file }] }),
+			files: file => ({ content: [], files: { example: file } })
+		};
+
+		for (const [location, createDefinition] of Object.entries(definitions)) {
+			it(`rejects unsupported ${location} sources before passing them to PDFKit`, async function () {
+				const instance = new pdfmake.constructor();
+				instance.setLocalAccessPolicy(() => true);
+				instance.setUrlAccessPolicy(() => false);
+				const definition = createDefinition({ src: { type: 'unsupported' }, name: 'example.txt' });
+				const embedFile = vi.spyOn(PDFKitDocument.prototype, 'file').mockImplementation(() => {});
+
+				try {
+					await assert.rejects(instance.createPdf(definition).getBuffer(), /Access to local file denied.*unsupported source type/);
+					assert.strictEqual(embedFile.mock.calls.length, 0);
+				} finally {
+					embedFile.mockRestore();
+				}
+			});
+
+			it(`embeds in-memory ${location} sources under a policy that denies local paths`, async function () {
+				const instance = new pdfmake.constructor();
+				instance.setLocalAccessPolicy(() => false);
+				instance.setUrlAccessPolicy(() => false);
+				const bytes = Buffer.from('In-memory attachment');
+
+				for (const src of [bytes, Uint8Array.from(bytes), Uint8Array.from(bytes).buffer]) {
+					const definition = createDefinition({ src, name: 'example.txt' });
+					definition.compress = false;
+					const pdf = await instance.createPdf(definition).getBuffer();
+					assert.ok(pdf.includes(bytes));
+				}
+			});
+		}
 	});
 
 	describe('setUrlAccessPolicy', function () {
