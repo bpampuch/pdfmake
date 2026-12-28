@@ -13,7 +13,7 @@
 - Fixed local resource validation in Node.js to reject unsupported source types when `setLocalAccessPolicy()` is configured
 - Fixed underestimated canvas bounds for quadratic paths
 - Fixed header and footer layout on auto-height pages
-- Fixed clipped ellipses on auto-height pages
+- Fixed clipped ellipses, polylines and paths on auto-height pages
 - Fixed incorrect margins after a table inside a nested list or stack spans multiple pages
 - Fixed extra height when a table row with a configured height moves to the next page
 - Fixed fragmented clickable areas in multi-word external links
