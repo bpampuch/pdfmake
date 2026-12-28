@@ -9,23 +9,28 @@ const TRAILING = /(\s)+$/g;
  * @returns {Array}
  */
 const flattenTextArray = array => {
-	function flatten(array) {
-		return array.reduce((prev, cur) => {
-			let current = Array.isArray(cur.text) ? flatten(cur.text) : cur;
-			let more = [].concat(current).some(Array.isArray);
-			return prev.concat(more ? flatten(current) : current);
-		}, []);
+	const result = [];
+
+	function flatten(items, styles) {
+		for (const item of items) {
+			if (Array.isArray(item)) {
+				flatten(item, styles);
+			} else if (Array.isArray(item.text)) {
+				// Keep named styles and direct overrides in stack order so a
+				// child's named style can override an explicit parent property.
+				const overrides = StyleContextStack.copyStyle(item);
+				flatten(item.text, styles.concat(item.style || [], overrides));
+			} else if (styles.length) {
+				const leaf = typeof item === 'object' ? item : { text: item };
+				result.push({ ...leaf, style: styles.concat(leaf.style || []) });
+			} else {
+				result.push(item);
+			}
+		}
 	}
 
-	if (!Array.isArray(array)) {
-		array = [array];
-	}
-
-	// TODO: Styling in nested text (issue: https://github.com/bpampuch/pdfmake/issues/1174)
-
-	array = flatten(array);
-
-	return array;
+	flatten(Array.isArray(array) ? array : [array], []);
+	return result;
 };
 
 
