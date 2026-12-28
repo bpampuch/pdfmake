@@ -1004,6 +1004,31 @@ class LayoutBuilder {
 		return null;
 	}
 
+	_starRowExtraHeight(context, isUnbreakableRow, tableNode, rowIndex) {
+		if (!isUnbreakableRow || !this.writer.contextStack.length) {
+			return context.availableHeight;
+		}
+
+		// An unbreakable row is measured on a temporary full-height page.
+		// Its used space already includes the row padding and borders.
+		const parent = this.writer.contextStack[this.writer.contextStack.length - 1];
+		const used = context.getCurrentPage().pageSize.height - context.availableHeight;
+		if (used <= parent.availableHeight) {
+			// Leave room for rounding when padding and borders are added back.
+			return parent.availableHeight - used - 1e-7;
+		}
+
+		// On a fresh page the row starts below repeated headers or a redrawn border.
+		let extra = context.availableHeight;
+		for (const header of this.writer.repeatables) {
+			extra -= header.height;
+		}
+		if (rowIndex > 0 && !tableNode.table.headerRows && tableNode._layout.hLineWhenBroken !== false) {
+			extra -= tableNode._layout.hLineWidth(rowIndex, tableNode);
+		}
+		return extra;
+	}
+
 	processRow({ marginX = [0, 0], dontBreakRows = false, keepRowSpanTogether = false, rowsWithoutPageBreak = 0, cells, widths, gaps, tableNode, tableBody, rowIndex, height, snakingColumns = false }) {
 		const isUnbreakableRow = dontBreakRows || rowIndex <= rowsWithoutPageBreak - 1;
 		const rowContext = this.writer.context();
@@ -1016,6 +1041,14 @@ class LayoutBuilder {
 		let willBreakByHeight = false;
 		let verticalAlignmentCells = {};
 		widths = widths || cells;
+
+		const fillHeight = height === '*';
+		if (fillHeight) {
+			if (rowIndex !== tableBody.length - 1) {
+				throw new Error('Only the last table row can have a star height.');
+			}
+			height = undefined;
+		}
 
 		// Check if row should break by height
 		if (!isUnbreakableRow && height > this.writer.context().availableHeight) {
@@ -1208,6 +1241,15 @@ class LayoutBuilder {
 			tableNode._bottomByPage = bottomByPage;
 			// If there are page breaks in this row, update data with prevY of last cell
 			this._updatePageBreaksData(pageBreaks, tableNode, rowIndex);
+		}
+
+		// Expand only after measuring all cells, before applying vertical alignment.
+		if (fillHeight && !pageBreaks.length && Number.isFinite(rowContext.availableHeight)) {
+			const extra = this._starRowExtraHeight(rowContext, isUnbreakableRow, tableNode, rowIndex);
+			if (extra > 0) {
+				rowContext.moveDown(extra);
+				rowContext.height += extra;
+			}
 		}
 
 		let rowHeight = this.writer.context().height;
