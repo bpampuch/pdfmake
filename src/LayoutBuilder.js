@@ -104,6 +104,13 @@ class LayoutBuilder {
 				});
 				nodeInfo.startPosition = node.positions[0];
 				nodeInfo.pageNumbers = Array.from(new Set(node.positions.map(node => node.pageNumber)));
+				// A row span can continue beyond the last page of its own text.
+				if (node._endingCell) {
+					const lastPage = nodeInfo.pageNumbers[nodeInfo.pageNumbers.length - 1];
+					for (let page = lastPage + 1; page <= node._endingCell._rowSpanEndPage; page++) {
+						nodeInfo.pageNumbers.push(page);
+					}
+				}
 				nodeInfo.pages = pages.length;
 				nodeInfo.stack = Array.isArray(node.stack);
 
@@ -1444,6 +1451,13 @@ class LayoutBuilder {
 			this._addRowSpanPageBreaks(result.pageBreaks, tableNode._breaksBySpan, i, pageBeforeProcessing, this.writer.context().page);
 
 			processor.endRow(i, this.writer, result.pageBreaks);
+
+			// Record the page after any unbreakable row has been committed.
+			tableNode.table.body[i].forEach(cell => {
+				if (cell._rowSpanCurrentOffset) {
+					cell._rowSpanEndPage = this.writer.context().page + 1;
+				}
+			});
 
 			// Track the height of the completed row for the next row's estimate
 			let rowYAfter = this.writer.context().y;
