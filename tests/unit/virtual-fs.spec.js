@@ -14,6 +14,34 @@ describe('VirtualFileSystem', function () {
 		});
 	});
 
+	it('should return false for filenames that only exist on Object.prototype', function () {
+		var fs = new VirtualFileSystem();
+
+		for (const filename of ['toString', 'constructor', 'hasOwnProperty', 'valueOf', '__proto__']) {
+			assert.strictEqual(fs.existsSync(filename), false, filename);
+			assert.throws(() => fs.readFileSync(filename), /not found/, filename);
+			assert.throws(() => fs.unlinkSync(filename), /not found/, filename);
+		}
+	});
+
+	it('should store, read and delete files named like Object.prototype properties', function () {
+		var fs = new VirtualFileSystem();
+
+		for (const filename of ['toString', 'constructor', '__proto__']) {
+			fs.writeFileSync(filename, 'content of ' + filename);
+			assert.strictEqual(fs.existsSync(filename), true, filename);
+			assert.strictEqual(fs.readFileSync(filename, 'utf8'), 'content of ' + filename, filename);
+		}
+
+		assert.deepStrictEqual(Object.keys(fs.storage).sort(), ['__proto__', 'constructor', 'toString']);
+		assert.strictEqual(Object.getPrototypeOf(fs.storage), Object.prototype);
+
+		for (const filename of ['toString', 'constructor', '__proto__']) {
+			fs.unlinkSync(filename);
+			assert.strictEqual(fs.existsSync(filename), false, filename);
+		}
+	});
+
 	describe('unlinkSync', function () {
 		it('should delete the requested file and preserve other files', function () {
 			var fs = new VirtualFileSystem();
