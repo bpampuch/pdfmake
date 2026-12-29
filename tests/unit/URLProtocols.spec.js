@@ -209,7 +209,7 @@ describe('URL protocol registration', function () {
 			var preserved = ['http://example.com/image', 'Roboto-Regular.ttf', protocol + '-other://logo', protocol + '-logo.png'];
 			preserved.forEach(filename => pdfmake.sharedVirtualfs.writeFileSync(filename, buffer));
 			pdfmake.unregisterUrlProtocol(protocol.toUpperCase() + ':');
-			assert.deepStrictEqual(Object.keys(pdfmake.sharedVirtualfs.storage), preserved);
+			assert.deepStrictEqual([...pdfmake.sharedVirtualfs.storage.keys()], preserved);
 			var document = await createDocument(resource);
 			assert.strictEqual(document.virtualfs.existsSync(resource), false);
 			expect(handler).toHaveBeenCalledTimes(1);

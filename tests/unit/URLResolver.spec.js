@@ -146,7 +146,7 @@ describe('Document virtual file system', function () {
 		await resolver.resolve(url, {}, false);
 		expect(fetchStub).not.toHaveBeenCalled();
 		assert.equal(document.readFileSync(url, 'utf8'), 'registered');
-		assert.deepStrictEqual(document.storage, {});
+		assert.strictEqual(document.storage.size, 0);
 	});
 
 	it('should keep concurrent createPdf calls isolated and reuse shared downloads', async function () {
@@ -242,7 +242,7 @@ describe('Document virtual file system', function () {
 		pdfmake.clearUrlResourceCache();
 		pdfmake.clearUrlResourceCache();
 
-		assert.deepStrictEqual(Object.keys(shared.storage), files);
+		assert.deepStrictEqual([...shared.storage.keys()], files);
 		assert.strictEqual(document.readFileSync(url + '/private', 'utf8'), 'document content');
 		assert.strictEqual(pdfmake.urlResourceCaching, true);
 	});

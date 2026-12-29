@@ -34,8 +34,7 @@ export default defineConfig({
 	platform: 'browser',
 	resolve: {
 		alias: {
-			fs: path.join(import.meta.dirname, 'src/browser-extensions/virtual-fs-cjs.js'),
-			stream: false
+			fs: path.join(import.meta.dirname, 'src/browser-extensions/virtual-fs-cjs.js')
 		}
 	},
 	transform: {
