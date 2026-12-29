@@ -30,7 +30,8 @@ export class VirtualFileSystem {
 		}
 
 		const normalizedFilename = normalizeFilename(filename);
-		return typeof this.storage[normalizedFilename] !== 'undefined';
+		// Only own properties are files; inherited ones ('toString', 'constructor', ...) are not
+		return Object.prototype.hasOwnProperty.call(this.storage, normalizedFilename);
 	}
 
 	/**
@@ -71,7 +72,15 @@ export class VirtualFileSystem {
 			throw new Error('No content');
 		}
 
-		this.storage[normalizedFilename] = encoding || typeof content === 'string' ? Buffer.from(content, encoding) : content;
+		const buffer = encoding || typeof content === 'string' ? Buffer.from(content, encoding) : content;
+		// defineProperty, so a file named '__proto__' is stored as a file instead of
+		// replacing the storage object's prototype
+		Object.defineProperty(this.storage, normalizedFilename, {
+			value: buffer,
+			enumerable: true,
+			writable: true,
+			configurable: true
+		});
 	}
 
 	/**
@@ -80,7 +89,7 @@ export class VirtualFileSystem {
 	unlinkSync(filename) {
 		const normalizedFilename = normalizeFilename(filename);
 
-		if (typeof this.storage[normalizedFilename] === 'undefined') {
+		if (!Object.prototype.hasOwnProperty.call(this.storage, normalizedFilename)) {
 			throw new Error(`File '${normalizedFilename}' not found in virtual file system`);
 		}
 
