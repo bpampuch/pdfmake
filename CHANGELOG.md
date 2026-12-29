@@ -22,6 +22,7 @@
 - Fixed default borders drawn on cells covered by a `colSpan`/`rowSpan` cell whose `border` array leaves sides out
 - Fixed unwanted top borders above `colSpan` cells in the first row of tables using `headerRows` or `dontBreakRows`
 - Fixed rows overlapping a `rowSpan` cell that starts in a row kept with the header by `keepWithHeaderRows`
+- Fixed virtual file system handling of filenames that match inherited properties such as `toString`, `constructor`, `hasOwnProperty` and `__proto__`
 
 ## 0.3.16 - 2026-12-04
 
