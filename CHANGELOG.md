@@ -22,6 +22,7 @@
 - Fixed default borders drawn on cells covered by a `colSpan`/`rowSpan` cell whose `border` array leaves sides out
 - Fixed unwanted top borders above `colSpan` cells in the first row of tables using `headerRows` or `dontBreakRows`
 - Fixed rows overlapping a `rowSpan` cell that starts in a row kept with the header by `keepWithHeaderRows`
+- Fixed `textReference` inside a `text` array printing `[object Object]` when the referenced text is an array
 
 ## 0.3.16 - 2026-12-04
 

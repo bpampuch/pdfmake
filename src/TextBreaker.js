@@ -92,6 +92,20 @@ const prepareBreaks = (text, fragments) => {
 	}
 };
 
+/**
+ * @param {string|Array|object} text
+ * @returns {string} text of a referenced node without the styles of its fragments
+ */
+const getPlainText = text => {
+	if (Array.isArray(text)) {
+		return text.map(getPlainText).join('');
+	}
+	if (isObject(text)) {
+		return getPlainText(text.text);
+	}
+	return text === undefined || text === null ? '' : String(text);
+};
+
 class TextBreaker {
 	/**
 	 * @param {string|Array} texts
@@ -119,7 +133,7 @@ class TextBreaker {
 
 			if (isObject(item)) {
 				if (item._textRef && item._textRef._textNodeRef.text) {
-					item.text = item._textRef._textNodeRef.text;
+					item.text = getPlainText(item._textRef._textNodeRef.text);
 				}
 				text = item.text;
 				style = StyleContextStack.copyStyle(item);
