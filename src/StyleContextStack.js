@@ -169,8 +169,6 @@ class StyleContextStack {
 	 * @returns {any}
 	 */
 	static getStyleProperty(item, styleContextStack, property, defaultValue) {
-		let value;
-
 		if (isValue(item[property])) { // item defines this property
 			return item[property];
 		}
@@ -179,9 +177,10 @@ class StyleContextStack {
 			return defaultValue;
 		}
 
-		styleContextStack.auto(item, () => {
-			value = styleContextStack.getProperty(property);
-		});
+		// without a named style, the item has nothing more to look up
+		const value = item.style ?
+			styleContextStack.auto(item, () => styleContextStack.getProperty(property)) :
+			styleContextStack.getProperty(property);
 
 		return isValue(value) ? value : defaultValue;
 	}

@@ -20,7 +20,7 @@ var docDefinition = {
 		{
 			text: [
 				'Link to ',
-				{ text: 'pdfmake website', link: 'http://pdfmake.org', decoration: 'underline' },
+				{ text: 'pdfmake website', link: 'https://pdfmake.github.io/', decoration: 'underline' },
 				' and ',
 				{ text: 'documentation', link: 'https://pdfmake.github.io/docs/', decoration: 'underline' },
 				'.'
@@ -29,7 +29,7 @@ var docDefinition = {
 		{ text: 'Go to page 2', linkToPage: 2, decoration: 'underline' },
 		{ text: 'Link to header 2', linkToDestination: 'header2', decoration: 'underline' },
 		'Links are also supported with images:',
-		{ image: 'images/sampleImage.jpg', width: 150, link: 'http://pdfmake.org' },
+		{ image: 'images/sampleImage.jpg', width: 150, link: 'https://pdfmake.github.io/' },
 		'With link to page',
 		{ image: 'images/sampleImage.jpg', width: 150, linkToPage: 2 },
 		'And link to header 2',

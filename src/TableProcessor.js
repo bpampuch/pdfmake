@@ -61,32 +61,31 @@ class TableProcessor {
 				for (let colIndex = 0; colIndex < row.length; colIndex++) {
 					let cell = row[colIndex];
 
-					if (cell.border) {
+					if (!cell._span && cell.border) {
 						let rowSpan = cell.rowSpan || 1;
 						let colSpan = cell.colSpan || 1;
+						// a side left out of the border array is not drawn for this cell,
+						// so the spanned cells must not fall back to the default border either
+						let border = [0, 1, 2, 3].map(i => cell.border[i] ?? false);
 
 						for (let rowOffset = 0; rowOffset < rowSpan; rowOffset++) {
 							// set left border
-							if (cell.border[0] !== undefined && rowOffset > 0) {
-								setBorder(rowIndex + rowOffset, colIndex, 0, cell.border[0]);
+							if (rowOffset > 0) {
+								setBorder(rowIndex + rowOffset, colIndex, 0, border[0]);
 							}
 
 							// set right border
-							if (cell.border[2] !== undefined) {
-								setBorder(rowIndex + rowOffset, colIndex + colSpan - 1, 2, cell.border[2]);
-							}
+							setBorder(rowIndex + rowOffset, colIndex + colSpan - 1, 2, border[2]);
 						}
 
 						for (let colOffset = 0; colOffset < colSpan; colOffset++) {
 							// set top border
-							if (cell.border[1] !== undefined && colOffset > 0) {
-								setBorder(rowIndex, colIndex + colOffset, 1, cell.border[1]);
+							if (colOffset > 0) {
+								setBorder(rowIndex, colIndex + colOffset, 1, border[1]);
 							}
 
 							// set bottom border
-							if (cell.border[3] !== undefined) {
-								setBorder(rowIndex + rowSpan - 1, colIndex + colOffset, 3, cell.border[3]);
-							}
+							setBorder(rowIndex + rowSpan - 1, colIndex + colOffset, 3, border[3]);
 						}
 					}
 				}
@@ -140,6 +139,9 @@ class TableProcessor {
 		this.dontBreakRows = !!tableNode.table.dontBreakRows && !this.breakableBlocks.has(tableNode.table.body[0]);
 		this.headerInUnbreakableBlock = writer.transactionLevel > 0;
 
+		// update the border properties of all cells before drawing any lines
+		prepareCellBorders(this.tableNode.table.body);
+
 		if (this.rowsWithoutPageBreak || this.dontBreakRows) {
 			writer.beginUnbreakableBlock();
 			// Draw the top border of the table
@@ -149,9 +151,6 @@ class TableProcessor {
 				writer.beginUnbreakableBlock();
 			}
 		}
-
-		// update the border properties of all cells before drawing any lines
-		prepareCellBorders(this.tableNode.table.body);
 	}
 
 	alignTable(context) {
@@ -478,6 +477,43 @@ class TableProcessor {
 		}
 	}
 
+	/**
+	 * Commits the block with the header and the rows kept with it. A span that continues below
+	 * the block needs space for its whole content, and its end has to follow the block to the page.
+	 *
+	 * @param {number} rowIndex Last row in the block
+	 * @param {object} writer
+	 * @returns {boolean} true if the block does not fit on a page
+	 */
+	commitKeptRows(rowIndex, writer) {
+		const block = writer.context();
+		const { y: blockY, availableHeight: blockAvailableHeight } = block;
+		const spanEnds = [];
+		this.tableNode.table.body.slice(0, rowIndex + 1).forEach((row, index) => row.forEach(cell => {
+			const end = cell._endingCell?._columnEndingContext;
+			if (end && end.documentContext === block && index + cell.rowSpan - 1 > rowIndex) {
+				spanEnds.push(end);
+			}
+		}));
+
+		const reserved = Math.max(0, ...spanEnds.map(end => end.y - blockY));
+		block.moveDown(reserved);
+		const overflowed = writer.commitUnbreakableBlock();
+		const context = writer.context();
+		context.moveDown(-reserved);
+
+		if (context !== block) {
+			spanEnds.forEach(end => {
+				end.documentContext = context;
+				end.page = context.page;
+				end.y += context.y - blockY;
+				end.availableHeight += context.availableHeight - blockAvailableHeight;
+			});
+		}
+
+		return overflowed;
+	}
+
 	endRow(rowIndex, writer, pageBreaks) {
 		const getLineXs = () => {
 			let result = [];
@@ -757,7 +793,7 @@ class TableProcessor {
 
 		const headerEndRow = Math.min(this.rowsWithoutPageBreak, body.length) - 1;
 		if (this.headerRepeatable && rowIndex >= headerEndRow && (!group || rowIndex === group.lastRow)) {
-			if (writer.commitUnbreakableBlock()) {
+			if (this.commitKeptRows(rowIndex, writer)) {
 				if (rowIndex > headerEndRow) {
 					// Retry the span separately from the mandatory header and its kept rows.
 					this.retryRowSpanGroup(group);

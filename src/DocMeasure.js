@@ -304,11 +304,11 @@ class DocMeasure {
 
 		switch (type) {
 			case 'circle':
-				marker = buildCircle(gapSize, color);
+				marker = this.measureCanvas(buildCircle(gapSize, color));
 				break;
 
 			case 'square':
-				marker = buildSquare(gapSize, color);
+				marker = this.measureCanvas(buildSquare(gapSize, color));
 				break;
 
 			case 'none':
@@ -317,7 +317,7 @@ class DocMeasure {
 
 			case 'disc':
 			default:
-				marker = buildDisc(gapSize, color);
+				marker = this.measureCanvas(buildDisc(gapSize, color));
 				break;
 		}
 
@@ -727,23 +727,37 @@ class DocMeasure {
 			switch (vector.type) {
 				case 'path':
 					bounds = measurePath(vector.d);
+					vector._height = bounds.height;
 					w = Math.max(w, bounds.width + (vector.x || 0));
 					h = Math.max(h, bounds.height + (vector.y || 0));
 					break;
 
 				case 'ellipse':
+					vector._height = vector.r2;
 					w = Math.max(w, vector.x + vector.r1);
 					h = Math.max(h, vector.y + vector.r2);
 					break;
+
 				case 'rect':
+					vector._height = vector.h;
 					w = Math.max(w, vector.x + vector.w);
 					h = Math.max(h, vector.y + vector.h);
 					break;
+
 				case 'line':
+					vector.getHeight = function () {
+						return Math.max(this.y1, this.y2);
+					};
+
 					w = Math.max(w, vector.x1, vector.x2);
 					h = Math.max(h, vector.y1, vector.y2);
 					break;
+
 				case 'polyline':
+					vector.getHeight = function () {
+						return this.points.reduce((maxY, point) => Math.max(maxY, point.y), 0);
+					};
+
 					for (let i2 = 0, l2 = vector.points.length; i2 < l2; i2++) {
 						w = Math.max(w, vector.points[i2].x);
 						h = Math.max(h, vector.points[i2].y);

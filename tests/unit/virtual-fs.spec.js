@@ -14,6 +14,35 @@ describe('VirtualFileSystem', function () {
 		});
 	});
 
+	it('should treat Object.prototype property names as ordinary filenames', function () {
+		var parent = new VirtualFileSystem();
+		var fs = new VirtualFileSystem(parent);
+		var filenames = ['toString', 'constructor', 'hasOwnProperty', '__proto__'];
+
+		for (const filename of filenames) {
+			assert.strictEqual(fs.existsSync(filename), false);
+			assert.throws(() => fs.readFileSync(filename), /not found/);
+			assert.throws(() => fs.unlinkSync(filename), /not found/);
+			fs.writeFileSync(filename, filename);
+		}
+
+		for (const filename of filenames) {
+			assert.strictEqual(fs.existsSync(filename), true);
+			assert.strictEqual(fs.readFileSync(filename, 'utf8'), filename);
+			fs.unlinkSync(filename);
+			assert.strictEqual(fs.existsSync(filename), false);
+		}
+	});
+
+	it('should normalize a filename only once when reading a local file', function () {
+		var parent = new VirtualFileSystem();
+		var fs = new VirtualFileSystem(parent);
+		parent.writeFileSync('file', 'shared');
+		assert.throws(() => fs.readFileSync('//file', 'utf8'), /not found/);
+		fs.writeFileSync('//file', 'local');
+		assert.strictEqual(fs.readFileSync('//file', 'utf8'), 'local');
+	});
+
 	describe('unlinkSync', function () {
 		it('should delete the requested file and preserve other files', function () {
 			var fs = new VirtualFileSystem();
@@ -48,10 +77,11 @@ describe('VirtualFileSystem', function () {
 			var fs = new VirtualFileSystem(parent);
 			parent.writeFileSync('file', 'shared');
 			fs.writeFileSync('file', 'local');
+			assert.strictEqual(fs.readFileSync('file', 'utf8'), 'shared');
 
 			fs.unlinkSync('file');
 
-			assert.deepStrictEqual(fs.storage, {});
+			assert.strictEqual(fs.storage.size, 0);
 			assert.strictEqual(parent.readFileSync('file', 'utf8'), 'shared');
 			assert.strictEqual(fs.readFileSync('file', 'utf8'), 'shared');
 			assert.throws(() => fs.unlinkSync('file'), /not found/);
