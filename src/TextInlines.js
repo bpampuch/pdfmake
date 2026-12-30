@@ -61,9 +61,9 @@ class TextInlines {
 		let flattenedTextArray = flattenTextArray(textArray);
 
 		const textBreaker = new TextBreaker();
-		let brokenText = textBreaker.getBreaks(flattenedTextArray, styleContextStack);
+		let brokenText = textBreaker.getBreaksByFragment(flattenedTextArray, styleContextStack);
 
-		let measuredText = this.measure(brokenText, styleContextStack);
+		let measuredText = brokenText.flatMap((words, index) => this.measure(words, styleContextStack, index === 0));
 
 		measuredText.forEach(inline => {
 			minWidth = Math.max(minWidth, getTrimmedWidth(inline));
@@ -93,51 +93,64 @@ class TextInlines {
 		};
 	}
 
-	measure(array, styleContextStack) {
-		if (array.length) {
-			let leadingIndent = StyleContextStack.getStyleProperty(array[0], styleContextStack, 'leadingIndent', 0);
+	/**
+	 * Measures the words of one fragment. They all have the same styles, so these are looked up only once.
+	 *
+	 * @param {Array} words
+	 * @param {StyleContextStack} styleContextStack current style stack
+	 * @param {boolean} isFirst whether it is the first fragment of the text
+	 * @returns {Array} copies of the words with their styles and sizes
+	 */
+	measure(words, styleContextStack, isFirst) {
+		const getStyle = (property, defaultValue) => StyleContextStack.getStyleProperty(words[0], styleContextStack, property, defaultValue);
+
+		if (isFirst) {
+			let leadingIndent = getStyle('leadingIndent', 0);
 			if (leadingIndent) {
-				array[0].leadingCut = -leadingIndent;
-				array[0].leadingIndent = leadingIndent;
+				words[0].leadingCut = -leadingIndent;
+				words[0].leadingIndent = leadingIndent;
 			}
 		}
 
-		array.forEach(item => {
-			let font = StyleContextStack.getStyleProperty(item, styleContextStack, 'font', 'Roboto');
-			let bold = StyleContextStack.getStyleProperty(item, styleContextStack, 'bold', false);
-			let italics = StyleContextStack.getStyleProperty(item, styleContextStack, 'italics', false);
+		const style = {
+			font: this.pdfDocument.provideFont(getStyle('font', 'Roboto'), getStyle('bold', false), getStyle('italics', false)),
+			alignment: getStyle('alignment', 'left'),
+			fontSize: getStyle('fontSize', 12),
+			fontFeatures: getStyle('fontFeatures', null),
+			characterSpacing: getStyle('characterSpacing', 0),
+			color: getStyle('color', 'black'),
+			decoration: getStyle('decoration', null),
+			decorationColor: getStyle('decorationColor', null),
+			decorationStyle: getStyle('decorationStyle', null),
+			decorationThickness: getStyle('decorationThickness', null),
+			background: getStyle('background', null),
+			link: getStyle('link', null),
+			linkToPage: getStyle('linkToPage', null),
+			linkToDestination: getStyle('linkToDestination', null),
+			noWrap: getStyle('noWrap', null),
+			opacity: getStyle('opacity', 1),
+			sup: getStyle('sup', false),
+			sub: getStyle('sub', false)
+		};
 
-			item.font = this.pdfDocument.provideFont(font, bold, italics);
+		if (style.sup || style.sub) {
+			// font size reduction taken from here: https://en.wikipedia.org/wiki/Subscript_and_superscript#Desktop_publishing
+			style.fontSize *= 0.58;
+		}
 
-			item.alignment = StyleContextStack.getStyleProperty(item, styleContextStack, 'alignment', 'left');
-			item.fontSize = StyleContextStack.getStyleProperty(item, styleContextStack, 'fontSize', 12);
-			item.fontFeatures = StyleContextStack.getStyleProperty(item, styleContextStack, 'fontFeatures', null);
-			item.characterSpacing = StyleContextStack.getStyleProperty(item, styleContextStack, 'characterSpacing', 0);
-			item.color = StyleContextStack.getStyleProperty(item, styleContextStack, 'color', 'black');
-			item.decoration = StyleContextStack.getStyleProperty(item, styleContextStack, 'decoration', null);
-			item.decorationColor = StyleContextStack.getStyleProperty(item, styleContextStack, 'decorationColor', null);
-			item.decorationStyle = StyleContextStack.getStyleProperty(item, styleContextStack, 'decorationStyle', null);
-			item.decorationThickness = StyleContextStack.getStyleProperty(item, styleContextStack, 'decorationThickness', null);
-			item.background = StyleContextStack.getStyleProperty(item, styleContextStack, 'background', null);
-			item.link = StyleContextStack.getStyleProperty(item, styleContextStack, 'link', null);
-			item.linkToPage = StyleContextStack.getStyleProperty(item, styleContextStack, 'linkToPage', null);
-			item.linkToDestination = StyleContextStack.getStyleProperty(item, styleContextStack, 'linkToDestination', null);
-			item.noWrap = StyleContextStack.getStyleProperty(item, styleContextStack, 'noWrap', null);
-			item.opacity = StyleContextStack.getStyleProperty(item, styleContextStack, 'opacity', 1);
-			item.sup = StyleContextStack.getStyleProperty(item, styleContextStack, 'sup', false);
-			item.sub = StyleContextStack.getStyleProperty(item, styleContextStack, 'sub', false);
+		const lineHeight = getStyle('lineHeight', null);
+		const isCssLineHeight = lineHeight !== null && getStyle('lineHeightMode', 'fontHeight') === 'css';
+		const preserveLeadingSpaces = getStyle('preserveLeadingSpaces', false);
+		const preserveTrailingSpaces = getStyle('preserveTrailingSpaces', false);
 
-			if (item.sup || item.sub) {
-				// font size reduction taken from here: https://en.wikipedia.org/wiki/Subscript_and_superscript#Desktop_publishing
-				item.fontSize *= 0.58;
-			}
+		return words.map(word => {
+			const item = { ...word, ...style };
 
-			let lineHeight = StyleContextStack.getStyleProperty(item, styleContextStack, 'lineHeight', null);
 			let naturalHeight = item.font.lineHeight(item.fontSize);
 
 			item.width = this.widthOfText(item.text, item);
 
-			if (lineHeight !== null && StyleContextStack.getStyleProperty(item, styleContextStack, 'lineHeightMode', 'fontHeight') === 'css') {
+			if (isCssLineHeight) {
 				// same as CSS: the line box is `lineHeight * fontSize` high and the height of the
 				// font (ascender + descender) is centered in it (half-leading above and below)
 				item.height = item.fontSize * lineHeight;
@@ -151,7 +164,6 @@ class TextInlines {
 				item.leadingCut = 0;
 			}
 
-			let preserveLeadingSpaces = StyleContextStack.getStyleProperty(item, styleContextStack, 'preserveLeadingSpaces', false);
 			if (!preserveLeadingSpaces) {
 				let leadingSpaces = item.text.match(LEADING);
 				if (leadingSpaces) {
@@ -161,16 +173,15 @@ class TextInlines {
 
 			item.trailingCut = 0;
 
-			let preserveTrailingSpaces = StyleContextStack.getStyleProperty(item, styleContextStack, 'preserveTrailingSpaces', false);
 			if (!preserveTrailingSpaces) {
 				let trailingSpaces = item.text.match(TRAILING);
 				if (trailingSpaces) {
 					item.trailingCut = this.widthOfText(trailingSpaces[0], item);
 				}
 			}
-		}, this);
 
-		return array;
+			return item;
+		});
 	}
 
 	/**

@@ -243,8 +243,12 @@ class PDFDocument extends PDFKitDocument {
 			return;
 		}
 
-		if (!isString(path)) {
+		if (path instanceof Uint8Array || path instanceof ArrayBuffer) {
 			return;
+		}
+
+		if (!isString(path)) {
+			throw new Error('Access to local file denied by resource access policy: unsupported source type');
 		}
 
 		if (/^data:/.test(path)) {

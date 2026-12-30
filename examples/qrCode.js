@@ -16,7 +16,7 @@ pdfmake.setLocalAccessPolicy((path) => {
 
 
 var greeting = 'Can you see me';
-var url = 'http://pdfmake.org';
+var url = 'https://pdfmake.github.io/';
 var longText = 'The amount of data that can be stored in the QR code symbol depends on the datatype (mode, or input character set), version (1, …, 40, indicating the overall dimensions of the symbol), and error correction level. The maximum storage capacities occur for 40-L symbols (version 40, error correction level L):';
 
 function header(text) {

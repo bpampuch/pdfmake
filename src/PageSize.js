@@ -56,18 +56,15 @@ export function calculatePageHeight(page, margins) {
 	function getItemHeight(item) {
 		if (typeof item.item.getHeight === 'function') {
 			return item.item.getHeight();
-		} else if (item.item._height) {
+		} else if (item.item._height !== undefined) {
 			return item.item._height;
 		} else if (item.type === 'vector') {
-			if (item.item.type === 'ellipse') {
-				return item.item.r2;
-			} else if (typeof item.item.y1 !== 'undefined') {
+			if (typeof item.item.y1 !== 'undefined') { // table borders
 				return item.item.y1 > item.item.y2 ? item.item.y1 : item.item.y2;
-			} else {
+			} else { // rectangles for table fills, overlay patterns, and QR codes
 				return item.item.h;
 			}
 		} else {
-			// TODO: add support for next item types
 			return 0;
 		}
 	}
