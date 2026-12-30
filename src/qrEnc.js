@@ -253,7 +253,12 @@ var validatedata = function (mode, data) {
 			if (typeof data === 'string') { // encode as utf-8 string
 				var newdata = [];
 				for (var i = 0; i < data.length; ++i) {
-					var ch = data.charCodeAt(i);
+					var ch = data.codePointAt(i);
+					if (ch > 0xffff) {
+						++i;
+					} else if (ch >= 0xd800 && ch <= 0xdfff) {
+						ch = 0xfffd;
+					}
 					if (ch < 0x80) {
 						newdata.push(ch);
 					} else if (ch < 0x800) {

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Fixed UTF-8 encoding of emoji and other supplementary Unicode characters in QR codes
 - Switched Node.js and browser builds to Rolldown
 - Added a native Node.js ESM entry
 - Updated linebreak to 2.2.0 for faster line breaking
