@@ -115,4 +115,24 @@ describe('Integration test: table of contents', function () {
 			'short-0', 'short-1', 'short-2', 'short-0', 'short-1', 'short-2'
 		]);
 	});
+
+	['columns', 'table'].forEach(function (type) {
+		it('takes the width of the title and the entries in an auto width column of ' + type, function () {
+			var helper = new IntegrationTestHelper();
+			var parts = [
+				{ width: 'auto', stack: [{ toc: { title: { text: 'Contents of this document' } }, margin: [0, 0, 10, 0] }] },
+				{ width: 'auto', text: 'Label' }
+			];
+			var content = type === 'table' ? { table: { body: [parts] } } : { columns: parts };
+			var pages = helper.renderPages('A6', { content: [content, { text: 'Heading', tocItem: true }] });
+			var lines = pages[0].items.filter(entry => entry.type === 'line').map(entry => entry.item);
+			var title = lines[0];
+			var label = lines.find(line => line.inlines[0].text === 'Label');
+
+			assert.equal(allTexts(pages).filter(text => text === 'Heading').length, 2);
+			// a table adds the border and the padding on both sides of it
+			var gap = 10 + (type === 'table' ? 9 : 0);
+			assert.ok(Math.abs(label.x - (title.x + helper.getWidthOfString('Contents of this document') + gap)) < 0.01);
+		});
+	});
 });
