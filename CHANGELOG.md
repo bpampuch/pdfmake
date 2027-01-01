@@ -2,7 +2,11 @@
 
 ## Unreleased
 
+- Updated pdfkit to 0.22.0
 - Fixed UTF-8 encoding of emoji and other supplementary Unicode characters in QR codes
+
+## 0.3.17 - 2027-01-01
+
 - Switched Node.js and browser builds to Rolldown
 - Added a native Node.js ESM entry
 - Updated linebreak to 2.2.0 for faster line breaking
@@ -11,6 +15,8 @@
 - Improved performance for long texts
 - Improved performance of text measurement
 - Fixed cross-origin redirects for HTTP(S) resource downloads in Node.js so `Authorization` and `Cookie` are sent only to the original origin
+
+  This fix addresses CVE-2026-155673, which affects server-side applications that send an `Authorization` or `Cookie` header when downloading resources. Applications that download resources without either header are unaffected.
 - Fixed local resource validation in Node.js to reject unsupported source types when `setLocalAccessPolicy()` is configured
 - Fixed underestimated canvas bounds for quadratic paths
 - Fixed header and footer layout on auto-height pages
