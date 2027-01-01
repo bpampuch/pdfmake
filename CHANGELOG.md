@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Updated pdfkit to 0.22.0
 - Fixed bookmarks showing `[object Object]` for headings with styled text
 
 ## 0.3.17 - 2027-01-01
