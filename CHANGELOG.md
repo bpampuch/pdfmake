@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Updated pdfkit to 0.22.0
+- Fixed bookmarks showing `[object Object]` for headings with styled text
 - Fixed UTF-8 encoding of emoji and other supplementary Unicode characters in QR codes
 
 ## 0.3.17 - 2027-01-01
