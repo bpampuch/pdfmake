@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.17 - 2027-01-01
 
 - Switched Node.js and browser builds to Rolldown
 - Added a native Node.js ESM entry

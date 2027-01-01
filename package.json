@@ -1,6 +1,6 @@
 {
   "name": "pdfmake",
-  "version": "0.3.16",
+  "version": "0.3.17",
   "description": "Client/server side PDF printing in pure JavaScript",
   "main": "js/pdfmake.node.cjs",
   "browser": "build/pdfmake.js",
