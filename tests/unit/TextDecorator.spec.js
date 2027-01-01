@@ -8,7 +8,7 @@ describe('TextDecorator', function () {
 
 	beforeEach(function () {
 		pdfDocument = {};
-		['fillColor', 'rect', 'fill', 'save', 'restore', 'clip', 'lineWidth', 'moveTo', 'bezierCurveTo', 'stroke'].forEach(function (method) {
+		['fillColor', 'rect', 'fill', 'save', 'restore', 'clip', 'lineWidth', 'moveTo', 'bezierCurveTo', 'stroke', 'opacity'].forEach(function (method) {
 			pdfDocument[method] = vi.fn().mockReturnThis();
 		});
 		pdfDocument.resolveColor = (color, fallback) => color || fallback;
@@ -83,6 +83,12 @@ describe('TextDecorator', function () {
 			decorator.drawBackground(createLine([{ background: ['stripes', 'red'] }]), 10, 20);
 			expect(pdfDocument.fillColor).toHaveBeenCalledExactlyOnceWith(pattern);
 		});
+
+		it('should draw backgrounds fully opaque regardless of the text opacity', function () {
+			decorator.drawBackground(createLine([{ background: 'yellow', opacity: 0.2 }]), 10, 20);
+			expect(pdfDocument.opacity).toHaveBeenCalledExactlyOnceWith(1);
+			expect(pdfDocument.opacity).toHaveBeenCalledBefore(pdfDocument.fill);
+		});
 	});
 
 	describe('drawDecorations', function () {
@@ -119,6 +125,15 @@ describe('TextDecorator', function () {
 			assert.deepEqual(pdfDocument.fillColor.mock.calls, [['red'], ['blue']]);
 			assertRectangle(0, [10, 38.6, 40, 2]);
 			assertRectangle(1, [50, 38.6, 40, 2]);
+		});
+
+		it('should draw decorations with the opacity of their text', function () {
+			decorator.drawDecorations(createLine([{}, { opacity: 0.2 }, { opacity: 0.2 }, { opacity: 0 }]), 10, 20);
+			assert.deepEqual(pdfDocument.opacity.mock.calls, [[1], [0.2], [0]]);
+			assertRectangle(0, [10, 38.6, 40, 2]);
+			assertRectangle(1, [50, 38.6, 80, 2]);
+			assertRectangle(2, [130, 38.6, 40, 2]);
+			expect(pdfDocument.save).toHaveBeenCalledBefore(pdfDocument.opacity);
 		});
 
 		it('should not join decorations across undecorated text', function () {

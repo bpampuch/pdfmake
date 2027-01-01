@@ -16,11 +16,12 @@ const groupDecorations = (line, pdfDocument) => {
 		let color = pdfDocument.resolveColor(pdfDocument.resolveColor(inline.decorationColor, inline.color), 'black');
 		let style = inline.decorationStyle || 'solid';
 		let thickness = isNumber(inline.decorationThickness) ? inline.decorationThickness : null;
+		let opacity = isNumber(inline.opacity) ? inline.opacity : 1;
 		for (let ii = 0, ll = decoration.length; ii < ll; ii++) {
 			let decorationItem = decoration[ii];
 			if (!currentGroup || decorationItem !== currentGroup.decoration ||
 				style !== currentGroup.decorationStyle || color !== currentGroup.decorationColor ||
-				thickness !== currentGroup.decorationThickness) {
+				thickness !== currentGroup.decorationThickness || opacity !== currentGroup.opacity) {
 
 				currentGroup = {
 					line: line,
@@ -28,6 +29,7 @@ const groupDecorations = (line, pdfDocument) => {
 					decorationColor: color,
 					decorationStyle: style,
 					decorationThickness: thickness,
+					opacity: opacity,
 					inlines: [inline]
 				};
 				groups.push(currentGroup);
@@ -84,6 +86,8 @@ class TextDecorator {
 				}
 			}
 
+			// Reset the opacity left by previously drawn content; "opacity" applies to the text and its decorations
+			this.pdfDocument.opacity(1);
 			this.pdfDocument.fillColor(color)
 				.rect(rectX, top, rectWidth, inlineHeight)
 				.fill();
@@ -150,6 +154,7 @@ class TextDecorator {
 		}
 
 		this.pdfDocument.save();
+		this.pdfDocument.opacity(group.opacity);
 
 		if (group.decorationStyle === 'double') {
 			let gap = Math.max(0.5, lw, biggerInline.fontSize * 0.15);
