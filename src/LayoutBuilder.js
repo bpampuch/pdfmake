@@ -7,7 +7,7 @@ import ColumnCalculator from './columnCalculator.js';
 import TableProcessor from './TableProcessor.js';
 import Line from './Line.js';
 import { isString, isValue, isNumber } from './helpers/variableType.js';
-import { stringifyNode, getNodeId } from './helpers/node.js';
+import { stringifyNode, getNodeId, getNodeText } from './helpers/node.js';
 import { pack, offsetVector, convertToDynamicContent } from './helpers/tools.js';
 import TextInlines from './TextInlines.js';
 import StyleContextStack from './StyleContextStack.js';
@@ -1479,7 +1479,7 @@ class LayoutBuilder {
 			line._outline = {
 				id: node.id,
 				parentId: node.outlineParentId,
-				text: node.outlineText || node.text,
+				text: node.outlineText || getNodeText(node),
 				expanded: node.outlineExpanded || false
 			};
 		} else if (Array.isArray(node.text)) {
@@ -1489,7 +1489,7 @@ class LayoutBuilder {
 					line._outline = {
 						id: item.id,
 						parentId: item.outlineParentId,
-						text: item.outlineText || item.text,
+						text: item.outlineText || getNodeText(item),
 						expanded: item.outlineExpanded || false
 					};
 				}

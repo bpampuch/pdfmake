@@ -40,6 +40,14 @@ export function getNodeId(node) {
 
 /**
  * @param {object} node
+ * @returns {string}
+ */
+export function getNodeText(node) {
+	return Array.isArray(node.text) ? node.text.map(getNodeText).join('') : node.text;
+}
+
+/**
+ * @param {object} node
  * @param {object} styleStack object is instance of PDFDocument
  * @returns {?Array}
  */
