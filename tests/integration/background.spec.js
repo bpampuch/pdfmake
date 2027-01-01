@@ -166,7 +166,7 @@ describe('Integration test: background', function () {
 						}
 					});
 					assert.ok(seen.some(node => node.text === 'FIRST'));
-					assert.equal(passes, mode === 'observe' ? 1 : 2);
+					assert.equal(passes, mode === 'fallback' ? 2 : 1);
 					assert.deepStrictEqual(items(actual), items(expected));
 				} finally {
 					stub.mockRestore();

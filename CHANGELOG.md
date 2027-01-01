@@ -9,6 +9,7 @@
 - SVG dimensions are now determined directly by `@pdfmake/svg-to-pdfkit`
 - Improved performance for long texts
 - Improved performance of text measurement
+- Improved performance of `pageBreakBefore` for documents with many page breaks
 - Fixed cross-origin redirects for HTTP(S) resource downloads in Node.js so `Authorization` and `Cookie` are sent only to the original origin
 - Fixed local resource validation in Node.js to reject unsupported source types when `setLocalAccessPolicy()` is configured
 - Fixed underestimated canvas bounds for quadratic paths
