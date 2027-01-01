@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Fixed bookmarks showing `[object Object]` for headings with styled text
+
 ## 0.3.17 - 2027-01-01
 
 - Switched Node.js and browser builds to Rolldown

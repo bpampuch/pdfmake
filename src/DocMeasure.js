@@ -4,7 +4,7 @@ import StyleContextStack from './StyleContextStack.js';
 import ColumnCalculator from './columnCalculator.js';
 import { defaultTableLayout } from './tableLayouts.js';
 import { isString, isNumber, isObject } from './helpers/variableType.js';
-import { stringifyNode, getNodeId, getNodeMargin } from './helpers/node.js';
+import { stringifyNode, getNodeId, getNodeMargin, getNodeText } from './helpers/node.js';
 import { pack } from './helpers/tools.js';
 import qrEncoder from './qrEnc.js';
 import measurePath from './PathMeasure.js';
@@ -194,9 +194,8 @@ class DocMeasure {
 			let textMargin = node.toc.textMargin || [0, 0, 0, 0];
 
 			if (node.toc.sortBy === 'title') {
-				const getTitle = item => Array.isArray(item.text) ? item.text.map(getTitle).join('') : item.text;
 				node.toc._items.sort((a, b) => {
-					return getTitle(a._textNodeRef).localeCompare(getTitle(b._textNodeRef), node.toc.sortLocale);
+					return getNodeText(a._textNodeRef).localeCompare(getNodeText(b._textNodeRef), node.toc.sortLocale);
 				});
 			}
 
