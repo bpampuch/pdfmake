@@ -769,7 +769,8 @@ class DocMeasure {
 	}
 
 	measureAttachment(node) {
-		node._width = node.width || 7;
+		// in a column, the width can also be a column width like 'auto'
+		node._width = node._minWidth = node._maxWidth = (isNumber(node.width) && node.width) || 7;
 		node._height = node.height || 18;
 
 		return node;

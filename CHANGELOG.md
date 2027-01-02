@@ -6,6 +6,7 @@
 - Updated pdfkit to 0.22.0
 - Fixed bookmarks showing `[object Object]` for headings with styled text
 - Fixed inline text references showing `[object Object]` when the referenced text contains styled spans
+- Fixed an error and wrong column widths with an attachment in a table or an auto width column
 - Fixed text `background` and `decoration` being drawn with the opacity of previously drawn content
 
 ## 0.3.17 - 2027-01-01
