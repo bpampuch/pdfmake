@@ -229,6 +229,10 @@ class DocMeasure {
 			node.toc._table = this.measureNode(node.toc._table);
 		}
 
+		const parts = [node.toc.title, node.toc._table].filter(Boolean);
+		node._minWidth = Math.max(0, ...parts.map(part => part._minWidth));
+		node._maxWidth = Math.max(0, ...parts.map(part => part._maxWidth));
+
 		return node;
 	}
 
