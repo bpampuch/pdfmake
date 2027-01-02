@@ -6,6 +6,32 @@ describe('Integration test: inherited styles of reused nodes', function () {
 	var testHelper = new IntegrationTestHelper();
 	var svgText = '<svg xmlns="http://www.w3.org/2000/svg" width="50" height="20"><text x="0" y="15">SVG</text></svg>';
 
+	it('inherits nested text styles without changing sibling fragments', function () {
+		var pages = testHelper.renderPages('A4', {
+			styles: {
+				group: { color: 'red', italics: true },
+				child: { color: 'blue', bold: false }
+			},
+			content: {
+				text: [
+					'plain ',
+					{ style: 'group', bold: true, color: 'green', text: [
+						'bold ',
+						{ text: 'override ', style: 'child', decoration: 'underline' },
+						{ text: [{ text: 'nested ', italics: false }] }
+					] },
+					'end'
+				]
+			}
+		});
+		var inlines = pages[0].items[0].item.inlines;
+		assert.deepEqual(inlines.map(item => item.color), ['black', 'green', 'blue', 'green', 'black']);
+		assert.deepEqual(inlines.map(item => item.font.name), [
+			'Roboto-Regular', 'Roboto-MediumItalic', 'Roboto-Italic', 'Roboto-Medium', 'Roboto-Regular'
+		]);
+		assert.equal(inlines[2].decoration, 'underline');
+	});
+
 	function content() {
 		return [{ text: 'P1' }, { text: 'P2', pageBreak: 'before' }, { text: 'P3', pageBreak: 'before' }];
 	}
