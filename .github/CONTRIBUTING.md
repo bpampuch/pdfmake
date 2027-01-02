@@ -29,6 +29,10 @@ publicly, please contact the maintainer privately using the e-mail address liste
 Keep each pull request focused on a single fix or improvement,
 and explain what it changes and why.
 
+If your pull request does not address an existing issue, its description must
+meet the applicable requirements in [Issues](#issues). For bug fixes, this
+includes a minimal runnable example that reproduces the bug.
+
 If you use AI to write or modify code, you must review that code yourself
 before submitting the pull request. You must understand every code change in
 your pull request and be able to explain why it was made.

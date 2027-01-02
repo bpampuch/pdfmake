@@ -89,6 +89,19 @@ describe('Integration test: table of contents', function () {
 		helper.pdfDocument.end();
 	});
 
+	it('uses the full styled heading for bookmarks unless an outline title is provided', function () {
+		var pages = new IntegrationTestHelper().renderPages('A6', { content: [
+			{ toc: { outlines: true } },
+			{ text: ['Chapter ', { text: ['o', { text: 'ne', bold: true }] }], tocItem: true },
+			{ text: ['See ', { text: ['Part ', { text: 'two', italics: true }], outline: true }] },
+			{ text: ['Chapter ', { text: 'three', bold: true }], outline: true, outlineText: 'Custom title' }
+		] });
+
+		var titles = pages.flatMap(page => page.items).filter(entry => entry.item._outline)
+			.map(entry => entry.item._outline.text);
+		assert.deepEqual(titles, ['Chapter one', 'Part two', 'Custom title']);
+	});
+
 	it('preserves separate occurrences of the same source entry', function () {
 		var expected = entryLines('repeated-');
 		var pages = new IntegrationTestHelper().renderPages('A6', { content: [
