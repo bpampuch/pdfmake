@@ -38,6 +38,7 @@
   "dependencies": {
     "@noble/hashes": "^2.5.1",
     "@pdfmake/svg-to-pdfkit": "~0.3.0",
+    "lean-qr": "^2.7.4",
     "linebreak": "^2.2.0",
     "pdfkit": "^0.22.0"
   },
