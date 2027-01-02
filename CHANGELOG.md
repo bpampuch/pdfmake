@@ -6,6 +6,7 @@
 - Updated pdfkit to 0.22.0
 - Fixed bookmarks showing `[object Object]` for headings with styled text
 - Fixed inline text references showing `[object Object]` when the referenced text contains styled spans
+- Fixed an error and wrong column widths with an attachment in a table or an auto width column
 
 ## 0.3.17 - 2027-01-01
 
@@ -32,7 +33,6 @@
 - Fixed unwanted top borders above `colSpan` cells in the first row of tables using `headerRows` or `dontBreakRows`
 - Fixed rows overlapping a `rowSpan` cell that starts in a row kept with the header by `keepWithHeaderRows`
 - Fixed virtual file system handling of filenames that match inherited properties such as `toString`, `constructor`, `hasOwnProperty` and `__proto__`
-- Fixed an error and wrong column widths with an attachment in a table or an auto width column
 
 ## 0.3.16 - 2026-12-04
 
