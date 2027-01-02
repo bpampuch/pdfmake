@@ -6,6 +6,32 @@ describe('Integration test: tables', function () {
 
 	var testHelper = new integrationTestHelper();
 
+	it('reports all pages covered by a row span to pageBreakBefore', function () {
+		var seen = {};
+		var pages = testHelper.renderPages('A7', {
+			content: {
+				table: {
+					widths: ['*', '*'],
+					body: Array.from({ length: 24 }, (_, i) => [
+						i === 0 ? { text: 'Group', id: 'group', rowSpan: 12 } : i < 12 ? '' : 'Other',
+						{ text: 'Row ' + i, id: 'row' + i }
+					])
+				}
+			},
+			pageBreakBefore(node) {
+				if (node.id) {
+					seen[node.id] = node.pageNumbers;
+				}
+				return false;
+			}
+		});
+
+		assert.ok(pages.length >= 3);
+		assert.deepEqual(seen.row0, [1]);
+		assert.deepEqual(seen.row11, [2]);
+		assert.deepEqual(seen.group, [1, 2]);
+	});
+
 	it('keeps the right margin after a table spans pages inside a nested list', function () {
 		var table = { widths: ['*'], body: Array.from({ length: 24 }, (_, i) => ['Row ' + i]) };
 		var pages = testHelper.renderPages('A6', {
