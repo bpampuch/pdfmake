@@ -4,6 +4,7 @@
 
 - Updated pdfkit to 0.22.0
 - Fixed bookmarks showing `[object Object]` for headings with styled text
+- Fixed `colSpan` cells over fixed-width columns giving `auto` columns too much or too little width
 
 ## 0.3.17 - 2027-01-01
 
