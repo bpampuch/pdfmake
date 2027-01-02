@@ -30,3 +30,38 @@ describe('Integration test: attachments in unbreakable blocks', function () {
 		});
 	});
 });
+
+describe('Integration test: attachments in cells and columns', function () {
+	var testHelper = new IntegrationTestHelper();
+
+	function positions(content) {
+		var pages = testHelper.renderPages('A6', { content: content });
+		return pages[0].items.filter(item => item.type !== 'vector').map(item => item.item.x);
+	}
+
+	function createAttachment() {
+		return { attachment: { src: Buffer.from('Attachment contents'), name: 'example.txt' }, width: 12 };
+	}
+
+	it('sizes an auto width table column to the attachment', function () {
+		var body = [[createAttachment(), 'Label']];
+		// a border of 1 and a padding of 4 on each side
+		assert.deepEqual(positions([{ table: { body: body } }]), [45, 45 + 12 + 4 + 1 + 4]);
+	});
+
+	it('sizes an auto width column to the attachment and its margin', function () {
+		var attachment = Object.assign(createAttachment(), { margin: [3, 0, 5, 0] });
+		assert.deepEqual(positions([{ columns: [
+			{ width: 'auto', stack: [attachment] },
+			{ width: 'auto', text: 'Label' }
+		] }]), [43, 40 + 3 + 12 + 5]);
+	});
+
+	['auto', '*', '50%'].forEach(function (width) {
+		it('uses the default size for an attachment with the column width ' + width, function () {
+			var attachment = Object.assign(createAttachment(), { width: width });
+			assert.deepEqual(positions([{ columns: [attachment, { width: 'auto', text: 'Label' }] }])[0], 40);
+			assert.equal(attachment._width, 7);
+		});
+	});
+});
