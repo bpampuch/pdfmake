@@ -123,7 +123,10 @@ describe('TableProcessor', function () {
 		addVectorCallCount = 0;
 
 		contextFake = {
-			moveDown: function () { }
+			moveDown: function () { },
+			getCurrentPage: function () {
+				return { items: [] };
+			}
 		};
 
 		writerFake = {
@@ -201,6 +204,149 @@ describe('TableProcessor', function () {
 		assert.equal(addVectorCallCount, 3);
 	});
 
+	describe('line between rows at a page break (issue #2869)', function () {
+		var context, writer, processor;
+
+		beforeEach(function () {
+			context = {
+				page: 0,
+				x: 0,
+				y: 100,
+				availableHeight: 500,
+				moveDown: function (offset) {
+					this.y += offset;
+					this.availableHeight -= offset;
+				},
+				pages: [{ items: [] }, { items: [] }],
+				backgroundLength: [0, 0],
+				getCurrentPage: function () {
+					return this.pages[this.page];
+				}
+			};
+			writer = {
+				transactionLevel: 0,
+				context: function () {
+					return context;
+				},
+				addVector: function (vector, ignoreContextX, ignoreContextY, index, forcePage) {
+					context.pages[typeof forcePage === 'number' ? forcePage : context.page].items.push({
+						vector: vector,
+						x: ignoreContextX ? 0 : context.x,
+						y: vector.y1 + (ignoreContextY ? 0 : context.y)
+					});
+				},
+				addListener: function () { },
+				removeListener: function () { },
+				beginUnbreakableBlock: function () {
+					this.transactionLevel++;
+				},
+				commitUnbreakableBlock: function () {
+					this.transactionLevel--;
+					return false;
+				}
+			};
+
+			processor = new TableProcessor({
+				table: {
+					body: [
+						[{ text: 'A1' }, { text: 'A2', border: [false, false, false, false] }],
+						[{ text: 'B1' }, { text: 'B2' }]
+					]
+				}
+			});
+			processor.layout = defaultLayout;
+			processor.rowSpanData = [{ left: 0, width: 50, rowSpan: 0 }, { left: 50, width: 50, rowSpan: 0 }, { left: 100, width: 0, rowSpan: 0 }];
+			processor.headerRows = 0;
+			processor.rowsWithoutPageBreak = 0;
+		});
+
+		function horizontalLinesOnPage(page, y) {
+			return context.pages[page].items.filter(item => item.y === y && item.vector.y1 === item.vector.y2)
+				.map(item => [item.x + item.vector.x1, item.x + item.vector.x2]);
+		}
+
+		function processFirstRow() {
+			processor.beginRow(0, writer);
+			context.moveDown(20);
+			processor.endRow(0, writer, []);
+			// the line below the first row is 1pt wide and ends at the current position
+			return context.y - 0.5;
+		}
+
+		it('should draw the line from the row above only when the next row starts on the next page', function () {
+			var lineY = processFirstRow();
+
+			processor.beginRow(1, writer);
+			var prevY = context.y;
+			context.page = 1;
+			context.y = 40;
+			context.moveDown(20);
+			processor.endRow(1, writer, [{ prevPage: 0, prevY: prevY, y: 40 }]);
+
+			assert.deepStrictEqual(horizontalLinesOnPage(0, lineY), [[0, 50]]);
+			// the top border of the moved row is drawn on the next page
+			assert.deepStrictEqual(horizontalLinesOnPage(1, 40.5), [[0, 50], [50, 100]]);
+		});
+
+		it('should draw the line from both rows when the next row starts on the same page', function () {
+			var lineY = processFirstRow();
+
+			processor.beginRow(1, writer);
+			context.moveDown(20);
+			processor.endRow(1, writer, []);
+
+			assert.deepStrictEqual(horizontalLinesOnPage(0, lineY), [[0, 50], [50, 100]]);
+		});
+
+		it('should draw the line from the row above only when an unbreakable row moves to the next column', function () {
+			processor.tableNode.table.dontBreakRows = true;
+			writer.transactionLevel = 1;
+			var lineY = processFirstRow();
+
+			processor.beginRow(1, writer);
+			context.moveDown(20);
+			// a row span that starts below the line does not hide it
+			processor.rowSpanData[0].rowSpan = 2;
+			writer.commitUnbreakableBlock = function () {
+				// the block of the row does not fit and moves to the next column
+				context.x = 200;
+				context.y = 40;
+				this.transactionLevel--;
+				return false;
+			};
+			processor.endRow(1, writer, []);
+
+			assert.deepStrictEqual(horizontalLinesOnPage(0, lineY), [[0, 50]]);
+		});
+
+		[{ headerRows: 0 }, { headerRows: 1 }].forEach(function (options) {
+			it('should not draw a line on the page when the block of the row above did not fit, ' + JSON.stringify(options), function () {
+				processor.tableNode.table.dontBreakRows = !options.headerRows;
+				processor.headerRows = options.headerRows;
+				processor.rowsWithoutPageBreak = options.headerRows * 2;
+				processor.tableNode.table.body.push([{ text: 'C1' }, { text: 'C2' }]);
+				writer.transactionLevel = 1;
+				writer.currentBlockToRepeatable = () => ({});
+				writer.pushToRepeatables = () => { };
+				writer.commitUnbreakableBlock = function () {
+					context.pages[0].items = [];
+					this.transactionLevel--;
+					return true;
+				};
+				processFirstRow();
+				if (options.headerRows) {
+					processor.beginRow(1, writer);
+					processor.endRow(1, writer, []);
+				}
+
+				context.page = 1;
+				processor.beginRow(options.headerRows + 1, writer);
+
+				assert.deepStrictEqual(context.pages[0].items, []);
+			});
+		});
+	});
+
 	describe('header with nested table (issue #199)', function () {
 		it('should not remove the repeatable of the outer table when nested table ends', function () {
 
@@ -244,7 +390,10 @@ describe('TableProcessor', function () {
 				context: function () {
 					return {
 						availableWidth: 56473,
-						moveDown: function () { }
+						moveDown: function () { },
+						getCurrentPage: function () {
+							return { items: [] };
+						}
 					};
 				},
 				repeatables: [],
