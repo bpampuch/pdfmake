@@ -1147,4 +1147,238 @@ describe('Integration test: tables', function () {
 		});
 	});
 
+	[true, false].forEach(function (dontBreakRows) {
+		it('places repeated nested table headers inside outer cell padding after page break, dontBreakRows=' + dontBreakRows + ' (#1978)', function () {
+			var innerRows = dontBreakRows
+				? Array.from({ length: 18 }, (_, i) => ['R' + i, 'val'])
+				: Array.from({ length: 18 }, (_, i) => [Array.from({ length: 4 }, (_, j) => 'R' + i + '-' + j).join('\n'), 'val']);
+			var inner = {
+				table: {
+					headerRows: 1,
+					dontBreakRows: dontBreakRows,
+					widths: ['*', '*'],
+					heights: dontBreakRows ? row => (row === 0 ? 15 : 60) : undefined,
+					body: [['INNER_H1', 'INNER_H2']].concat(innerRows)
+				},
+				layout: { hLineColor: () => 'blue', vLineColor: () => 'blue' }
+			};
+			var pages = testHelper.renderPages('A4', {
+				content: [{
+					table: { widths: ['*'], body: [[inner]] },
+					layout: {
+						paddingLeft: () => 20,
+						paddingRight: () => 20,
+						paddingTop: () => 20,
+						paddingBottom: () => 20,
+						hLineColor: () => 'red',
+						vLineColor: () => 'red'
+					}
+				}]
+			});
+
+			assert.ok(pages.length >= 2);
+			var findLine = (page, text) => page.items.find(entry => entry.type === 'line' && entry.item.inlines.map(inline => inline.text).join('') === text);
+			var firstInnerTopBorderY = page => Math.min(...page.items
+				.filter(entry => entry.type === 'vector' && entry.item.type === 'line' && entry.item.lineColor === 'blue' && entry.item.y1 === entry.item.y2)
+				.map(entry => entry.item.y1));
+			var outerTopBorderY = page => Math.min(...page.items
+				.filter(entry => entry.type === 'vector' && entry.item.type === 'line' && entry.item.lineColor === 'red' && entry.item.y1 === entry.item.y2)
+				.map(entry => entry.item.y1));
+
+			var p1Header = findLine(pages[0], 'INNER_H1');
+			var p1FirstRow = findLine(pages[0], dontBreakRows ? 'R0' : 'R0-0');
+			var p2Header = findLine(pages[1], 'INNER_H1');
+			var p2FirstRow = pages[1].items.find(entry => entry.type === 'line' && /^R\d+/.test(entry.item.inlines.map(inline => inline.text).join('')));
+
+			assert.ok(p1Header && p1FirstRow && p2Header && p2FirstRow);
+			assert.strictEqual(outerTopBorderY(pages[1]), testHelper.MARGINS.top + 0.5);
+			assert.strictEqual(firstInnerTopBorderY(pages[1]), firstInnerTopBorderY(pages[0]));
+			assert.strictEqual(p2Header.item.y, p1Header.item.y);
+			assert.strictEqual(p2FirstRow.item.y - p2Header.item.y, p1FirstRow.item.y - p1Header.item.y);
+		});
+	});
+
+	it('places repeated nested table headers below outer header and outer row padding (#1978)', function () {
+		var inner = {
+			table: {
+				headerRows: 1,
+				dontBreakRows: true,
+				widths: ['*'],
+				body: [['INNER_H']].concat(Array.from({ length: 30 }, (_, i) => ['R' + i]))
+			},
+			layout: { hLineColor: () => 'blue', vLineColor: () => 'blue' }
+		};
+		var pages = testHelper.renderPages('A6', {
+			content: [{
+				table: {
+					headerRows: 1,
+					widths: ['*'],
+					body: [['OUTER_H'], [inner]]
+				},
+				layout: {
+					paddingTop: row => (row === 0 ? 2 : 20),
+					paddingBottom: () => 2,
+					paddingLeft: () => 4,
+					paddingRight: () => 4,
+					hLineColor: () => 'red',
+					vLineColor: () => 'red'
+				}
+			}]
+		});
+
+		assert.ok(pages.length >= 2);
+		var findLine = (page, text) => page.items.find(entry => entry.type === 'line' && entry.item.inlines.map(inline => inline.text).join('') === text);
+		var p1Outer = findLine(pages[0], 'OUTER_H');
+		var p1Inner = findLine(pages[0], 'INNER_H');
+		var p1Row = findLine(pages[0], 'R0');
+		var p2Outer = findLine(pages[1], 'OUTER_H');
+		var p2Inner = findLine(pages[1], 'INNER_H');
+		var p2Row = pages[1].items.find(entry => entry.type === 'line' && /^R\d+$/.test(entry.item.inlines.map(inline => inline.text).join('')));
+
+		assert.strictEqual(p2Outer.item.y, p1Outer.item.y);
+		assert.strictEqual(p2Inner.item.y, p1Inner.item.y);
+		assert.strictEqual(p2Row.item.y, p1Row.item.y);
+	});
+
+	it('places continuation borders of a nested breakable table inside outer cell padding', function () {
+		var inner = {
+			table: {
+				widths: ['*'],
+				body: [[Array.from({ length: 70 }, (_, i) => 'line ' + i).join('\n')]]
+			},
+			layout: { hLineColor: () => 'blue', vLineColor: () => 'blue' }
+		};
+		var pages = testHelper.renderPages('A4', {
+			content: [{
+				table: { widths: ['*'], body: [[inner]] },
+				layout: {
+					paddingLeft: () => 20,
+					paddingRight: () => 20,
+					paddingTop: () => 20,
+					paddingBottom: () => 20,
+					hLineColor: () => 'red',
+					vLineColor: () => 'red'
+				}
+			}]
+		});
+
+		assert.ok(pages.length >= 2);
+		var outerTop = Math.min(...pages[1].items
+			.filter(entry => entry.type === 'vector' && entry.item.type === 'line' && entry.item.lineColor === 'red' && entry.item.y1 === entry.item.y2)
+			.map(entry => entry.item.y1));
+		var innerTop = Math.min(...pages[1].items
+			.filter(entry => entry.type === 'vector' && entry.item.type === 'line' && entry.item.lineColor === 'blue' && entry.item.y1 === entry.item.y2)
+			.map(entry => entry.item.y1));
+		var innerVTop = Math.min(...pages[1].items
+			.filter(entry => entry.type === 'vector' && entry.item.type === 'line' && entry.item.lineColor === 'blue' && entry.item.x1 === entry.item.x2)
+			.map(entry => entry.item.y1));
+
+		assert.strictEqual(outerTop, testHelper.MARGINS.top + 0.5);
+		assert.strictEqual(innerTop, testHelper.MARGINS.top + 1 + 20 + 0.5);
+		assert.strictEqual(innerVTop, testHelper.MARGINS.top + 1 + 20);
+	});
+
+	it('aligns nested table header and sibling column content across page breaks and deep nesting (#1978)', function () {
+		var inner = {
+			table: {
+				headerRows: 1,
+				widths: ['*', '*'],
+				body: [
+					['H_A', 'H_B'],
+					[
+						Array.from({ length: 30 }, (_, i) => 'A' + i).join('\n'),
+						Array.from({ length: 30 }, (_, i) => 'B' + i).join('\n')
+					]
+				]
+			},
+			layout: { hLineColor: () => 'green', vLineColor: () => 'green' }
+		};
+		var middle = {
+			table: {
+				headerRows: 1,
+				widths: ['*'],
+				body: [['MID_H'], [inner]]
+			},
+			layout: {
+				paddingTop: () => 10,
+				paddingBottom: () => 4,
+				paddingLeft: () => 4,
+				paddingRight: () => 4,
+				hLineColor: () => 'blue',
+				vLineColor: () => 'blue'
+			}
+		};
+		var pages = testHelper.renderPages('A6', {
+			content: [{
+				table: {
+					widths: ['*', 40],
+					body: [[middle, Array.from({ length: 35 }, (_, i) => 'S' + i).join('\n')]]
+				},
+				layout: {
+					paddingTop: () => 15,
+					paddingBottom: () => 4,
+					paddingLeft: () => 4,
+					paddingRight: () => 4,
+					hLineColor: () => 'red',
+					vLineColor: () => 'red'
+				}
+			}]
+		});
+
+		assert.ok(pages.length >= 2);
+		var findLines = (page, predicate) => page.items.filter(entry => entry.type === 'line' && predicate(entry.item.inlines.map(inline => inline.text).join('')));
+		var p1Mid = findLines(pages[0], text => text === 'MID_H')[0];
+		var p1HA = findLines(pages[0], text => text === 'H_A')[0];
+		var p1A0 = findLines(pages[0], text => text === 'A0')[0];
+		var p1B0 = findLines(pages[0], text => text === 'B0')[0];
+
+		var p2Mid = findLines(pages[1], text => text === 'MID_H');
+		var p2HA = findLines(pages[1], text => text === 'H_A');
+		var p2FirstA = findLines(pages[1], text => /^A\d+$/.test(text))[0];
+		var p2FirstB = findLines(pages[1], text => /^B\d+$/.test(text))[0];
+		var p2FirstS = findLines(pages[1], text => /^S\d+$/.test(text))[0];
+
+		assert.strictEqual(p2Mid.length, 1);
+		assert.strictEqual(p2HA.length, 1);
+		assert.strictEqual(p2Mid[0].item.y, p1Mid.item.y);
+		assert.strictEqual(p2HA[0].item.y, p1HA.item.y);
+		assert.strictEqual(p2FirstA.item.y, p1A0.item.y);
+		assert.strictEqual(p2FirstB.item.y, p1B0.item.y);
+		// Sibling column text starts at outer cell content top (MARGINS.top + outer hLineWidth 1 + outer paddingTop 15)
+		assert.strictEqual(p2FirstS.item.y, testHelper.MARGINS.top + 1 + 15);
+	});
+
+	it('keeps snaking columns aligned inside a padded outer table across page breaks', function () {
+		var body = Array.from({ length: 55 }, (_, i) => [i === 31 ? 'TALL\nTALL\nTALL\nTALL' : 'R' + i]);
+		var pages = testHelper.renderPages('A6', {
+			content: [{
+				table: {
+					widths: ['*'],
+					body: [[{
+						snakingColumns: true,
+						columnGap: 10,
+						columns: [{
+							width: 80,
+							stack: [{ table: { dontBreakRows: true, widths: ['*'], body } }]
+						}, { width: 80, text: '' }]
+					}]]
+				},
+				layout: {
+					paddingLeft: () => 10,
+					paddingRight: () => 10,
+					paddingTop: () => 20,
+					paddingBottom: () => 10
+				}
+			}]
+		});
+
+		assert.strictEqual(pages.length, 2);
+		var firstLineYByColumn = page => {
+			var lines = page.items.filter(entry => entry.type === 'line');
+			var xs = Array.from(new Set(lines.map(entry => Math.round(entry.item.x * 10) / 10))).sort((a, b) => a - b);
+			return xs.map(x => lines.find(entry => Math.round(entry.item.x * 10) / 10 === x).item.y);
+		};
+		assert.deepStrictEqual(firstLineYByColumn(pages[1]), firstLineYByColumn(pages[0]));
+	});
+
 });

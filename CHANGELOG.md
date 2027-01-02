@@ -34,6 +34,7 @@
 - Fixed unwanted top borders above `colSpan` cells in the first row of tables using `headerRows` or `dontBreakRows`
 - Fixed rows overlapping a `rowSpan` cell that starts in a row kept with the header by `keepWithHeaderRows`
 - Fixed virtual file system handling of filenames that match inherited properties such as `toString`, `constructor`, `hasOwnProperty` and `__proto__`
+- Fixed repeated headers and continuation borders of nested tables ignoring enclosing cell padding after page breaks
 
 ## 0.3.16 - 2026-12-04
 
