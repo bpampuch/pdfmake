@@ -1,4 +1,5 @@
 import { LineBreaker } from 'linebreak';
+import { getNodeText } from './helpers/node.js';
 import { isObject } from './helpers/variableType.js';
 import StyleContextStack from './StyleContextStack.js';
 
@@ -121,7 +122,7 @@ class TextBreaker {
 				if (item._textRef && item._textRef._textNodeRef.text) {
 					item.text = item._textRef._textNodeRef.text;
 				}
-				text = item.text;
+				text = item._textRef ? getNodeText(item) : item.text;
 				style = StyleContextStack.copyStyle(item);
 			}
 
