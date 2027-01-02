@@ -15,6 +15,7 @@
 - SVG dimensions are now determined directly by `@pdfmake/svg-to-pdfkit`
 - Improved performance for long texts
 - Improved performance of text measurement
+- Improved performance of `pageBreakBefore` for documents with many page breaks
 - Fixed cross-origin redirects for HTTP(S) resource downloads in Node.js so `Authorization` and `Cookie` are sent only to the original origin
 
   This fix addresses CVE-2026-155673, which affects server-side applications that send an `Authorization` or `Cookie` header when downloading resources. Applications that download resources without either header are unaffected.

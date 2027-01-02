@@ -110,7 +110,7 @@ describe('Integration test: inherited styles of reused nodes', function () {
 			var shared = kind === 'table' ? { table: { widths: [50], body: [[{ text: 'CELL' }]] }, layout: 'noBorders' } : { svg: svgText };
 			var calls = [];
 			var pages = testHelper.renderPages('A6', {
-				content: [{ text: 'A' }, { text: 'MOVE' }],
+				content: { margin: 0, stack: [{ text: 'A' }, { text: 'MOVE' }] },
 				header: (page, count) => {
 					calls.push(count);
 					return { stack: [shared], fillColor: count === 1 ? 'red' : 'blue', fillOpacity: count === 1 ? 0.2 : 0.8, ...(kind === 'svg' ? { font: count === 1 ? 'Roboto' : 'Other' } : {}) };

@@ -6,6 +6,7 @@ import { calculatePageHeight } from './PageSize.js';
 import ColumnCalculator from './columnCalculator.js';
 import TableProcessor from './TableProcessor.js';
 import Line from './Line.js';
+import PageBreakResolver from './PageBreakResolver.js';
 import { isString, isValue, isNumber } from './helpers/variableType.js';
 import { stringifyNode, getNodeId, getNodeText } from './helpers/node.js';
 import { pack, offsetVector, convertToDynamicContent } from './helpers/tools.js';
@@ -71,95 +72,6 @@ class LayoutBuilder {
 		watermark,
 		pageBreakBeforeFct
 	) {
-
-		function addPageBreaksIfNecessary(linearNodeList, pages) {
-
-			if (typeof pageBreakBeforeFct !== 'function') {
-				return false;
-			}
-
-			const hasRenderableContent = node => {
-				if (!node || node.positions.length === 0) {
-					return false;
-				}
-				if (node.text === '' && !node.listMarker) {
-					return false;
-				}
-				return true;
-			};
-
-			linearNodeList = linearNodeList.filter(hasRenderableContent);
-
-			const nodesByPage = [];
-			linearNodeList.forEach((node, index) => {
-				let nodeInfo = {};
-				[
-					'id', 'text', 'ul', 'ol', 'table', 'image', 'qr', 'canvas', 'svg', 'columns',
-					'headlineLevel', 'style', 'pageBreak', 'pageOrientation',
-					'width', 'height'
-				].forEach(key => {
-					if (node[key] !== undefined) {
-						nodeInfo[key] = node[key];
-					}
-				});
-				nodeInfo.startPosition = node.positions[0];
-				nodeInfo.pageNumbers = Array.from(new Set(node.positions.map(node => node.pageNumber)));
-				nodeInfo.pages = pages.length;
-				nodeInfo.stack = Array.isArray(node.stack);
-
-				node.nodeInfo = nodeInfo;
-
-				nodeInfo.pageNumbers.forEach(pageNumber => {
-					nodesByPage[pageNumber] = nodesByPage[pageNumber] || [];
-					nodesByPage[pageNumber].push({ index, nodeInfo });
-				});
-			});
-
-			const findFirstNodeAtOrAfter = (nodes, index) => {
-				let low = 0;
-				let high = nodes.length;
-
-				while (low < high) {
-					const middle = Math.floor((low + high) / 2);
-					if (nodes[middle].index < index) {
-						low = middle + 1;
-					} else {
-						high = middle;
-					}
-				}
-
-				return low;
-			};
-
-			const getNodeInfos = (nodes, start, end) => nodes.slice(start, end).map(entry => entry.nodeInfo);
-
-			for (let index = 0; index < linearNodeList.length; index++) {
-				let node = linearNodeList[index];
-				if (node.pageBreak !== 'before' && !node.pageBreakCalculated) {
-					node.pageBreakCalculated = true;
-					let pageNumber = node.nodeInfo.pageNumbers[0];
-					const nodesOnPage = nodesByPage[pageNumber] || [];
-					const nodeOnPageIndex = findFirstNodeAtOrAfter(nodesOnPage, index);
-
-					if (
-						pageBreakBeforeFct(node.nodeInfo, {
-							getFollowingNodesOnPage: () => getNodeInfos(nodesOnPage, nodeOnPageIndex + 1),
-							getNodesOnNextPage: () => {
-								const nextPageNodes = nodesByPage[pageNumber + 1] || [];
-								return getNodeInfos(nextPageNodes, findFirstNodeAtOrAfter(nextPageNodes, index + 1));
-							},
-							getPreviousNodesOnPage: () => getNodeInfos(nodesOnPage, 0, nodeOnPageIndex),
-						})
-					) {
-						node.pageBreak = 'before';
-						return true;
-					}
-				}
-			}
-
-			return false;
-		}
-
 		this.docPreprocessor = new DocPreprocessor();
 		this.docMeasure = new DocMeasure(pdfDocument, styleDictionary, defaultStyle, this.tableLayouts);
 
@@ -172,16 +84,14 @@ class LayoutBuilder {
 		this.breakableBlocks.clear();
 		this.splitRowSpanGroups.clear();
 		let result;
-		let repeatLayout;
 		do {
-			const breakableBlockCount = this.breakableBlocks.size + this.splitRowSpanGroups.size;
-			result = this.tryLayoutDocument(docStructure, pdfDocument, styleDictionary, defaultStyle, background, header, footer, watermark);
+			this.breakableBlockCount = this.breakableBlocks.size + this.splitRowSpanGroups.size;
+			result = this.tryLayoutDocument(docStructure, pdfDocument, styleDictionary, defaultStyle, background, header, footer, watermark, pageBreakBeforeFct);
 			// Reuse the normal layout pass to restore consumed text and table state.
-			repeatLayout = this.breakableBlocks.size + this.splitRowSpanGroups.size !== breakableBlockCount || addPageBreaksIfNecessary(result.pageBreakNodes, result.pages);
-			if (repeatLayout) {
+			if (!result.isComplete) {
 				resetXYs(result);
 			}
-		} while (repeatLayout);
+		} while (!result.isComplete);
 
 		return result.pages;
 	}
@@ -194,7 +104,8 @@ class LayoutBuilder {
 		background,
 		header,
 		footer,
-		watermark
+		watermark,
+		pageBreakBeforeFct
 	) {
 
 		const isNecessaryAddFirstPage = (docStructure) => {
@@ -231,9 +142,16 @@ class LayoutBuilder {
 			);
 		}
 
+		this.rootNode = docStructure;
+		this.checkpoints = [];
+		this.nextBlockIndex = 0;
+		this.isBlockMeasured = true;
 		this.processNode(docStructure);
+
 		// Backgrounds, headers and footers must not participate in page break decisions.
-		const pageBreakNodes = this.contentNodes.slice();
+		const isComplete = !this.hasNewBreakableBlocks() &&
+			(typeof pageBreakBeforeFct !== 'function' || new PageBreakResolver(this, pageBreakBeforeFct).resolve());
+		while (this.layoutNextBlock());
 
 		// Resolve automatic heights from the body before positioning headers and footers.
 		for (const page of this.writer.context().pages) {
@@ -245,7 +163,113 @@ class LayoutBuilder {
 		this.addHeadersAndFooters(header, footer);
 		this.addWatermark(watermark, pdfDocument, defaultStyle);
 
-		return { pages: this.writer.context().pages, linearNodeList: this.linearNodeList, pageBreakNodes };
+		return { isComplete, pages: this.writer.context().pages, linearNodeList: this.linearNodeList };
+	}
+
+	hasNewBreakableBlocks() {
+		return this.breakableBlocks.size + this.splitRowSpanGroups.size !== this.breakableBlockCount;
+	}
+
+	/**
+	 * Lays out the next block of the root node.
+	 *
+	 * @returns {boolean} false if there is no block left
+	 */
+	layoutNextBlock() {
+		const { stack, positions } = this.rootNode;
+		if (!stack || this.nextBlockIndex >= stack.length) {
+			return false;
+		}
+
+		const lastCheckpoint = this.checkpoints[this.checkpoints.length - 1];
+		if (!lastCheckpoint || lastCheckpoint.context.page !== this.writer.context().page) {
+			this.checkpoints.push(this.createCheckpoint());
+		}
+
+		const index = this.nextBlockIndex++;
+		if (!this.isBlockMeasured) {
+			stack[index] = this.docMeasure.measureChild(this.rootNode, stack[index]);
+		}
+		this.processNode(stack[index]);
+		addAll(positions, stack[index].positions);
+
+		return true;
+	}
+
+	/**
+	 * Between two blocks of the root node no table, column or unbreakable block is open,
+	 * so the position and the content of the current page describe the whole state.
+	 *
+	 * @returns {object}
+	 */
+	createCheckpoint() {
+		const context = this.writer.context();
+		const firstPage = Math.max(context.page, 0);
+
+		return {
+			blockIndex: this.nextBlockIndex,
+			nodeCount: this.linearNodeList.length,
+			contentNodeCount: this.contentNodes.length,
+			positionCount: this.rootNode.positions.length,
+			context: { ...context, snapshots: context.snapshots.slice(), backgroundLength: context.backgroundLength.slice() },
+			firstPage,
+			pageItems: context.pages.slice(firstPage).map(page => page.items.slice())
+		};
+	}
+
+	/**
+	 * Discards the layout from the first block on the page where the block with the node starts.
+	 *
+	 * @param {number} contentNodeIndex
+	 * @returns {boolean} false if the blocks cannot be laid out separately
+	 */
+	returnToBlockBefore(contentNodeIndex) {
+		while (this.checkpoints.length > 0 && this.checkpoints[this.checkpoints.length - 1].contentNodeCount > contentNodeIndex) {
+			this.checkpoints.pop();
+		}
+
+		const checkpoint = this.checkpoints[this.checkpoints.length - 1];
+		if (!checkpoint || !this.areBlocksIndependent()) {
+			return false;
+		}
+
+		this.linearNodeList.splice(checkpoint.nodeCount).forEach(node => node.resetXY());
+		this.contentNodes.length = checkpoint.contentNodeCount;
+		this.rootNode.positions.length = checkpoint.positionCount;
+
+		const { snapshots, backgroundLength } = checkpoint.context;
+		const context = this.writer.context();
+		Object.keys(context).filter(key => !(key in checkpoint.context)).forEach(key => delete context[key]);
+		Object.assign(context, checkpoint.context, {
+			snapshots: snapshots.slice(),
+			backgroundLength: backgroundLength.slice()
+		});
+		context.pages.length = checkpoint.firstPage + checkpoint.pageItems.length;
+		checkpoint.pageItems.forEach((items, index) => {
+			context.pages[checkpoint.firstPage + index].items = items.slice();
+		});
+
+		this.nextBlockIndex = checkpoint.blockIndex;
+		this.isBlockMeasured = false;
+
+		return true;
+	}
+
+	/**
+	 * Objects used more than once keep only their last measurement, which depends on the whole document.
+	 *
+	 * @returns {boolean}
+	 */
+	areBlocksIndependent() {
+		const { _margin, pageBreak, unbreakable, absolutePosition, relativePosition } = this.rootNode;
+		if (_margin || pageBreak || unbreakable || absolutePosition || relativePosition) {
+			return false;
+		}
+
+		const objects = this.contentNodes
+			.flatMap(node => [node, node.table, node.table?.widths, node.stack, node.columns, node.ul, node.ol])
+			.filter(isValue);
+		return new Set(objects).size === objects.length;
 	}
 
 	addBackground(background) {
@@ -672,6 +696,11 @@ class LayoutBuilder {
 
 	// vertical container
 	processVerticalContainer(node) {
+		if (node === this.rootNode) {
+			while (this.layoutNextBlock());
+			return;
+		}
+
 		node.stack.forEach(item => {
 			this.processNode(item);
 			addAll(node.positions, item.positions);

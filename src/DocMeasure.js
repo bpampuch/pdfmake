@@ -33,6 +33,10 @@ class DocMeasure {
 		return this.measureNode(docStructure);
 	}
 
+	measureChild(parent, node) {
+		return this.styleStack.auto(parent, () => this.measureNode(node));
+	}
+
 	measureBlock(node) {
 		return this.measureNode(node);
 	}
