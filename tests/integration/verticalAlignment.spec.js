@@ -111,8 +111,12 @@ describe('Integration test: vertical alignment across pages', function () {
 			var single = targetTexts(await renderedTexts(definition(false)));
 			var repeated = targetTexts(await renderedTexts(definition(true)));
 			assert.equal(single.length, 2);
-			assert.deepEqual(repeated, single);
-			assert.ok(repeated.every(item => item.page === 1 && item.y >= 40 && item.y + 14.0625 <= 379.53));
+			// The same table object renders again after the page break (#465),
+			// without changing the alignment of its first occurrence.
+			assert.equal(repeated.length, 4);
+			assert.deepEqual(repeated.slice(0, 2), single);
+			assert.ok(repeated.slice(0, 2).every(item => item.page === 1 && item.y >= 40 && item.y + 14.0625 <= 379.53));
+			assert.ok(repeated.slice(2).every(item => item.page > 1));
 		});
 	});
 

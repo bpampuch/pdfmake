@@ -24,6 +24,25 @@ describe('Integration test: basics', function () {
 		assert.deepEqual(testHelper.getInlineTexts(pages, { page: 0, item: 3 }), ['longer']);
 	});
 
+	it('renders the same node object used more than once (#465)', function () {
+		var text = { text: 'This is a test' };
+		var text2 = { text: 'This is also a test' };
+		var stack = { stack: [{ text: 'First in stack' }, { text: 'Second in stack' }] };
+
+		var pages = testHelper.renderPages('A4', {
+			content: [text, text, text2, text2, stack, stack]
+		});
+
+		assert.equal(pages.length, 1);
+		assert.equal(pages[0].items.length, 8);
+		assert.deepEqual(testHelper.getInlineTexts(pages, { page: 0, item: 0 }), ['This ', 'is ', 'a ', 'test']);
+		assert.deepEqual(testHelper.getInlineTexts(pages, { page: 0, item: 1 }), ['This ', 'is ', 'a ', 'test']);
+		assert.deepEqual(testHelper.getInlineTexts(pages, { page: 0, item: 2 }), ['This ', 'is ', 'also ', 'a ', 'test']);
+		assert.deepEqual(testHelper.getInlineTexts(pages, { page: 0, item: 3 }), ['This ', 'is ', 'also ', 'a ', 'test']);
+		assert.deepEqual(testHelper.getInlineTexts(pages, { page: 0, item: 6 }), ['First ', 'in ', 'stack']);
+		assert.deepEqual(testHelper.getInlineTexts(pages, { page: 0, item: 7 }), ['Second ', 'in ', 'stack']);
+	});
+
 	it('places footers in the bottom margin of each auto-height page (#2212)', function () {
 		var headerHeights = [];
 		var footerHeights = [];
